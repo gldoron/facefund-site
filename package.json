@@ -1,0 +1,10 @@
+{
+  "name": "facefund-site",
+  "private": true,
+  "description": "Face Fund static website — savings for aesthetic treatments",
+  "scripts": {
+    "start": "npx --yes serve public -l 4173",
+    "dev": "npx --yes serve public -l 4173",
+    "deploy": "npx --yes wrangler deploy"
+  }
+}
