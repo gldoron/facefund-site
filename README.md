@@ -2,7 +2,7 @@
 
 *Saving face. Literally.*
 
-This is a static, one-page preview of the Face Fund site: a homepage, a savings calculator, a plan builder, an account page, an example dashboard and a provider directory. It's a single HTML file with no build step and no dependencies; fonts load from Google Fonts.
+This is a static, one-page preview of the Face Fund site: a homepage, a savings calculator, a "Gift a Face Fund" page, a plan builder, an account page, an example dashboard and a provider directory. It's a single HTML file with no build step and no dependencies; fonts load from Google Fonts.
 
 ```
 public/index.html   the whole site (HTML, CSS and JS in one file)

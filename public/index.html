@@ -240,6 +240,32 @@ footer strong{color:var(--ink)}
 .fit .ok{color:#8FD4AE;font-weight:600}.fit .no{opacity:.6}
 .teaser{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 @media (max-width:900px){.calc{grid-template-columns:1fr}.answer{position:static}}
+/* gifting */
+.gift{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start;padding-block:24px 40px}
+.amts{display:flex;flex-wrap:wrap;gap:8px}
+.amts button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink)}
+.amts button[aria-pressed="true"]{border-color:var(--rose);background:var(--rose-soft);color:var(--rose)}
+.txt{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--pearl);padding:12px 14px;font:inherit;color:var(--ink)}
+.txt:focus{outline:none;border-color:var(--ink)}
+textarea.txt{min-height:84px;resize:vertical}
+.designs{display:flex;gap:10px;flex-wrap:wrap}
+.designs button{width:58px;height:40px;border-radius:8px;border:2px solid transparent;padding:0}
+.designs button[aria-pressed="true"]{border-color:var(--ink)}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:.93rem}
+.pay label:has(input:checked){border-color:var(--ink)}
+.pay input{accent-color:var(--rose);margin-right:8px}
+.gcard{aspect-ratio:1.6;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -36px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.gcard .gt{font-family:var(--display);font-weight:700;font-size:1.3rem}
+.gcard .ga{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1}
+.gcard .gm{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.35;max-width:22em}
+.gcard .gf{display:flex;justify-content:space-between;font-size:.78rem;opacity:.8;gap:12px}
+.totals{display:grid;gap:8px;margin-top:18px}
+.claim{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:8px 32px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:10px;align-content:start}
+.phone .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.phone .v{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1}
+@media (max-width:900px){.gift{grid-template-columns:1fr}.claim{grid-template-columns:1fr}}
 #modeSeg{border-radius:16px}
 @media (max-width:620px){#modeSeg{display:grid;width:100%}#modeSeg button{text-align:left;border-radius:12px}}
 </style>
@@ -251,6 +277,7 @@ footer strong{color:var(--ink)}
     <nav class="tabs" aria-label="Main">
       <a href="#home">Home</a>
       <a href="#calc">Calculator</a>
+      <a href="#gift">Gift</a>
       <a href="#plan">Plan</a>
       <a href="#account">Account</a>
       <a href="#dashboard">My Fund</a>
@@ -331,6 +358,10 @@ footer strong{color:var(--ink)}
       <div class="teaser">
         <div><p class="eyebrow">Savings calculator</p><h2 style="margin-top:10px;max-width:18em">How long until you can pay for it in cash?</h2><p class="lede" style="margin-top:12px">Put in what you want and what you can set aside. We'll show the date you're funded, or how much to save to hit your date.</p></div>
         <a class="btn rose" href="#calc">Run the numbers</a>
+      </div>
+      <div class="teaser" style="margin-top:20px">
+        <div><p class="eyebrow">Gift a Face Fund</p><h2 style="margin-top:10px;max-width:18em">Give her the treatment, <em>not the bill.</em></h2><p class="lede" style="margin-top:12px">Birthdays, holidays, the bridal party. Send money toward the treatment she wants. It goes into her own savings account and earns interest until she books.</p></div>
+        <a class="btn" href="#gift">Send a gift</a>
       </div>
     </div>
   </section>
@@ -413,6 +444,66 @@ footer strong{color:var(--ink)}
       <p class="sub" style="font-size:.74rem">Estimates only, not financial advice. Interest compounds monthly at the rate shown; real rates are variable.</p>
     </aside>
   </div>
+</div>
+
+<!-- GIFT -->
+<div data-view="gift" hidden>
+  <div class="wrap page-head">
+    <p class="eyebrow">Gift a Face Fund</p>
+    <h2>Give her the treatment.<br><em>Not the bill.</em></h2>
+    <p class="lede">Send money toward the treatment she's saving for. It lands in her own savings account, earns interest until she books, and she pays the provider in cash.</p>
+  </div>
+  <div class="wrap gift">
+    <div class="panel">
+      <div class="field" style="margin-top:0"><span class="lbl">Amount</span>
+        <div class="amts" id="gAmts"></div>
+        <div class="money" style="margin-top:6px"><span>$</span><input id="gAmt" inputmode="numeric" value="150" aria-label="Gift amount in dollars"></div>
+        <span class="small">Gifts from $25 to $500 in this preview.</span>
+      </div>
+      <div class="field"><label class="lbl" for="gTo">For</label><input class="txt" id="gTo" value="Sarah" maxlength="30"></div>
+      <div class="field"><label class="lbl" for="gToward">Toward</label>
+        <select class="txt" id="gToward"><option>her next Botox</option><option selected>her lip filler</option><option>her laser series</option><option>her facelift fund</option><option>whatever she's saving for</option></select></div>
+      <div class="field"><label class="lbl" for="gMsg">Your note</label><textarea class="txt" id="gMsg" maxlength="140">Happy birthday! This one's on me.</textarea></div>
+      <div class="field"><span class="lbl">Card design</span><div class="designs" id="gDesigns"></div></div>
+      <div class="field"><span class="lbl">Pay with</span>
+        <div class="pay" id="gPay">
+          <label><span><input type="radio" name="pay" value="wallet" checked>Apple Pay or Google Pay</span><span class="small">No fee</span></label>
+          <label><span><input type="radio" name="pay" value="debit">Debit card</span><span class="small">No fee</span></label>
+          <label><span><input type="radio" name="pay" value="bank">Bank account</span><span class="small">No fee</span></label>
+          <label><span><input type="radio" name="pay" value="credit">Credit card</span><span class="small">3% service fee</span></label>
+        </div>
+        <span class="small" id="gCreditNote" hidden>Some card issuers treat payments into a bank account as a cash advance, with their own fees and interest. Check with your card issuer.</span>
+      </div>
+      <div class="totals num">
+        <div class="row"><span>Gift</span><span id="gT1"></span></div>
+        <div class="row"><span>Service fee</span><span id="gT2"></span></div>
+        <div class="row" style="font-weight:700"><span>You pay</span><span id="gT3"></span></div>
+      </div>
+      <button class="btn rose" id="gSend" style="margin-top:20px">Send the gift</button>
+      <p class="small" id="gSent" style="margin-top:10px" aria-live="polite"></p>
+    </div>
+    <div style="display:grid;gap:20px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)">
+      <p class="eyebrow">What she gets</p>
+      <div class="gcard" id="gCard">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><span class="gt">Face Fund.</span><span style="font-size:.78rem;opacity:.8" id="gFor"></span></div>
+        <div><p class="ga num" id="gCA"></p><p style="font-size:.9rem;opacity:.85;margin-top:4px" id="gCT"></p></div>
+        <p class="gm" id="gCM"></p>
+        <div class="gf"><span>Saving face. Literally.</span><span>Claim at facefund</span></div>
+      </div>
+      <div class="panel num">
+        <p class="eyebrow">Left in savings until she books</p>
+        <div class="rows" id="gGrow"></div>
+        <p class="small" style="margin-top:10px">At a 4.00% APY placeholder rate, compounded monthly.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><p class="eyebrow" style="padding-bottom:16px">How she claims it</p></div>
+  <div class="wrap claim">
+    <div class="phone"><span class="n mono" style="color:var(--rose);font-size:.8rem">01</span><span class="k">Text or email</span><p class="v" id="gP1"></p><p class="small">She opens the card on her phone. No app needed to see it.</p></div>
+    <div class="phone"><span class="n mono" style="color:var(--rose);font-size:.8rem">02</span><span class="k">Claim</span><p class="v">Into her account</p><p class="small">She verifies who she is, then the money moves into her Face Fund Savings account at our partner bank, in her name. New to Face Fund? It takes about five minutes.</p></div>
+    <div class="phone"><span class="n mono" style="color:var(--rose);font-size:.8rem">03</span><span class="k">Earn, then book</span><p class="v">Paid in cash</p><p class="small">The gift earns interest and counts toward her goal. When she's funded, she books and pays the provider directly.</p></div>
+  </div>
+  <div class="wrap"><p class="disclose">Preview only: nothing is charged and no gift is sent. In the live product, gifts are deposited into the recipient's own account at Partner Bank, N.A., Member FDIC. Face Fund is not a bank and never holds the money. Gifts aren't Face Fund gift cards or store credit, and are subject to the partner bank's limits and identity checks; unclaimed gifts are refunded. Credit card availability depends on our payment partners.</p></div>
 </div>
 
 <!-- PLAN -->
@@ -825,8 +916,35 @@ document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
 ["cGoal","cHave","cBudget"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
 renderPicks(); runCalc();
 
+// ---------- gifting ----------
+const GDES=[{bg:"#111111",fg:"#FFFFFF"},{bg:"#8E2B2E",fg:"#FFFFFF"},{bg:"#F4E6E4",fg:"#111111"},{bg:"linear-gradient(135deg,#E8D6D2,#B56A64)",fg:"#111111"}];
+let gDes=1;
+function renderGift(){
+  const amt=Math.min(Math.max(num($("gAmt")),0),500), to=$("gTo").value.trim()||"her";
+  const pay=document.querySelector("#gPay input:checked").value, fee=pay==="credit"? Math.round(amt*3)/100 : 0;
+  $("gAmts").innerHTML=[50,100,150,250,500].map(a=>`<button aria-pressed="${a===amt}" data-a="${a}">$${a}</button>`).join("");
+  $("gAmts").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("gAmt").value=b.dataset.a;renderGift();});
+  $("gDesigns").innerHTML=GDES.map((d,k)=>`<button aria-pressed="${k===gDes}" aria-label="Design ${k+1}" data-k="${k}" style="background:${d.bg}"></button>`).join("");
+  $("gDesigns").querySelectorAll("button").forEach(b=>b.onclick=()=>{gDes=+b.dataset.k;renderGift();});
+  const d=GDES[gDes], c=$("gCard"); c.style.background=d.bg; c.style.color=d.fg;
+  $("gFor").textContent="For "+to; $("gCA").textContent=money(amt);
+  $("gCT").textContent="toward "+$("gToward").value.replace(/^her /,to==="her"?"her ":to+"'s ");
+  $("gCM").textContent=$("gMsg").value? "“"+$("gMsg").value+"”" : "";
+  $("gT1").textContent=money(amt); $("gT2").textContent=fee? "$"+fee.toFixed(2) : "$0"; $("gT3").textContent="$"+(amt+fee).toFixed(2);
+  $("gCreditNote").hidden=pay!=="credit";
+  const i=Math.pow(1.04,1/12)-1;
+  $("gGrow").innerHTML=[3,6,12].map(m=>`<div class="row"><span>After ${m} months</span><span>${"$"+(amt*Math.pow(1+i,m)).toFixed(2)}</span></div>`).join("");
+  $("gP1").textContent=`“${to==="her"?"Someone":"A friend"} sent you ${money(amt)}”`;
+  $("gSent").textContent="";
+}
+["gAmt","gTo","gMsg","gToward"].forEach(id=>$(id).addEventListener("input",renderGift));
+$("gPay").addEventListener("change",renderGift);
+$("gAmt").addEventListener("blur",()=>{const v=Math.min(Math.max(num($("gAmt")),25),500);$("gAmt").value=v;renderGift();});
+$("gSend").onclick=()=>{$("gSent").textContent="This is a design preview, so nothing was charged and no gift was sent.";};
+renderGift();
+
 // routing
-const views=["home","calc","plan","account","dashboard","providers"];
+const views=["home","calc","gift","plan","account","dashboard","providers"];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"home";
   document.querySelectorAll("[data-view]").forEach(d=>d.hidden=d.dataset.view!==v);
