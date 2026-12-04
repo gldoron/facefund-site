@@ -4,8 +4,8 @@
   "description": "A private savings plan for the procedure you've been planning.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#122430",
+  "background_color": "#FBF4EC",
+  "theme_color": "#1E3140",
   "icons": [
     {
       "src": "/icon-192.png",
