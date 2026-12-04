@@ -1,0 +1,31 @@
+name: Open redesign PR
+
+on:
+  push:
+    branches: [cursor/face-fund-concept-redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create pull request if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh pr list --base main --head cursor/face-fund-concept-redesign --json number --jq 'length' | grep -qx 0; then
+            gh pr create --base main --head cursor/face-fund-concept-redesign \
+              --title "Redesign Face Fund concept preview (private-bank)" \
+              --body-file docs/PR_BODY.md
+          else
+            echo "PR already exists"
+            gh pr list --base main --head cursor/face-fund-concept-redesign
+          fi
