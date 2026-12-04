@@ -247,8 +247,8 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   .hero-grid{display:flex;flex-direction:column}
   .hero-grid > div.reveal{display:contents}
   .hero-copy{order:1}
-  .hero-portrait{order:2;margin:1rem 0 0}
-  .hero-actions{order:3;width:100%;margin-top:1.25rem}
+  .hero-art{order:2;margin:1.25rem 0 0}
+  .hero-actions{order:3;width:100%;margin-top:1.35rem}
 }
 @media(min-width:960px){
   .hero-grid{grid-template-columns:1.05fr .95fr;gap:4.5rem;align-items:center}
@@ -261,44 +261,46 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   font-family:var(--display);font-style:italic;font-weight:500;color:var(--navy);
   font-size:clamp(1.55rem,3.2vw,2.15rem);line-height:1.2;margin:0 0 .85rem;letter-spacing:-.01em
 }
-.hero-portrait{
-  position:relative;aspect-ratio:4/5;overflow:hidden;
-  background:var(--ivory-2);
+.hero-art{
+  position:relative;min-height:clamp(20rem,52vw,28rem);overflow:hidden;
+  border:1px solid rgba(201,164,108,.28);
+  background:
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(255,252,247,.95), transparent 58%),
+    radial-gradient(ellipse 85% 70% at 12% 88%, rgba(239,211,196,.9), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 88% 78%, rgba(201,164,108,.4), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 40% 30%, rgba(245,230,207,.75), transparent 60%),
+    linear-gradient(165deg, #FFF9F3 0%, #F7E8DA 42%, #EFD3C4 100%);
+  color:var(--navy);
+  padding:clamp(1.6rem,3vw,2.1rem);
+  display:flex;flex-direction:column;justify-content:flex-end
 }
-.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.hero-portrait .frame{
-  position:absolute;inset:.75rem;border:1px solid rgba(255,249,243,.45);pointer-events:none
-}
-.hero-portrait .cap{
-  position:absolute;left:0;right:0;bottom:0;padding:1.8rem 1.1rem .95rem;
-  background:linear-gradient(transparent,rgba(18,36,48,.72));
-  color:rgba(255,249,243,.95);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase
-}
-.hero-portrait .cap b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:500;letter-spacing:.02em;text-transform:none;margin-bottom:.2rem}
-
-/* Editorial quote band */
-.quote-band{
-  padding:clamp(3rem,7vw,5rem) 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  position:relative;overflow:hidden
-}
-.quote-band::before{
-  content:"";position:absolute;right:-5%;top:-20%;width:42%;height:140%;
-  background:radial-gradient(circle, rgba(201,164,108,.18), transparent 65%);
+.hero-art::before{
+  content:"";position:absolute;inset:-18%;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(201,164,108,.36), transparent 42%),
+    radial-gradient(circle at 28% 70%, rgba(255,249,243,.55), transparent 45%);
   pointer-events:none
 }
-.quote-band .quote{
+.hero-art .ornament{
+  position:absolute;z-index:1;top:1.35rem;right:1.35rem;width:4.5rem;height:4.5rem;
+  border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-weight:500;color:#8A6A3A;font-size:1.55rem;
+  background:radial-gradient(circle at 35% 30%, #FFFCF8, #F5E6CF 70%, #E8D4B8);
+  box-shadow:0 8px 22px rgba(70,45,30,.08)
+}
+.hero-art .quote{
+  position:relative;z-index:1;
   font-family:var(--display);font-style:italic;font-weight:500;
-  font-size:clamp(1.85rem,4vw,2.85rem);line-height:1.25;color:var(--navy);
-  max-width:18em;margin:0;position:relative
+  font-size:clamp(1.65rem,3.2vw,2.35rem);line-height:1.28;letter-spacing:-.01em;
+  color:#1A2A36;max-width:14em;margin:0
 }
-.quote-band .meta{
-  margin-top:1.4rem;font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)
+.hero-art .meta{
+  position:relative;z-index:1;margin-top:1.15rem;
+  font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3E4F5C
 }
-
-/* Soft botanical SVG décor */
-.deco-botanical{position:absolute;opacity:.55;pointer-events:none;color:var(--gold);display:none}
-@media(min-width:800px){.deco-botanical{display:block}}
+.hero-art .deco-botanical{
+  position:absolute;z-index:0;left:6%;top:8%;width:42%;max-width:11rem;opacity:.45;color:var(--gold);pointer-events:none
+}
 .how-est{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.85rem}
 .how-est summary{cursor:pointer;font-size:.9rem;color:var(--ink-2);list-style:none}
 .how-est summary::-webkit-details-marker{display:none}
@@ -666,32 +668,25 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
         <p class="disc-inline">Face Fund is not a bank and does not hold your money. This page is an internal concept preview.</p>
         </div>
       </div>
-      <figure class="hero-portrait reveal">
-        <img src="/images/robin-portrait.jpg" width="640" height="800" alt="Robin Levine Shobin with her dog">
-        <div class="frame" aria-hidden="true"></div>
-        <figcaption class="cap"><b>Robin Levine Shobin</b>Founder, Face Fund</figcaption>
-      </figure>
+      <aside class="hero-art reveal" aria-label="Brand illustration">
+        <svg class="deco-botanical" viewBox="0 0 220 280" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <path d="M110 260 C108 180 40 140 70 70"/>
+            <path d="M110 260 C112 190 170 150 150 80"/>
+            <path d="M110 200 C70 170 55 120 80 95"/>
+            <path d="M110 180 C145 155 160 115 140 95"/>
+            <ellipse cx="78" cy="72" rx="18" ry="28" transform="rotate(-25 78 72)"/>
+            <ellipse cx="148" cy="82" rx="16" ry="26" transform="rotate(20 148 82)"/>
+            <ellipse cx="88" cy="100" rx="12" ry="20" transform="rotate(-10 88 100)"/>
+            <ellipse cx="138" cy="105" rx="11" ry="18" transform="rotate(15 138 105)"/>
+          </g>
+        </svg>
+        <div class="ornament" aria-hidden="true">F.</div>
+        <p class="quote">“Everyone is helping women spend.<br>Who is helping them save?”</p>
+        <p class="meta">Your face. Your money.</p>
+      </aside>
     </div>
   </div>
-
-  <section class="quote-band" aria-label="Brand statement">
-    <svg class="deco-botanical" width="220" height="280" viewBox="0 0 220 280" aria-hidden="true" style="right:6%;top:10%">
-      <g fill="none" stroke="currentColor" stroke-width="1.1" opacity=".7">
-        <path d="M110 260 C108 180 40 140 70 70"/>
-        <path d="M110 260 C112 190 170 150 150 80"/>
-        <path d="M110 200 C70 170 55 120 80 95"/>
-        <path d="M110 180 C145 155 160 115 140 95"/>
-        <ellipse cx="78" cy="72" rx="18" ry="28" transform="rotate(-25 78 72)"/>
-        <ellipse cx="148" cy="82" rx="16" ry="26" transform="rotate(20 148 82)"/>
-        <ellipse cx="88" cy="100" rx="12" ry="20" transform="rotate(-10 88 100)"/>
-        <ellipse cx="138" cy="105" rx="11" ry="18" transform="rotate(15 138 105)"/>
-      </g>
-    </svg>
-    <div class="wrap reveal">
-      <p class="quote">“Everyone is helping women spend.<br>Who is helping them save?”</p>
-      <p class="meta">Your face. Your money.</p>
-    </div>
-  </section>
 
   <section class="section reveal" id="why">
     <div class="wrap">
