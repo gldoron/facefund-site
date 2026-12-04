@@ -252,27 +252,56 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 }
 .side-note strong{color:var(--navy)}
 .hero-art{
-  position:relative;min-height:280px;border-radius:calc(var(--r) + 4px);overflow:hidden;
+  position:relative;min-height:300px;border-radius:calc(var(--r) + 6px);overflow:hidden;
   box-shadow:var(--shadow);
+  border:1px solid rgba(201,164,108,.28);
   background:
-    radial-gradient(120% 90% at 8% 0%, rgba(201,164,108,.38), transparent 55%),
-    radial-gradient(90% 80% at 100% 100%, rgba(239,211,196,.2), transparent 50%),
-    linear-gradient(160deg, var(--navy) 0%, var(--forest) 55%, #3A5348 100%);
-  color:var(--on-dark);padding:1.6rem;display:flex;flex-direction:column;justify-content:flex-end
+    radial-gradient(ellipse 70% 55% at 78% 18%, rgba(255,252,247,.95), transparent 58%),
+    radial-gradient(ellipse 85% 70% at 12% 88%, rgba(239,211,196,.9), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 88% 78%, rgba(201,164,108,.42), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 40% 30%, rgba(245,230,207,.75), transparent 60%),
+    linear-gradient(165deg, #FFF9F3 0%, #F7E8DA 42%, #EFD3C4 100%);
+  color:var(--navy);
+  padding:1.75rem 1.7rem 1.85rem;
+  display:flex;flex-direction:column;justify-content:flex-end
 }
 .hero-art::before{
-  content:"";position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-opacity='0.07' stroke='%23FAF7F0'%3E%3Cpath d='M0 30h60M30 0v60'/%3E%3C/g%3E%3C/svg%3E");
-  opacity:.5;pointer-events:none
+  /* soft luminous halo — no grid */
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(circle at 72% 22%, rgba(201,164,108,.38), transparent 42%),
+    radial-gradient(circle at 28% 70%, rgba(255,249,243,.55), transparent 45%);
+  pointer-events:none
+}
+.hero-art::after{
+  /* delicate gold ring accent */
+  content:"";position:absolute;top:1.15rem;right:1.15rem;width:5.1rem;height:5.1rem;
+  border-radius:50%;
+  border:1px solid rgba(201,164,108,.55);
+  box-shadow:0 0 0 6px rgba(255,249,243,.35), inset 0 0 24px rgba(201,164,108,.12);
+  pointer-events:none
 }
 .hero-art .quote{
-  position:relative;font-family:var(--display);font-size:clamp(1.45rem,2.8vw,1.9rem);
-  font-style:italic;line-height:1.25;max-width:16em;margin:0
+  position:relative;z-index:1;
+  font-family:var(--display);font-style:italic;font-weight:600;
+  font-size:clamp(1.7rem,3.4vw,2.25rem);
+  line-height:1.28;letter-spacing:-.01em;
+  color:#1A2A36; /* navy-ink, AA+ on blush/champagne */
+  max-width:14.5em;margin:0
 }
-.hero-art .meta{position:relative;margin-top:1rem;font-size:.9rem;color:rgba(250,247,240,.75)}
+.hero-art .meta{
+  position:relative;z-index:1;
+  margin-top:1.05rem;font-size:1rem;font-weight:600;letter-spacing:.02em;
+  color:#3E4F5C /* ≥4.5:1 on warm card */
+}
 .ornament{
-  position:absolute;top:1.3rem;right:1.3rem;width:4.5rem;height:4.5rem;border:1px solid rgba(184,148,90,.45);
-  border-radius:50%;display:grid;place-items:center;font-family:var(--display);color:var(--gold);font-size:1.6rem
+  position:absolute;z-index:1;top:1.35rem;right:1.35rem;width:4.7rem;height:4.7rem;
+  border:0;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--display);font-weight:600;
+  color:#8A6A3A;font-size:1.7rem;
+  background:radial-gradient(circle at 35% 30%, #FFFCF8, #F5E6CF 70%, #E8D4B8);
+  box-shadow:0 8px 22px rgba(70,45,30,.1)
 }
 
 /* Cards / grids */
@@ -381,17 +410,17 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 .result-card .big{
   font-family:var(--display);font-size:clamp(2.2rem,4vw,3.1rem);margin:.2rem 0 .5rem;line-height:1
 }
-.result-card .sub{color:rgba(250,247,240,.8);margin:0 0 1rem}
+.result-card .sub{color:rgba(255,249,243,.92);margin:0 0 1rem}
 .result-card .rows{display:grid;gap:.55rem;margin:1rem 0}
-.result-card .row{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;border-top:1px solid rgba(250,247,240,.12);padding-top:.55rem}
+.result-card .row{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;border-top:1px solid rgba(250,247,240,.18);padding-top:.55rem;color:rgba(255,249,243,.95)}
 .progress-track{
-  height:.7rem;background:rgba(250,247,240,.15);border-radius:999px;overflow:hidden;margin:1rem 0 .4rem
+  height:.7rem;background:rgba(250,247,240,.2);border-radius:999px;overflow:hidden;margin:1rem 0 .4rem
 }
 .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),#D4BE8A);width:0;transition:width .4s ease}
-.chart-box{margin-top:.8rem;color:rgba(250,247,240,.9)}
+.chart-box{margin-top:.8rem;color:rgba(255,249,243,.95)}
 .chart-box svg{width:100%;height:auto}
 .err{color:#F2C7C7;font-size:.88rem;margin:.4rem 0 0}
-.calc-note{font-size:.85rem;color:rgba(250,247,240,.65);margin-top:1rem}
+.calc-note{font-size:.88rem;color:rgba(255,249,243,.88);margin-top:1rem}
 
 /* Founder */
 .founder-grid{display:grid;gap:1.75rem;align-items:center}
@@ -418,6 +447,27 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 /* Banking / press / providers / testimonials */
 .bank-grid{display:grid;gap:1rem}
 @media(min-width:800px){.bank-grid{grid-template-columns:1.2fr .8fr}}
+.checkin-card{
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(201,164,108,.22), transparent 55%),
+    linear-gradient(180deg, #FFF9F3, #F7E8DA);
+  border-color:rgba(201,164,108,.35);
+  box-shadow:var(--shadow-soft)
+}
+.checkin-card h3{color:var(--navy);margin:.35rem 0 0}
+.checkin-card .muted{color:#3E4F5C}
+.plan-summary{
+  background:
+    radial-gradient(100% 80% at 0% 0%, rgba(201,164,108,.18), transparent 55%),
+    linear-gradient(180deg, #FFF9F3, #F2E6DA);
+  border-color:rgba(201,164,108,.3)
+}
+.plan-summary .bigbal{color:var(--navy);font-family:var(--display);font-size:clamp(2.2rem,4vw,2.8rem);margin:.2rem 0}
+.plan-row{
+  display:flex;justify-content:space-between;padding:.45rem 0;
+  border-top:1px solid var(--line);color:var(--ink)
+}
+.chart-on-light{color:var(--navy)}
 .wordmark{
   font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;letter-spacing:.02em;margin:.4rem 0 0
 }
@@ -643,7 +693,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       </div>
       <aside class="hero-art" aria-label="Brand illustration">
         <div class="ornament" aria-hidden="true">F.</div>
-        <p class="quote">“Everyone is helping women spend. Who is helping them save?”</p>
+        <p class="quote">“Everyone is helping women spend.<br>Who is helping them save?”</p>
         <p class="meta">Your face. Your money.</p>
       </aside>
     </div>
@@ -833,15 +883,15 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
           </ul>
           <p class="disc-inline">Face Fund is not a bank. Deposits, if offered in a future product, would be held at a partner bank. No FDIC claim is made for Face Fund itself. Concept preview only.</p>
         </article>
-        <article class="panel" style="background:var(--navy);color:var(--on-dark);border-color:transparent">
+        <article class="panel checkin-card">
           <p class="eyebrow">Withdrawal check-in</p>
-          <h3 style="color:var(--on-dark)">Still saving for your facelift?</h3>
-          <p style="color:rgba(255,249,243,.8)">You’re 42% of the way to your goal. You can withdraw everything now — this is just a pause to confirm.</p>
+          <h3>Still saving for your facelift?</h3>
+          <p class="muted" style="margin:.55rem 0 0">You’re 42% of the way to your goal. You can withdraw everything now — this is just a pause to confirm.</p>
           <div class="btn-row">
             <span class="btn gold" style="pointer-events:none">Keep saving</span>
-            <span class="btn ghost on-dark" style="pointer-events:none">Withdraw anyway</span>
+            <span class="btn ghost" style="pointer-events:none">Withdraw anyway</span>
           </div>
-          <p class="calc-note">UI preview · illustrative · not a live account</p>
+          <p class="hint" style="margin-top:.9rem">UI preview · illustrative · not a live account</p>
         </article>
       </div>
 
@@ -973,14 +1023,14 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
         <p class="hint" id="gSent" style="margin-top:.8rem"></p>
       </div>
       <div>
-        <div class="gift-card" id="gCard" style="background:#1E3140;color:#FFF9F3">
+        <div class="gift-card" id="gCard" style="background:linear-gradient(145deg,#FFF9F3,#F5E6CF);color:#1E3140;border:1px solid rgba(201,164,108,.35)">
           <div>
-            <p class="eyebrow" style="color:#C9A46C" id="gFor">For Alex</p>
+            <p class="eyebrow" style="color:#8A6A3A" id="gFor">For Alex</p>
             <p class="amt num" id="gCA">$150</p>
             <p id="gCT">toward Alex's facelift fund</p>
-            <p id="gCM" style="opacity:.8"></p>
+            <p id="gCM" style="opacity:.92"></p>
           </div>
-          <p style="margin:0;opacity:.7">Face Fund.</p>
+          <p style="margin:0;opacity:.9;font-weight:600">Face Fund.</p>
         </div>
         <div class="panel" style="margin-top:1rem">
           <p class="eyebrow">If it sits and earns <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
@@ -1009,22 +1059,22 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
         </div>
         <div id="treatments"></div>
       </div>
-      <div class="panel" style="background:var(--navy);color:var(--on-dark)">
+      <div class="panel plan-summary">
         <p class="eyebrow">Plan summary <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-        <p class="bigbal num" id="sTotal" style="color:var(--on-dark)">$0</p>
-        <p id="sItems" style="color:rgba(250,247,240,.75)">Choose a procedure to begin.</p>
+        <p class="bigbal num" id="sTotal">$0</p>
+        <p id="sItems" class="muted">Choose a procedure to begin.</p>
         <div class="field" style="margin-top:1rem">
-          <label for="months" style="color:var(--on-dark)">Months to save · <span id="sMonthsLbl">10 months</span></label>
+          <label for="months">Months to save · <span id="sMonthsLbl">10 months</span></label>
           <input id="months" type="range" min="3" max="36" value="10">
         </div>
         <div class="rows" style="margin:1rem 0">
-          <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid rgba(250,247,240,.15)"><span>Monthly</span><span class="num" id="sMonth">$0</span></div>
-          <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid rgba(250,247,240,.15)"><span>Every 2 weeks</span><span class="num" id="sPay">$0</span></div>
-          <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid rgba(250,247,240,.15)"><span>Modeled interest</span><span class="num" id="sInt">+$0</span></div>
+          <div class="plan-row"><span>Monthly</span><span class="num" id="sMonth">$0</span></div>
+          <div class="plan-row"><span>Every 2 weeks</span><span class="num" id="sPay">$0</span></div>
+          <div class="plan-row"><span>Modeled interest</span><span class="num" id="sInt">+$0</span></div>
         </div>
-        <div id="chart" class="chart-box"></div>
+        <div id="chart" class="chart-box chart-on-light"></div>
         <button class="btn gold block" type="button" id="savePlan" style="margin-top:1rem">Save my plan</button>
-        <p class="calc-note">Uses a 0% default yield unless you change assumptions in the calculator. Not a guaranteed return.</p>
+        <p class="hint" style="margin-top:.9rem">Uses a 0% default yield unless you change assumptions in the calculator. Not a guaranteed return.</p>
       </div>
     </div>
   </div>
@@ -1275,7 +1325,7 @@ function calcPlan(){
   $("sPay").textContent = fmt(dep*12/26);
   $("sMonth").textContent = fmt(dep);
   $("sInt").textContent = "+" + fmt(interest);
-  $("chart").innerHTML = chartSVG(total,0,dep,i,Math.max(n,1), true);
+  $("chart").innerHTML = chartSVG(total,0,dep,i,Math.max(n,1), false);
 }
 $("months").addEventListener("input",calcPlan);
 document.querySelectorAll("#citySeg button").forEach(b=>b.onclick=()=>{
@@ -1688,7 +1738,12 @@ renderGuideChoices();
 setGuideStep(1, {scroll:false});
 
 /* ---------- gifting ---------- */
-const GDES=[{bg:"#1E3140",fg:"#FFF9F3"},{bg:"#2A4038",fg:"#FFF9F3"},{bg:"#C9A46C",fg:"#1E3140"},{bg:"linear-gradient(135deg,#F3EBD9,#C9A46C)",fg:"#1E3140"}];
+const GDES=[
+  {bg:"linear-gradient(145deg,#FFF9F3,#F5E6CF)",fg:"#1E3140"},
+  {bg:"linear-gradient(145deg,#F7E8DA,#EFD3C4)",fg:"#1E3140"},
+  {bg:"#C9A46C",fg:"#1E3140"},
+  {bg:"linear-gradient(135deg,#1E3140,#2A4038)",fg:"#FFF9F3"}
+];
 let gDes=0;
 function renderGift(){
   const raw=num($("gAmt"));
@@ -1699,6 +1754,7 @@ function renderGift(){
   $("gDesigns").innerHTML=GDES.map((d,k)=>`<button type="button" aria-pressed="${k===gDes}" aria-label="Design ${k+1}" data-k="${k}" style="background:${d.bg}"></button>`).join("");
   $("gDesigns").querySelectorAll("button").forEach(b=>b.onclick=()=>{gDes=+b.dataset.k;renderGift();});
   const d=GDES[gDes], c=$("gCard"); c.style.background=d.bg; c.style.color=d.fg;
+  $("gFor").style.color = d.fg === "#FFF9F3" ? "#E2C48A" : "#8A6A3A";
   $("gFor").textContent="For "+to; $("gCA").textContent=money(amt);
   $("gCT").textContent="toward "+$("gToward").value.replace(/^her /,to==="her"?"her ":to+"'s ");
   $("gCM").textContent=$("gMsg").value? "“"+$("gMsg").value+"”" : "";
