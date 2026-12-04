@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Face Fund</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Face Fund deck look: white ground, black Times-style bold serif, one burgundy accent. */
+:root{
+  --pearl:#FFFFFF; --pearl-2:#F3F0EC; --card:#FFFFFF; --ink:#111111; --ink-2:#3B3836; --muted:#77716C;
+  --rose:#8E2B2E; --rose-soft:#F4E6E4; --gold:#B56A64; --line:#E3DED9; --navy:#111111; --on-navy:#FFFFFF;
+  --good:#2F7D5B;
+  --display:"Tinos", "Times New Roman", Times, serif;
+  --sans:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pearl:#121110; --pearl-2:#1C1A19; --card:#1A1817; --ink:#F6F2EE; --ink-2:#CBC4BE; --muted:#958D87; --rose:#E0938B; --rose-soft:#3A2223; --gold:#C98A82; --line:#34302D; --navy:#F6F2EE; --on-navy:#121110; --good:#6FC79D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pearl:#121110; --pearl-2:#1C1A19; --card:#1A1817; --ink:#F6F2EE; --ink-2:#CBC4BE; --muted:#958D87; --rose:#E0938B; --rose-soft:#3A2223; --gold:#C98A82; --line:#34302D; --navy:#F6F2EE; --on-navy:#121110; --good:#6FC79D; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--pearl);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--pearl)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6.2vw,5rem);line-height:1.02}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.08}
+h3{font-size:1.35rem;line-height:1.2}
+em{font-style:italic;color:var(--rose)}
+p{margin:0}
+.lede{font-size:1.12rem;color:var(--ink-2);max-width:34em}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--pearl) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:baseline;gap:0;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;white-space:nowrap}
+.logo .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block;margin-left:3px}
+nav.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{text-decoration:none;font-size:.9rem;padding:8px 12px;border-radius:999px;color:var(--ink-2);white-space:nowrap}
+nav.tabs a[aria-current="page"]{background:var(--navy);color:var(--on-navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
+
+section{padding-block:72px}
+.hair{border-top:1px solid var(--line)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:64px 56px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .fine{margin-top:18px;font-size:.82rem;color:var(--muted)}
+.statement{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35);position:relative}
+.statement .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.statement .acct{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.bigbal{font-family:var(--display);font-size:3rem;line-height:1;margin-top:18px}
+.bigbal small{font-size:1.2rem;color:var(--muted)}
+.prog{height:8px;background:var(--pearl-2);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--rose));border-radius:99px}
+.rows{display:grid;gap:10px;margin-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.row span:first-child{color:var(--ink-2)}
+.stamp{position:absolute;top:-14px;right:22px;background:var(--rose-soft);color:var(--rose);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding-block:14px}
+.ticker div{display:inline-block;animation:tick 40s linear infinite;font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--ink-2)}
+.ticker b{font-style:normal;font-family:var(--mono);font-weight:400;font-size:.85rem;color:var(--muted);margin:0 28px 0 10px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.step{border-top:1px solid var(--ink);padding-top:18px}
+.step .n{font-family:var(--mono);font-size:.8rem;color:var(--rose)}
+.step h3{margin:8px 0 8px}
+.step p{color:var(--ink-2);font-size:.96rem}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:36px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.compare > div{padding:28px}
+.compare > div + div{border-left:1px solid var(--line);background:var(--rose-soft)}
+.compare .fig{font-family:var(--display);font-size:2.6rem;line-height:1;margin:12px 0 6px}
+.compare ul{margin:16px 0 0;padding-left:18px;color:var(--ink-2);font-size:.93rem}
+
+.markets{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.cities{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.city{background:var(--navy);color:var(--on-navy);border-radius:var(--r);padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.city .eyebrow{color:color-mix(in srgb,var(--on-navy) 65%,transparent)}
+.city h3{font-size:1.7rem}
+.city.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.city.alt .eyebrow{color:var(--muted)}
+
+footer{background:var(--pearl-2);border-top:1px solid var(--line);padding-block:40px 56px;font-size:.8rem;color:var(--ink-2)}
+footer .legal{display:grid;gap:10px;max-width:70em}
+footer strong{color:var(--ink)}
+
+/* plan builder */
+.page-head{padding-block:48px 8px;display:grid;gap:12px}
+.builder{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:start;padding-block:24px 72px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.seg{display:inline-flex;background:var(--pearl-2);border-radius:99px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:99px;font-size:.88rem;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.tgroup{margin-top:22px}
+.tgroup h4{margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.treat{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.treat .nm{font-weight:600}
+.treat .meta{font-size:.82rem;color:var(--muted)}
+.treat .px{font-family:var(--mono);font-size:.85rem;color:var(--ink-2);text-align:right;min-width:84px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px}
+.qty button{border:0;background:transparent;width:32px;height:32px;font-size:1.05rem}
+.qty span{min-width:22px;text-align:center;font-family:var(--mono);font-size:.9rem}
+.treat.on .nm{color:var(--rose)}
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);background:var(--navy);color:var(--on-navy);border-radius:var(--r);padding:26px;display:grid;gap:16px}
+.summary .eyebrow{color:color-mix(in srgb,var(--on-navy) 60%,transparent)}
+.summary .big{font-family:var(--display);font-size:2.8rem;line-height:1}
+.summary .sub{font-size:.88rem;opacity:.75}
+.summary hr{border:0;border-top:1px solid color-mix(in srgb,var(--on-navy) 20%,transparent);margin:0;width:100%}
+.summary .row span:first-child{color:inherit;opacity:.75}
+.summary input[type=range]{width:100%;accent-color:var(--rose)}
+.summary .btn{background:var(--rose);border-color:var(--rose);color:#fff;justify-content:center}
+.chart svg{width:100%;height:auto;display:block}
+
+/* account */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-block:24px 32px}
+.choice{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px}
+.choice.feature{border:1.5px solid var(--navy)}
+.choice .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--rose-soft);color:var(--rose)}
+.choice ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.94rem;display:grid;gap:6px}
+.apy{display:flex;align-items:baseline;gap:10px}
+.apy b{font-family:var(--display);font-weight:400;font-size:3.4rem;line-height:1}
+.choice .btn{align-self:flex-start;margin-top:auto}
+.fdic{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+.fdic .badge{font-family:var(--mono);font-size:.7rem;border:1px solid var(--ink);padding:2px 6px;border-radius:4px;white-space:nowrap;color:var(--ink)}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:8px 72px}
+.howto .step p{font-size:.9rem}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:var(--card);border-radius:20px;max-width:420px;width:100%;padding:26px;display:grid;gap:14px;max-height:90vh;overflow:auto}
+.modal .bank{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:transparent;width:100%;text-align:left}
+.modal .bank:hover{border-color:var(--ink)}
+.modal .note{font-size:.8rem;color:var(--muted)}
+
+/* dashboard */
+.dash{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;padding-block:24px 72px}
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.example{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:4px 10px;border-radius:99px}
+.goal{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.ring{width:170px;height:170px}
+.ring text{font-family:var(--display);fill:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:22px}
+.kpis div{padding:16px 14px 0 0}
+.kpis div + div{padding-left:14px;border-left:1px solid var(--line)}
+.kpis b{display:block;font-family:var(--display);font-weight:400;font-size:1.7rem}
+.kpis span{font-size:.8rem;color:var(--muted)}
+.timeline{display:grid;gap:0;margin-top:8px}
+.tl{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.tl .d{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pill{font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.pill.soon{background:var(--rose-soft);color:var(--rose)}
+.pill.later{background:var(--pearl-2);color:var(--ink-2)}
+.side{display:grid;gap:24px;align-content:start}
+.nudge{background:var(--rose-soft);border-radius:var(--r);padding:22px;display:grid;gap:10px}
+.nudge h3{font-size:1.2rem}
+.streak{display:flex;gap:6px;margin-top:6px}
+.streak i{width:22px;height:22px;border-radius:50%;background:var(--rose);opacity:.9}
+.streak i.off{background:transparent;border:1.5px dashed var(--line)}
+.tx{display:grid;gap:0}
+.tx div{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:.9rem}
+.tx div span:last-child{font-family:var(--mono);color:var(--good)}
+
+/* providers */
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-block:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:24px}
+.prov{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.prov .ph{aspect-ratio:16/9;max-width:100%;position:relative}
+.prov .ph span{position:absolute;left:14px;bottom:12px;font-family:var(--display);font-style:italic;color:#fff;font-size:1.4rem;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.prov .bd{padding:18px;display:grid;gap:10px}
+.prov .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.74rem;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--ink-2)}
+.perk{background:var(--pearl-2);border-radius:10px;padding:10px 12px;font-size:.86rem}
+.perk b{color:var(--rose)}
+.disclose{font-size:.82rem;color:var(--muted);padding-bottom:72px;max-width:60em}
+
+@media (max-width:900px){
+  .hero,.markets,.builder,.dash{grid-template-columns:1fr}
+  .steps,.howto{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .summary{position:static}
+}
+@media (max-width:620px){
+  section{padding-block:52px}
+  .steps,.howto,.grid3,.choices,.compare,.cities{grid-template-columns:1fr}
+  .compare > div + div{border-left:0;border-top:1px solid var(--line)}
+  .goal{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .treat{grid-template-columns:1fr auto}
+  .treat .px{grid-column:1;text-align:left}
+  .bar{gap:12px}
+  .logo{font-size:1.2rem}
+  nav.tabs a{padding:7px 9px;font-size:.84rem}
+  .kpis b{font-size:1.35rem}
+  .teaser{grid-template-columns:1fr}
+  .fit{grid-template-columns:1fr auto}
+  .fit .m{grid-column:1}
+}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;padding-block:24px 72px}
+.field{display:grid;gap:8px;margin-top:24px}
+.field .lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.money{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--pearl);padding:0 14px}
+.money > span{font-family:var(--display);font-size:1.6rem;color:var(--muted)}
+.money input{border:0;background:transparent;font-family:var(--display);font-size:1.9rem;color:var(--ink);padding:10px 4px;width:100%;min-width:0;outline:none}
+.money:focus-within{border-color:var(--ink)}
+.money select{border:0;background:transparent;font:inherit;font-size:.9rem;color:var(--ink-2);padding:6px 0;max-width:46%}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:.86rem;color:var(--ink-2)}
+.picks button[aria-pressed="true"]{border-color:var(--rose);background:var(--rose-soft);color:var(--rose);font-weight:600}
+.calc input[type=range]{width:100%;accent-color:var(--rose)}
+.small{font-size:.8rem;color:var(--muted)}
+.answer{background:var(--navy);color:var(--on-navy);border-radius:var(--r);padding:28px;display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
+.answer .eyebrow{color:color-mix(in srgb,var(--on-navy) 60%,transparent)}
+.answer .big{font-family:var(--display);font-size:clamp(2.3rem,5vw,3.3rem);line-height:1.02}
+.answer .sub{font-size:.92rem;opacity:.8}
+.answer hr{border:0;border-top:1px solid color-mix(in srgb,var(--on-navy) 20%,transparent);margin:0;width:100%}
+.answer .row span:first-child{color:inherit;opacity:.75}
+.answer .debt{background:color-mix(in srgb,var(--on-navy) 9%,transparent);border-radius:10px;padding:12px 14px;font-size:.86rem;line-height:1.45}
+.answer .btn{background:var(--rose);border-color:var(--rose);color:#fff;justify-content:center}
+.fits{display:grid}
+.fit{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--on-navy) 15%,transparent);font-size:.9rem}
+.fit .m{font-family:var(--mono);font-size:.8rem;opacity:.75}
+.fit .ok{color:#8FD4AE;font-weight:600}.fit .no{opacity:.6}
+.teaser{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.answer{position:static}}
+#modeSeg{border-radius:16px}
+@media (max-width:620px){#modeSeg{display:grid;width:100%}#modeSeg button{text-align:left;border-radius:12px}}
+</style>
+</head><body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Face Fund home">Face Fund<span class="dot"></span></a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#calc">Calculator</a>
+      <a href="#plan">Plan</a>
+      <a href="#account">Account</a>
+      <a href="#dashboard">My Fund</a>
+      <a href="#providers">Providers</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-view="home">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Savings for aesthetic treatments</p>
+      <h1 style="margin-top:14px">Saving face.<br><em>Literally.</em></h1>
+      <p class="lede" style="margin-top:22px">A financial wellness platform for women who want to plan and save for aesthetic procedures without going into debt. Save in a high-yield account in your own name, then pay cash when you book.</p>
+      <div class="ctas">
+        <a class="btn" href="#calc">How long will it take?</a>
+        <a class="btn ghost" href="#plan">Build my plan</a>
+      </div>
+      <p class="fine">Face Fund is not a bank. Face Fund Savings is offered by our partner bank, Member FDIC.</p>
+    </div>
+    <div class="statement" aria-label="Example savings statement">
+      <span class="stamp">Example</span>
+      <div class="head">
+        <div><p class="eyebrow">Face Fund Savings</p><p class="acct">Partner Bank, N.A. ···· 4417</p></div>
+        <p class="acct num" id="heroApy">4.00% APY</p>
+      </div>
+      <p class="bigbal num">$1,240<small>.18</small></p>
+      <p style="font-size:.88rem;color:var(--ink-2)">saved toward <b>$2,150</b> · Spring refresh</p>
+      <div class="prog"><i style="width:58%"></i></div>
+      <div class="rows num">
+        <div class="row"><span>Next deposit</span><span>$85 · Fri, Dec 5</span></div>
+        <div class="row"><span>Interest earned this year</span><span>+$21.34</span></div>
+        <div class="row"><span>Next treatment</span><span>Botox · Feb 14</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 style="margin-top:12px;max-width:16em">A savings plan built around your treatment calendar.</h2>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Price your plan</h3><p>Pick treatments and how often you get them. We price them for your city and turn the total into a deposit that fits your paycheck.</p></div>
+        <div class="step"><span class="n">02</span><h3>Save where it earns</h3><p>Link the savings account you already have, or open Face Fund Savings with our partner bank. The money stays in an account in your name.</p></div>
+        <div class="step"><span class="n">03</span><h3>Book in cash</h3><p>We track every deposit, keep your streak, and tell you when you're funded. Book with a vetted provider and claim saver perks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hair">
+    <div class="wrap">
+      <p class="eyebrow">Save it vs. finance it</p>
+      <h2 style="margin-top:12px;max-width:18em">The same $1,500 of treatments, two ways.</h2>
+      <div class="compare num">
+        <div>
+          <p class="eyebrow">Financed at 26.99% APR, 12 months</p>
+          <p class="fig">−$228</p>
+          <p style="color:var(--ink-2)">in interest you pay the lender</p>
+          <ul><li>$144 a month for a year after the treatment</li><li>A new credit line on your report</li></ul>
+        </div>
+        <div>
+          <p class="eyebrow">Saved at 4.00% APY, 12 months</p>
+          <p class="fig" style="color:var(--rose)">+$27</p>
+          <p style="color:var(--ink-2)">in interest the bank pays you</p>
+          <ul><li>$123 a month before the treatment</li><li>Nothing owed when you walk out</li></ul>
+        </div>
+      </div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:12px">Illustration only. Financing assumes a fixed 26.99% APR over 12 equal payments. Savings assume 12 monthly deposits at a 4.00% APY placeholder rate, compounded monthly. Rates vary.</p>
+    </div>
+  </section>
+
+  <section class="hair">
+    <div class="wrap">
+      <div class="teaser">
+        <div><p class="eyebrow">Savings calculator</p><h2 style="margin-top:10px;max-width:18em">How long until you can pay for it in cash?</h2><p class="lede" style="margin-top:12px">Put in what you want and what you can set aside. We'll show the date you're funded, or how much to save to hit your date.</p></div>
+        <a class="btn rose" href="#calc">Run the numbers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hair">
+    <div class="wrap markets">
+      <div>
+        <p class="eyebrow">Where we are</p>
+        <h2 style="margin-top:12px">Open nationwide. Launching our provider network on both coasts.</h2>
+        <p class="lede" style="margin-top:18px">Anyone in the US can save with Face Fund. Our first vetted provider partners and saver perks are in New York and Los Angeles, with more cities to follow.</p>
+      </div>
+      <div class="cities">
+        <div class="city"><p class="eyebrow">Launch market</p><h3>New York</h3><p style="font-size:.85rem;opacity:.8">Manhattan · Brooklyn</p></div>
+        <div class="city"><p class="eyebrow">Launch market</p><h3>Los Angeles</h3><p style="font-size:.85rem;opacity:.8">Beverly Hills · Santa Monica · Silver Lake</p></div>
+        <div class="city alt" style="grid-column:1/-1;min-height:0"><p class="eyebrow">Everywhere else</p><p style="margin-top:6px">Save and track nationwide today. Provider perks arrive in your city as partners join.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CALCULATOR -->
+<div data-view="calc" hidden>
+  <div class="wrap page-head">
+    <p class="eyebrow">Savings calculator</p>
+    <h2>What will it take to pay in cash?</h2>
+    <p class="lede">Pick a treatment or type any amount, then tell us your budget or your date.</p>
+  </div>
+  <div class="wrap calc">
+    <div class="panel">
+      <div class="seg" role="group" aria-label="What do you want to know" id="modeSeg">
+        <button aria-pressed="true" data-m="time">How long will it take?</button>
+        <button aria-pressed="false" data-m="amount">How much should I save?</button>
+        <button aria-pressed="false" data-m="budget">What fits my budget?</button>
+      </div>
+
+      <div id="goalFields">
+        <div class="field">
+          <span class="lbl">I'm saving for</span>
+          <div class="picks" id="picks"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="cGoal">Goal amount</label>
+          <div class="money"><span>$</span><input id="cGoal" inputmode="numeric" value="2,000" aria-label="Goal amount in dollars"></div>
+          <span class="small" id="cGoalNote">Typical US price. Your provider sets the final price.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="cHave">Already saved</label>
+        <div class="money"><span>$</span><input id="cHave" inputmode="numeric" value="0" aria-label="Already saved in dollars"></div>
+      </div>
+
+      <div class="field" id="fBudget">
+        <label class="lbl" for="cBudget">I can set aside</label>
+        <div class="money"><span>$</span><input id="cBudget" inputmode="numeric" value="150" aria-label="Amount you can save"><select id="cFreq" aria-label="How often">
+          <option value="12">a month</option><option value="26">a paycheck (every 2 weeks)</option><option value="24">a paycheck (twice a month)</option><option value="52">a week</option></select></div>
+      </div>
+
+      <div class="field" id="fDate" hidden>
+        <span class="lbl">I want it by</span>
+        <div style="display:flex;justify-content:space-between;gap:12px"><b id="cDateLbl" class="num"></b><span class="small" id="cMonthsLbl"></span></div>
+        <input type="range" id="cMonths" min="1" max="60" value="6" aria-label="Months from now">
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="cApy">Savings rate (APY)</label>
+        <div class="money" style="max-width:200px"><input id="cApy" inputmode="decimal" value="4.00" aria-label="Savings rate APY percent" style="font-size:1.4rem"><span style="font-size:1.2rem">%</span></div>
+        <span class="small">Placeholder rate. High-yield savings rates change; use your bank's.</span>
+      </div>
+    </div>
+
+    <aside class="answer" aria-live="polite">
+      <div><p class="eyebrow" id="aEyebrow"></p><p class="big num" id="aBig"></p><p class="sub" id="aSub" style="margin-top:8px"></p></div>
+      <hr>
+      <div class="rows num" id="aRows"></div>
+      <div class="chart" id="aChart"></div>
+      <div class="fits num" id="aFits" hidden></div>
+      <p class="debt" id="aDebt"></p>
+      <a class="btn" href="#account">Start saving →</a>
+      <p class="sub" style="font-size:.74rem">Estimates only, not financial advice. Interest compounds monthly at the rate shown; real rates are variable.</p>
+    </aside>
+  </div>
+</div>
+
+<!-- PLAN -->
+<div data-view="plan" hidden>
+  <div class="wrap page-head">
+    <p class="eyebrow">Step 1 of 2 · Your plan</p>
+    <h2>What are you saving for?</h2>
+    <p class="lede">Prices are typical ranges, and they run higher in New York and Los Angeles. Your provider sets the final price.</p>
+  </div>
+  <div class="wrap builder">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <p class="eyebrow">Price for</p>
+        <div class="seg" role="group" aria-label="City pricing" id="citySeg">
+          <button aria-pressed="false" data-city="us">US average</button>
+          <button aria-pressed="true" data-city="ny">New York</button>
+          <button aria-pressed="false" data-city="la">Los Angeles</button>
+        </div>
+      </div>
+      <div id="treatments"></div>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <div><p class="eyebrow">Your plan total</p><p class="big num" id="sTotal">$0</p><p class="sub" id="sItems">Nothing selected yet</p></div>
+      <hr>
+      <div>
+        <div class="row"><span>Fully funded in</span><span class="num" id="sMonthsLbl">10 months</span></div>
+        <input type="range" id="months" min="3" max="36" value="10" aria-label="Months to save">
+      </div>
+      <div class="rows num">
+        <div class="row"><span>Per paycheck (every 2 weeks)</span><b id="sPay">$0</b></div>
+        <div class="row"><span>Or per month</span><span id="sMonth">$0</span></div>
+        <div class="row"><span>Interest you earn</span><span id="sInt">$0</span></div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <a class="btn" href="#account">Choose where to save →</a>
+      <p class="sub" style="font-size:.74rem">Assumes a 4.00% APY placeholder rate compounded monthly. Rates are variable.</p>
+    </aside>
+  </div>
+</div>
+
+<!-- ACCOUNT -->
+<div data-view="account" hidden>
+  <div class="wrap page-head">
+    <p class="eyebrow">Step 2 of 2 · Where your money lives</p>
+    <h2>Your money stays in your name.</h2>
+    <p class="lede">Face Fund never holds your money. Save in an account you already have, or open one with our partner bank in about five minutes.</p>
+  </div>
+  <div class="wrap choices">
+    <div class="choice feature">
+      <span class="tag">Recommended</span>
+      <h3>Open Face Fund Savings</h3>
+      <div class="apy"><b class="num">4.00%</b><span>APY*</span></div>
+      <ul>
+        <li>High-yield savings at Partner Bank, N.A., Member FDIC</li>
+        <li>No monthly fees and no minimum balance</li>
+        <li>Separate from your everyday account, so the money stays put</li>
+        <li>Progress updates automatically in Face Fund</li>
+      </ul>
+      <button class="btn rose" id="openAcct">Open my account</button>
+      <div class="fdic"><span class="badge">FDIC</span><span>Deposits are insured by the FDIC up to $250,000 per depositor, for each account ownership category, through Partner Bank, N.A., Member FDIC. Face Fund is not a bank and is not FDIC-insured.</span></div>
+    </div>
+    <div class="choice">
+      <span class="tag" style="background:var(--pearl-2);color:var(--ink-2)">Keep your bank</span>
+      <h3>Link an account you already have</h3>
+      <p style="color:var(--ink-2)">Connect any savings account read-only. We can see the balance so we can track your progress. We can never move your money.</p>
+      <ul>
+        <li>Works with most US banks and credit unions</li>
+        <li>Read-only connection that you can disconnect any time</li>
+        <li>Your bank's interest rate and terms apply</li>
+      </ul>
+      <button class="btn ghost" id="linkAcct">Link my bank</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow" style="padding-bottom:16px">Then set it and forget it</p>
+  </div>
+  <div class="wrap howto">
+    <div class="step"><span class="n">01</span><h3>Set the transfer</h3><p>Schedule a recurring transfer at your bank for the amount in your plan. We walk you through it.</p></div>
+    <div class="step"><span class="n">02</span><h3>We watch the balance</h3><p>Each deposit counts toward your goal and keeps your streak alive.</p></div>
+    <div class="step"><span class="n">03</span><h3>Nudges, not nagging</h3><p>If a deposit is missed, you get one reminder and an updated date.</p></div>
+    <div class="step"><span class="n">04</span><h3>Funded, then booked</h3><p>When a treatment is covered, we tell you, and you book in cash.</p></div>
+  </div>
+  <div class="wrap"><p style="font-size:.78rem;color:var(--muted);padding-bottom:64px;max-width:62em">*Annual Percentage Yield (APY) shown is a placeholder for this design preview and is not an offer. The real rate will be stated as accurate as of a specific date. The rate is variable and may change after the account is opened. Fees could reduce earnings.</p></div>
+</div>
+
+<!-- DASHBOARD -->
+<div data-view="dashboard" hidden>
+  <div class="wrap page-head">
+    <div class="hello">
+      <div><p class="eyebrow">Good morning</p><h2>Maya's Face Fund</h2></div>
+      <span class="example">Example account</span>
+    </div>
+  </div>
+  <div class="wrap dash">
+    <div style="display:grid;gap:24px;align-content:start">
+      <div class="panel">
+        <div class="goal">
+          <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="58 percent funded">
+            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--pearl-2)" stroke-width="12"/>
+            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--rose)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="190" transform="rotate(-90 85 85)"/>
+            <text x="85" y="88" text-anchor="middle" font-size="38">58%</text>
+            <text x="85" y="112" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.12em">FUNDED</text>
+          </svg>
+          <div>
+            <p class="eyebrow">Spring refresh · Brooklyn pricing</p>
+            <p class="bigbal num" style="margin-top:8px">$1,240<small>.18 of $2,150</small></p>
+            <p style="color:var(--ink-2);margin-top:8px">On track to be fully funded by <b>Apr 18</b>. Face Fund Savings · Partner Bank ···· 4417</p>
+          </div>
+        </div>
+        <div class="kpis num">
+          <div><b>9</b><span>deposits in a row</span></div>
+          <div><b>$85</b><span>every other Friday</span></div>
+          <div><b style="color:var(--good)">+$21.34</b><span>interest in 2026</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Treatment calendar</h3><a href="#plan" style="font-size:.88rem">Edit plan</a></div>
+        <div class="timeline num">
+          <div class="tl"><span class="d">FEB 14</span><div><b>Botox</b> · forehead and 11s<br><span style="font-size:.85rem;color:var(--muted)">est. $650 · Atelier Skin (example)</span></div><span class="pill ok">Funded</span></div>
+          <div class="tl"><span class="d">APR 18</span><div><b>Lip filler</b> · 1 syringe<br><span style="font-size:.85rem;color:var(--muted)">est. $1,000</span></div><span class="pill soon">$410 to go</span></div>
+          <div class="tl"><span class="d">JUN 13</span><div><b>Botox</b> · touch-up cycle<br><span style="font-size:.85rem;color:var(--muted)">est. $500</span></div><span class="pill later">Saving next</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="nudge">
+        <p class="eyebrow" style="color:var(--rose)">This week</p>
+        <h3>Friday's $85 keeps your streak at 10.</h3>
+        <div class="streak" aria-label="Deposit streak"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+        <p style="font-size:.88rem;color:var(--ink-2)">Your transfer is scheduled at your bank. We'll confirm when it lands.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Recent deposits</h3>
+        <div class="tx num">
+          <div><span>Nov 21 · Transfer</span><span>+$85.00</span></div>
+          <div><span>Nov 07 · Transfer</span><span>+$85.00</span></div>
+          <div><span>Oct 31 · Interest</span><span>+$3.92</span></div>
+          <div><span>Oct 24 · Transfer</span><span>+$85.00</span></div>
+          <div><span>Oct 10 · Birthday money</span><span>+$150.00</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Saver perk unlocked</p>
+        <h3 style="margin:8px 0">$50 off your first visit</h3>
+        <p style="font-size:.9rem;color:var(--ink-2)">At Atelier Skin in Williamsburg (example). Show your Face Fund pass when you book.</p>
+        <a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROVIDERS -->
+<div data-view="providers" hidden>
+  <div class="wrap page-head">
+    <p class="eyebrow">Vetted providers</p>
+    <h2>Book with people we'd send our sisters to.</h2>
+    <p class="lede">Every listing is checked for licensed injectors, board-certified supervising physicians and transparent pricing.</p>
+  </div>
+  <div class="wrap filters">
+    <div class="seg" role="group" aria-label="City" id="provSeg">
+      <button aria-pressed="true" data-c="all">All</button>
+      <button aria-pressed="false" data-c="ny">New York</button>
+      <button aria-pressed="false" data-c="la">Los Angeles</button>
+    </div>
+    <span style="font-size:.85rem;color:var(--muted)">Listings below are design examples, not real businesses.</span>
+  </div>
+  <div class="wrap grid3" id="provGrid"></div>
+  <div class="wrap"><p class="disclose">Providers pay Face Fund a flat monthly listing fee. Fees never depend on bookings and never affect the order of results. Face Fund doesn't give medical advice, so talk to a licensed provider about what's right for you.</p></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap legal">
+    <p><strong>Face Fund</strong> is a financial technology company, not a bank. Face Fund Savings accounts are provided by Partner Bank, N.A., Member FDIC. FDIC insurance covers deposits at Partner Bank, N.A. up to $250,000 per depositor, for each account ownership category, if the bank fails. It doesn't protect against the failure of Face Fund.</p>
+    <p>Face Fund doesn't offer loans or financing and doesn't give medical or investment advice. Treatment prices are estimates. This page is a design preview: the bank, rates, providers and the account shown are placeholders.</p>
+    <p>© 2026 Face Fund (working name).</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <p class="eyebrow">Secure connection · preview</p>
+    <h3 id="mTitle">Choose your bank</h3>
+    <p class="note">In the live app this opens our account-linking partner. Face Fund gets read-only access to the balance and never sees your login.</p>
+    <button class="bank"><span>Your big national bank</span><span>→</span></button>
+    <button class="bank"><span>Your online savings bank</span><span>→</span></button>
+    <button class="bank"><span>Your credit union</span><span>→</span></button>
+    <p class="note" id="mMsg"></p>
+    <button class="btn ghost" id="mClose" style="justify-self:start">Close</button>
+  </div>
+</div>
+
+<script>
+const APY = 0.04;
+const MULT = {us:1, ny:1.3, la:1.25};
+const T = [
+  {g:"Injectables", id:"botox", nm:"Botox or Dysport", meta:"Forehead and 11s · lasts 3–4 months", p:500, q:3, unit:"session"},
+  {g:"Injectables", id:"lip", nm:"Lip filler", meta:"1 syringe · lasts 6–12 months", p:750, q:1, unit:"syringe"},
+  {g:"Injectables", id:"cheek", nm:"Cheek filler", meta:"2 syringes · lasts about a year", p:1500, q:0, unit:"treatment"},
+  {g:"Skin", id:"hydra", nm:"HydraFacial", meta:"Monthly maintenance", p:225, q:0, unit:"session"},
+  {g:"Skin", id:"rfmn", nm:"RF microneedling", meta:"Series of 3 recommended", p:900, q:0, unit:"session"},
+  {g:"Skin", id:"laser", nm:"Laser resurfacing", meta:"Fractional · 1 to 3 sessions", p:1500, q:0, unit:"session"},
+  {g:"Surgical", id:"bleph", nm:"Eyelid lift", meta:"Upper blepharoplasty, all-in estimate", p:6000, q:0, unit:"procedure"},
+  {g:"Surgical", id:"rhino", nm:"Rhinoplasty", meta:"All-in estimate incl. facility and anesthesia", p:11000, q:0, unit:"procedure"},
+  {g:"Surgical", id:"face", nm:"Facelift", meta:"All-in estimate incl. facility and anesthesia", p:20000, q:0, unit:"procedure"}
+];
+let city = "ny";
+const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+
+function renderTreatments(){
+  const box = document.getElementById("treatments"); box.innerHTML = "";
+  [...new Set(T.map(t=>t.g))].forEach(g=>{
+    const wrap = document.createElement("div"); wrap.className="tgroup";
+    wrap.innerHTML = `<h4>${g}</h4>`;
+    T.filter(t=>t.g===g).forEach(t=>{
+      const r = document.createElement("div"); r.className = "treat" + (t.q? " on":"");
+      r.innerHTML = `<div><div class="nm">${t.nm}</div><div class="meta">${t.meta}</div></div>
+        <div class="px">${fmt(t.p*MULT[city])}<br><span style="font-size:.72rem;color:var(--muted)">per ${t.unit}</span></div>
+        <div class="qty" role="group" aria-label="${t.nm} quantity"><button aria-label="Fewer" data-d="-1">−</button><span>${t.q}</span><button aria-label="More" data-d="1">+</button></div>`;
+      r.querySelectorAll("button").forEach(b=>b.onclick=()=>{t.q=Math.max(0,Math.min(12,t.q+ +b.dataset.d));renderTreatments();calc();});
+      wrap.appendChild(r);
+    });
+    box.appendChild(wrap);
+  });
+}
+function calc(){
+  const total = T.reduce((s,t)=>s+t.p*t.q*MULT[city],0);
+  const n = +document.getElementById("months").value;
+  const i = Math.pow(1+APY,1/12)-1;
+  const dep = total ? total*i/(Math.pow(1+i,n)-1) : 0;
+  const interest = total - dep*n;
+  const picked = T.filter(t=>t.q).map(t=>`${t.q}× ${t.nm}`);
+  document.getElementById("sTotal").textContent = fmt(total);
+  document.getElementById("sItems").textContent = picked.length ? picked.join(" · ") : "Nothing selected yet";
+  document.getElementById("sMonthsLbl").textContent = n + " months";
+  document.getElementById("sPay").textContent = fmt(dep*12/26);
+  document.getElementById("sMonth").textContent = fmt(dep);
+  document.getElementById("sInt").textContent = "+" + fmt(interest);
+  // chart
+  const W=300,H=110,pad=6; let bal=0; const pts=[[0,0]];
+  for(let k=1;k<=n;k++){bal=bal*(1+i)+dep;pts.push([k,bal]);}
+  const x=k=>pad+(W-2*pad)*k/n, y=v=>H-pad-(H-2*pad)*(total? v/total:0);
+  const line=pts.map((p,j)=>(j?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
+  document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Balance grows to the goal over ${n} months">
+    <line x1="${pad}" x2="${W-pad}" y1="${y(total)}" y2="${y(total)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 4"/>
+    <path d="${line} L ${x(n)} ${H-pad} L ${pad} ${H-pad} Z" fill="var(--rose)" fill-opacity=".18"/>
+    <path d="${line}" fill="none" stroke="var(--rose)" stroke-width="2.2"/>
+    <circle cx="${x(n)}" cy="${y(pts[n][1])}" r="4" fill="var(--rose)"/>
+    <text x="${pad}" y="${H+14}" font-size="10" fill="currentColor" fill-opacity=".6">Today</text>
+    <text x="${W-pad}" y="${H+14}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".6">Month ${n} · funded</text></svg>`;
+}
+document.getElementById("months").addEventListener("input",calc);
+document.querySelectorAll("#citySeg button").forEach(b=>b.onclick=()=>{
+  city=b.dataset.city; document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderTreatments();calc();});
+
+// ticker
+const tk = T.map(t=>`${t.nm}<b>${fmt(t.p)}</b>`).join("");
+document.getElementById("ticker").innerHTML = tk + tk;
+
+// providers
+const P = [
+  {c:"ny", n:"Atelier Skin", a:"Williamsburg, Brooklyn", tags:["Botox","Filler","RF microneedling"], perk:"$50 off your first visit", g:["#E8D6D2","#B5976A"]},
+  {c:"ny", n:"Madison Facial Plastics", a:"Upper East Side", tags:["Facelift","Eyelid lift","Board-certified surgeon"], perk:"Free consultation for savers", g:["#2A2624","#8E2B2E"]},
+  {c:"ny", n:"The Quiet Room", a:"Tribeca", tags:["HydraFacial","Laser","Peels"], perk:"Fourth facial on the house", g:["#DCD3CB","#7D7F90"]},
+  {c:"la", n:"Canyon Aesthetics", a:"Silver Lake", tags:["Botox","Lip filler","Nurse injectors"], perk:"$75 off a filler syringe", g:["#E9DED4","#8E2B2E"]},
+  {c:"la", n:"Wilshire Plastic Surgery", a:"Beverly Hills", tags:["Rhinoplasty","Facelift","Board-certified surgeon"], perk:"Consult fee credited to your fund", g:["#111111","#B5976A"]},
+  {c:"la", n:"Salt & Skin", a:"Santa Monica", tags:["Laser","RF microneedling","HydraFacial"], perk:"10% off a series of three", g:["#D9D4CF","#E8D6D2"]}
+];
+function renderProv(c){
+  const g=document.getElementById("provGrid"); g.innerHTML="";
+  P.filter(p=>c==="all"||p.c===c).forEach(p=>{
+    const el=document.createElement("article"); el.className="prov";
+    el.innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})"><span>${p.n}</span></div>
+      <div class="bd"><p class="eyebrow">${p.c==="ny"?"New York":"Los Angeles"} · ${p.a}</p>
+      <div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+      <div class="perk"><b>Saver perk</b> · ${p.perk}</div>
+      <p style="font-size:.78rem;color:var(--muted)">Example listing</p></div>`;
+    g.appendChild(el);
+  });
+}
+document.querySelectorAll("#provSeg button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#provSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderProv(b.dataset.c);});
+
+// modal
+const scrim=document.getElementById("scrim");
+document.getElementById("linkAcct").onclick=()=>{document.getElementById("mMsg").textContent="";scrim.hidden=false;};
+document.getElementById("mClose").onclick=()=>scrim.hidden=true;
+scrim.addEventListener("click",e=>{if(e.target===scrim)scrim.hidden=true;});
+scrim.querySelectorAll(".bank").forEach(b=>b.onclick=()=>{document.getElementById("mMsg").textContent="Bank linking isn't connected in this preview. In the live app you'd sign in with your bank here.";});
+document.getElementById("openAcct").onclick=()=>{location.hash="dashboard";};
+
+// ---------- savings calculator ----------
+const PICKS = [
+  {k:"botox", nm:"Botox", amt:500, note:"One session, forehead and 11s. Typical US price."},
+  {k:"lip", nm:"Lip filler", amt:750, note:"One syringe. Typical US price."},
+  {k:"cheek", nm:"Cheek filler", amt:1500, note:"Two syringes. Typical US price."},
+  {k:"rf", nm:"RF microneedling ×3", amt:2700, note:"Series of three sessions. Typical US price."},
+  {k:"bleph", nm:"Eyelid lift", amt:6000, note:"All-in estimate incl. facility and anesthesia."},
+  {k:"rhino", nm:"Rhinoplasty", amt:11000, note:"All-in estimate incl. facility and anesthesia."},
+  {k:"face", nm:"Facelift", amt:20000, note:"All-in estimate incl. facility and anesthesia."},
+  {k:"custom", nm:"Something else", amt:null, note:"Type the quote from your provider."}
+];
+// upkeep = yearly cost of keeping it up; one-offs = big single goals (for "what fits my budget")
+const UPKEEP = [
+  {nm:"Botox, 3 times a year", yr:1500},
+  {nm:"Lip filler, once a year", yr:750},
+  {nm:"Cheek filler, once a year", yr:1500},
+  {nm:"HydraFacial, every month", yr:2700}
+];
+const BIG = [{nm:"RF microneedling ×3", amt:2700},{nm:"Eyelid lift", amt:6000},{nm:"Rhinoplasty", amt:11000},{nm:"Facelift", amt:20000}];
+let mode="time", pick="custom";
+const $=id=>document.getElementById(id);
+const num=el=>{const v=parseFloat(String(el.value).replace(/[^0-9.]/g,""));return isFinite(v)?v:0;};
+const money=n=>"$"+(n<100&&n%1? n.toFixed(2): Math.round(n).toLocaleString("en-US"));
+const monthName=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return d.toLocaleDateString("en-US",{month:"long",year:"numeric"});};
+const shortDate=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return d.toLocaleDateString("en-US",{month:"short",year:"numeric"});};
+const dur=n=>{const y=Math.floor(n/12),m=n%12;return [y?y+(y>1?" years":" year"):"",m?m+(m>1?" months":" month"):""].filter(Boolean).join(" ")||"0 months";};
+const FREQ={"12":"a month","26":"a paycheck","24":"a paycheck","52":"a week"};
+
+function renderPicks(){
+  $("picks").innerHTML = PICKS.map(p=>`<button aria-pressed="${p.k===pick}" data-k="${p.k}">${p.nm}${p.amt?` · ${money(p.amt)}`:""}</button>`).join("");
+  $("picks").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    pick=b.dataset.k; const p=PICKS.find(x=>x.k===pick);
+    if(p.amt) $("cGoal").value=p.amt.toLocaleString("en-US");
+    $("cGoalNote").textContent=p.note; renderPicks(); runCalc();
+    if(!p.amt) $("cGoal").focus();
+  });
+}
+// months until balance >= goal
+function monthsToFund(goal,have,perMonth,i){
+  let b=have,n=0; if(b>=goal) return 0;
+  while(b<goal && n<600){ b=b*(1+i)+perMonth; n++; }
+  return b>=goal? n : null;
+}
+function chartSVG(goal,have,perMonth,i,n){
+  const W=300,H=100,pad=6; let b=have; const pts=[[0,b]];
+  for(let k=1;k<=n;k++){b=b*(1+i)+perMonth;pts.push([k,Math.min(b,goal*1.02)]);}
+  const top=Math.max(goal,1), x=k=>pad+(W-2*pad)*k/Math.max(n,1), y=v=>H-pad-(H-2*pad)*v/top;
+  const line=pts.map((p,j)=>(j?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Savings grow to the goal over ${n} months">
+    <line x1="${pad}" x2="${W-pad}" y1="${y(goal)}" y2="${y(goal)}" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 4"/>
+    <path d="${line} L ${x(n)} ${H-pad} L ${pad} ${H-pad} Z" fill="currentColor" fill-opacity=".08"/>
+    <path d="${line}" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="${x(n)}" cy="${y(pts[pts.length-1][1])}" r="4" fill="currentColor"/>
+    <text x="${pad}" y="${H+14}" font-size="10" fill="currentColor" fill-opacity=".6">Today</text>
+    <text x="${W-pad}" y="${H+14}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".6">${monthName(n)}</text></svg>`;
+}
+// what financing the same goal would cost: 26.99% APR, 12 equal payments
+function financeCost(amt){ const r=.2699/12, pay=amt*r/(1-Math.pow(1+r,-12)); return {pay, interest:pay*12-amt}; }
+
+function runCalc(){
+  const goal=num($("cGoal")), have=num($("cHave")), apy=Math.min(num($("cApy")),20)/100;
+  const i=Math.pow(1+apy,1/12)-1, per=num($("cBudget")), f=+$("cFreq").value, perMonth=per*f/12;
+  const left=Math.max(goal-have,0);
+  $("fBudget").hidden = mode==="amount"; $("fDate").hidden = mode!=="amount";
+  $("goalFields").hidden = mode==="budget";
+  $("aFits").hidden = mode!=="budget"; $("aChart").hidden = mode==="budget";
+  let rows=[];
+  const fin=financeCost(left);
+  $("aDebt").innerHTML = left>0 ? `Financing ${money(left)} at 26.99% APR over 12 months would cost <b>${money(fin.interest)}</b> in interest. Saving it first, the bank pays you instead.` : "";
+
+  if(mode==="time"){
+    $("aEyebrow").textContent="You'll be fully funded in";
+    if(goal<=0){ $("aBig").textContent="—"; $("aSub").textContent="Pick a treatment or type a goal amount."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; return; }
+    const n=monthsToFund(goal,have,perMonth,i);
+    if(n===0){ $("aBig").textContent="You're there"; $("aSub").textContent="You already have enough saved. Book it and pay in cash."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; $("aDebt").innerHTML=""; return; }
+    if(n===null){ $("aBig").textContent="Add a budget"; $("aSub").textContent="Put in how much you can set aside to see your date."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; return; }
+    let b=have; for(let k=0;k<n;k++) b=b*(1+i)+perMonth;
+    const deposited=perMonth*n, interest=Math.max(b-have-deposited,0);
+    $("aBig").textContent=dur(n);
+    $("aSub").innerHTML=`Saving ${money(per)} ${FREQ[f]}, you can pay cash for ${money(goal)} by <b>${monthName(n)}</b>.`;
+    rows=[["You put in",money(deposited)],["Interest you earn","+"+money(interest)]];
+    if(f!==12) rows.unshift(["That's about a month",money(perMonth)]);
+    // nudge: what a bit more gets you
+    const n2=monthsToFund(goal,have,perMonth*1.25,i);
+    if(n2!==null && n2<n) rows.push([`Save ${money(per*1.25)} ${FREQ[f]} instead`,`${n-n2} month${n-n2>1?"s":""} sooner`]);
+    $("aChart").innerHTML=chartSVG(goal,have,perMonth,i,n);
+  }
+  if(mode==="amount"){
+    const n=+$("cMonths").value;
+    $("cDateLbl").textContent=monthName(n); $("cMonthsLbl").textContent=dur(n)+" from now";
+    $("aEyebrow").textContent="To be funded by "+monthName(n)+", save";
+    if(goal<=0){ $("aBig").textContent="—"; $("aSub").textContent="Pick a treatment or type a goal amount."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; return; }
+    const g=(1+i)**n, need=Math.max(goal-have*g,0), pm= need? (i? need*i/(g-1): need/n) : 0;
+    if(!pm){ $("aBig").textContent="$0"; $("aSub").textContent="What you've saved already covers it by then."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; $("aDebt").innerHTML=""; return; }
+    $("aBig").innerHTML=money(pm)+`<span style="font-size:.45em;opacity:.7"> a month</span>`;
+    $("aSub").innerHTML=`to pay cash for ${money(goal)} in ${dur(n)}.`;
+    const interest=Math.max(goal-have-pm*n,0);
+    rows=[["Per paycheck (every 2 weeks)",money(pm*12/26)],["Per paycheck (twice a month)",money(pm/2)],["Per week",money(pm*12/52)],["Interest you earn","+"+money(interest)]];
+    $("aChart").innerHTML=chartSVG(goal,have,pm,i,n);
+  }
+  if(mode==="budget"){
+    $("aEyebrow").textContent="Your budget";
+    $("aBig").innerHTML=money(perMonth)+`<span style="font-size:.45em;opacity:.7"> a month</span>`;
+    $("aSub").textContent="Here's what that keeps up every year, and how long the bigger goals take.";
+    rows=[["A year of saving",money(perMonth*12)]];
+    let used=0;
+    const upk=UPKEEP.map(u=>{const m=u.yr/12, ok=m<=perMonth; return `<div class="fit"><span>${u.nm}</span><span class="m">${money(m)}/mo</span><span class="${ok?"ok":"no"}">${ok?"Fits":"Over"}</span></div>`;}).join("");
+    const big=BIG.map(b=>{const n=monthsToFund(b.amt,have,perMonth,i);return `<div class="fit"><span>${b.nm}</span><span class="m">${money(b.amt)}</span><span class="${n!==null&&n<=24?"ok":"no"}">${n===null?"—":n===0?"Now":shortDate(n)}</span></div>`;}).join("");
+    $("aFits").innerHTML=`<p class="eyebrow" style="margin-bottom:4px">Keep it up (each on its own)</p>${upk}<p class="eyebrow" style="margin:18px 0 4px">Save up for</p>${big}`;
+    $("aDebt").innerHTML="";
+  }
+  $("aRows").innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+}
+document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.m; document.querySelectorAll("#modeSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); runCalc();});
+["cGoal","cHave","cBudget","cApy"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="cGoal"){pick="custom";renderPicks();} runCalc(); }));
+["cFreq","cMonths"].forEach(id=>$(id).addEventListener("input",runCalc));
+["cGoal","cHave","cBudget"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
+renderPicks(); runCalc();
+
+// routing
+const views=["home","calc","plan","account","dashboard","providers"];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  document.querySelectorAll("[data-view]").forEach(d=>d.hidden=d.dataset.view!==v);
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v) || a.removeAttribute("aria-current"));
+  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); });
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+renderTreatments();calc();renderProv("all");route();
+</script>
+
+
+</body></html>
