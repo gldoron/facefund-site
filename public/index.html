@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="Face Fund">
 <meta name="twitter:description" content="Saving face. Literally. Plan and save for aesthetic care — without debt as the default.">
 <meta name="twitter:image" content="https://myfacefund.com/twitter-image.png">
-<title>Face Fund — Private savings for the procedure you've been planning</title>
+<title>Face Fund — Saving face. Literally.</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
@@ -235,7 +235,22 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 @media(min-width:900px){
   .hero-grid{grid-template-columns:1.15fr .85fr;gap:3rem}
 }
-.kicker{font-size:1.05rem;color:var(--ink-2);font-style:italic;font-family:var(--display);margin:0 0 1rem}
+.kicker{font-size:1.05rem;color:var(--ink-2);font-style:italic;font-family:var(--display);margin:0 0 .85rem}
+.hero-tagline{
+  font-family:var(--display);font-style:italic;font-weight:600;color:var(--navy);
+  font-size:clamp(1.85rem,4.2vw,2.75rem);line-height:1.15;margin:0 0 .55rem;letter-spacing:-.01em
+}
+.proof-row{display:grid;gap:.75rem;margin:1.4rem 0 1.6rem}
+@media(min-width:720px){.proof-row{grid-template-columns:repeat(3,1fr)}}
+.proof{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;box-shadow:var(--shadow-soft)
+}
+.proof b{display:block;font-family:var(--display);font-size:1.35rem;color:var(--navy);margin-bottom:.25rem}
+.proof span{color:var(--ink-2);font-size:.95rem}
+.side-note{
+  border-left:3px solid var(--gold);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0;color:var(--ink-2)
+}
+.side-note strong{color:var(--navy)}
 .hero-art{
   position:relative;min-height:280px;border-radius:calc(var(--r) + 4px);overflow:hidden;
   box-shadow:var(--shadow);
@@ -544,7 +559,6 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 }
 
 </style>
-</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="concept-banner" role="status">
@@ -561,8 +575,8 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       <a href="#why">Why it exists</a>
       <a href="#how">How it works</a>
       <a href="#calc">Calculator</a>
-      <a href="#robin">Robin</a>
-      <a href="#account">Demo</a>
+      <a href="#robin">Robin’s story</a>
+      <a href="#account">Try the plan</a>
       <a class="btn navy nav-cta" href="#account" style="padding:.55rem 1rem;font-size:.9rem">Start my plan</a>
     </nav>
     <div class="header-actions">
@@ -598,9 +612,9 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
     <a href="#banking">Banking &amp; security</a>
     <a href="#providers">Practitioners</a>
     <a href="#faq">FAQ</a>
-    <a href="#gift">Gift demo</a>
-    <a href="#plan">Plan demo</a>
-    <a href="#account">Account demo</a>
+    <a href="#gift">Gift</a>
+    <a href="#plan">Build a plan</a>
+    <a href="#account">Open account</a>
     <a href="#dashboard">My Fund</a>
     <a class="btn navy sheet-cta" href="#account">Start my plan</a>
     <div class="sheet-social socials">
@@ -616,21 +630,21 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Robin’s answer to the question every woman asks: how did you pay for it?</p>
-        <p class="eyebrow" style="color:var(--gold);margin-bottom:.55rem">Saving face. Literally.</p>
-        <h1>Face Fund is a private savings plan for the procedure you’ve been planning.</h1>
+        <p class="kicker">Robin’s answer to the question women kept asking her: how did you pay for it?</p>
+        <p class="hero-tagline">Saving face. Literally.</p>
+        <h1>A private savings plan for the facelift — and whatever you’re quietly planning next.</h1>
         <hr class="gold-rule">
-        <p class="lede">Built so the money is still there when you’re ready — in your name, earning if you want it to, withdrawable any time. No debt required. Aging on your terms should be an option; keeping financial independence while you plan for it shouldn’t be optional.</p>
+        <p class="lede">Your money stays in your name, in a high-yield savings account at our banking partner — earning if you want it to, yours to withdraw any time. No debt. No rush. Ready when you are.</p>
         <div class="btn-row">
           <a class="btn navy" href="#account">Start my plan</a>
-          <a class="btn ghost" href="#calc">Estimate my timeline</a>
+          <a class="btn ghost" href="#calc">See my timeline</a>
         </div>
         <p class="disc-inline">Face Fund is not a bank and does not hold your money. This page is an internal concept preview.</p>
       </div>
       <aside class="hero-art" aria-label="Brand illustration">
         <div class="ornament" aria-hidden="true">F.</div>
         <p class="quote">“Everyone is helping women spend. Who is helping them save?”</p>
-        <p class="meta">Your face. Your money. · Editorial illustration</p>
+        <p class="meta">Your face. Your money.</p>
       </aside>
     </div>
   </div>
@@ -639,12 +653,12 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
     <div class="wrap">
       <p class="eyebrow">Why it exists</p>
       <h2>The facelift has entered the group chat. The savings plan hasn’t.</h2>
-      <p class="lede">Women kept asking Robin the same thing: how did you pay for it, and how long did you save? Facelifts are part of the midlife beauty conversation now — candidly — but the price tag is still a lot. The industry is excellent at helping you borrow or prepay. It’s much quieter about helping you save, keep the money yours, and pick the surgeon when you’re actually ready.</p>
-      <p class="lede" style="margin-top:1rem">Face Fund’s mission is simple: help women take control of how they age — by empowering them to plan and save for the care they want, without debt as the default.</p>
+      <p class="lede">Women kept asking Robin the same thing: how did you pay for it, and how long did you save? Facelifts are part of the midlife beauty conversation now — candidly — but the number is still serious money. The industry is excellent at helping you borrow or prepay. It’s much quieter about helping you save, keep the money yours, and pick the surgeon when you’re actually ready.</p>
+      <p class="lede" style="margin-top:1rem">Face Fund exists so women can plan the care they want — and save for it in their own name — without debt as the default.</p>
       <div class="grid-3" style="margin-top:1.8rem">
         <article class="panel">
-          <h3>Saving is hard to stick with</h3>
-          <p class="muted" style="margin:.5rem 0 0">Intentions fade when the money sits next to everything else in a checking account.</p>
+          <h3>Intention isn’t a plan</h3>
+          <p class="muted" style="margin:.5rem 0 0">When the money sits in everyday checking, the facelift fund becomes next month’s dinner, trip, or “I’ll start again.”</p>
         </article>
         <article class="panel">
           <h3>Visible money gets spent</h3>
@@ -652,7 +666,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
         </article>
         <article class="panel">
           <h3>Prices move while you wait</h3>
-          <p class="muted" style="margin:.5rem 0 0">Especially for women planning years ahead — today’s quote isn’t tomorrow’s bill. <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+          <p class="muted" style="margin:.5rem 0 0">Especially for women planning years ahead — today’s estimate isn’t tomorrow’s bill. <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
         </article>
       </div>
     </div>
@@ -661,23 +675,23 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   <section class="section" id="how">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
-      <h2>Three clear steps.</h2>
-      <p class="lede">No loans. No surprise financing. A plan, an account in your name, and cash when you book.</p>
+      <h2>Save first. Pay cash.</h2>
+      <p class="lede">No loans. An account in your name. Cash when you book the surgeon you trust.</p>
       <div class="grid-3" style="margin-top:1.8rem">
         <article class="step-card">
           <p class="step-num">01</p>
-          <h3>Name the procedure</h3>
-          <p>Facelift, eyelids, laser, injectables — pick what you’re planning and where you’ll likely book.</p>
+          <h3>We map the number</h3>
+          <p>Start with the facelift — priced by city and surgeon tier. Add eyelids, laser, or injectables only if you want them in the same plan.</p>
         </article>
         <article class="step-card">
           <p class="step-num">02</p>
           <h3>Save in your own name</h3>
-          <p>Money sits in a high-yield savings account at our banking partner. You can withdraw any time, with a gentle check-in first.</p>
+          <p>Money sits in a high-yield savings account at our banking partner. Withdraw any time — we’ll only ask a quick “still saving?” before you do.</p>
         </article>
         <article class="step-card">
           <p class="step-num">03</p>
-          <h3>Pay cash when ready</h3>
-          <p>Book the doctor you trust. Pay from your fund. No credit line required for the plan itself.</p>
+          <h3>Pay cash when you’re ready</h3>
+          <p>Book the surgeon you trust. Pay from your fund. Face Fund is not a loan.</p>
         </article>
       </div>
     </div>
@@ -686,8 +700,8 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   <section class="section band" id="calc">
     <div class="wrap">
       <p class="eyebrow">Savings plan <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>Three quiet questions.</h2>
-      <p class="lede">You choose the procedure, city, and timing. We estimate the rest — then show what to set aside each month. Estimates, not quotes.</p>
+      <h2>What does your facelift take?</h2>
+      <p class="lede">Three quiet questions. We estimate the rest — then show what to set aside each month. Estimates, not quotes.</p>
 
       <div class="guide-shell panel" style="margin-top:1.6rem">
         <div class="guide-steps" id="guideSteps" aria-label="Progress">
@@ -770,20 +784,30 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   </section>
 
   <section class="section" id="robin">
-    <div class="wrap founder-grid">
+    <div class="wrap">
+      <p class="eyebrow">Why she’s the face of Face Fund</p>
+      <h2>Robin Levine Shobin</h2>
+      <p class="lede">The woman women already trust to tell the truth about beauty, aging, and money — now building the savings plan she wished she’d had.</p>
+    </div>
+    <div class="wrap founder-grid" style="margin-top:1.8rem">
       <div class="portrait-slot">
         <img src="/images/robin-portrait.jpeg" width="640" height="457" alt="Portrait of Robin Levine Shobin">
-        <p class="credit">Photo via Charlotte’s Book · easy to swap · credit retained</p>
+        <p class="credit">Photo via Charlotte’s Book</p>
       </div>
       <div>
-        <p class="eyebrow">Founder</p>
-        <span class="draft-tag">Draft copy · pending Robin’s review</span>
-        <h2>Robin Levine Shobin</h2>
-        <p class="muted" style="margin:.35rem 0 0">Founder &amp; Brand Ambassador · Founder of <a href="https://www.charlottesbook.com/" rel="noopener noreferrer" target="_blank">Charlotte’s Book</a></p>
-        <p class="pull">“I had the facelift. Then women asked how I paid for it — and how long I saved. Face Fund is the honest answer I wish I’d had a cleaner system for.”</p>
-        <p>Robin came up on Wall Street — including as a research director at JPMorgan — before building Charlotte’s Book into a candid home for beauty, aging, and money. She talks openly about her facelift and the quality-of-life it brought, without euphemism and without hype.</p>
-        <p>The mission she keeps coming back to: make aging (un)gracefully accessible — help women, empower them, and help them save — so financial independence isn’t the thing that gets left behind.</p>
-        <p class="muted">She built Face Fund so women can save safely for cosmetic surgery and elite care, in their own name, on their own timeline. The point isn’t the facelift. The point is having options.</p>
+        <span class="draft-tag">Draft, pending Robin’s review</span>
+        <p class="muted" style="margin:.35rem 0 0">Founder, Face Fund · Founder, <a href="https://www.charlottesbook.com/" rel="noopener noreferrer" target="_blank">Charlotte’s Book</a></p>
+        <p class="pull">“I had the facelift. Then women asked how I paid for it — and how long I saved. Face Fund is the answer I wish I’d had: a private place to save, in your own name, without the pressure to finance.” <span class="illust" style="margin-left:.35rem"><i class="illust-dot"></i>Draft quote</span></p>
+        <div class="proof-row">
+          <div class="proof"><b>15 years</b><span>in finance at J.P. Morgan — she knows how money actually works.</span></div>
+          <div class="proof"><b>10+ years</b><span>running Charlotte’s Book — trusted in cosmetic surgery and beauty.</span></div>
+          <div class="proof"><b>On your side</b><span>She had a facelift herself, talks about it openly, and fights for consumers.</span></div>
+        </div>
+        <div class="side-note">
+          <strong>Why she’s on your side.</strong> Robin is not selling procedures. She is helping women pay for them honestly — in their own name, on their own timeline, without hype and without euphemism.
+        </div>
+        <p class="eyebrow" style="margin-top:1.2rem">A note from the founder</p>
+        <p>She tells the truth about beauty, aging, and money — and wants it possible to save for care without giving up financial independence. The point isn’t the facelift. The point is having options.</p>
         <div class="btn-row">
           <a class="btn ghost" href="https://www.charlottesbook.com/" rel="noopener noreferrer" target="_blank">Read Charlotte’s Book</a>
           <a class="btn navy" href="#account">Start my plan</a>
@@ -798,21 +822,21 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       <h2>Your money stays yours.</h2>
       <div class="bank-grid" style="margin-top:1.4rem">
         <article class="panel">
-          <p class="eyebrow">Banking partner</p>
-          <p class="wordmark">Chase</p>
-          <p class="muted" style="margin:.5rem 0 0">Text wordmark only — illustrative placeholder, not an endorsement or real affiliation.</p>
+          <p class="eyebrow">Banking partner <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+          <p class="wordmark">J.P. Morgan</p>
+          <p class="muted" style="margin:.5rem 0 0">Tasteful text wordmark only — illustrative placeholder, not an endorsement or real affiliation.</p>
           <ul style="margin:1rem 0 0;padding-left:1.1rem;color:var(--ink-2)">
             <li>Held in the member’s own name at our banking partner</li>
-            <li>High-yield savings account (rate set by the partner; variable)</li>
+            <li>High-yield savings account — the rate is set by the partner and can change</li>
             <li>Withdraw any time with no penalty</li>
-            <li>Gentle friction on withdrawals: a short “still saving for your facelift?” confirmation and a progress reminder — never a lock on your money</li>
+            <li>Before a withdrawal, we ask once: “Still saving for your facelift?” — a pause, never a lock</li>
           </ul>
           <p class="disc-inline">Face Fund is not a bank. Deposits, if offered in a future product, would be held at a partner bank. No FDIC claim is made for Face Fund itself. Concept preview only.</p>
         </article>
         <article class="panel" style="background:var(--navy);color:var(--on-dark);border-color:transparent">
           <p class="eyebrow">Withdrawal check-in</p>
           <h3 style="color:var(--on-dark)">Still saving for your facelift?</h3>
-          <p style="color:rgba(250,247,240,.8)">You’re 42% of the way to your goal. You can withdraw everything now — this is just a pause to confirm.</p>
+          <p style="color:rgba(255,249,243,.8)">You’re 42% of the way to your goal. You can withdraw everything now — this is just a pause to confirm.</p>
           <div class="btn-row">
             <span class="btn gold" style="pointer-events:none">Keep saving</span>
             <span class="btn ghost on-dark" style="pointer-events:none">Withdraw anyway</span>
@@ -824,9 +848,10 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       <div style="margin-top:2.2rem;text-align:center">
         <p class="eyebrow">As featured in <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
         <div class="press-strip">
-          <div class="press-item"><div class="wm">Vogue</div></div>
-          <div class="press-item"><div class="wm">goop</div></div>
-          <div class="press-item"><div class="wm">Town &amp; Country</div></div>
+          <div class="press-item"><div class="wm">Vogue</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
+          <div class="press-item"><div class="wm">goop</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
+          <div class="press-item"><div class="wm">Canyon Ranch</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
+          <div class="press-item"><div class="wm">Town &amp; Country</div><p class="hint" style="margin:.35rem 0 0">Illustrative</p></div>
         </div>
         <p class="disc-inline">Concept preview. Partner, press and testimonial content is illustrative and not an endorsement or real affiliation.</p>
       </div>
@@ -835,9 +860,9 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 
   <section class="section" id="providers">
     <div class="wrap">
-      <p class="eyebrow">Practitioners <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>Elite providers, carefully chosen.</h2>
-      <p class="lede">We’re designing a selective network of board-certified plastic surgeons, dermatologists, and aesthetic practices. First markets: New York and Los Angeles — next, Dallas, Miami, and the suburbs between.</p>
+      <p class="eyebrow">Surgeons &amp; practices <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+      <h2>Surgeons we’d trust with our own faces.</h2>
+      <p class="lede">We’re building a short list of board-certified plastic surgeons, dermatologists, and aesthetic practices — New York and Los Angeles first; Dallas, Miami, and the suburbs next.</p>
       <div class="seg" id="provSeg" role="group" aria-label="Provider city filter" style="margin-top:1.2rem">
         <button type="button" data-c="all" aria-pressed="true">All</button>
         <button type="button" data-c="ny" aria-pressed="false">New York</button>
@@ -851,7 +876,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   <section class="section band" id="testimonials">
     <div class="wrap">
       <p class="eyebrow">Quiet notes from savers <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>Specific. Understated.</h2>
+      <h2>How women are saving for it.</h2>
       <div class="quotes" style="margin-top:1.4rem">
         <article class="quote-card">
           <p>“I move $600 on the 1st so I don’t negotiate with myself mid-month.”</p>
@@ -877,15 +902,31 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       <div class="faq" style="margin-top:1.2rem">
         <details open>
           <summary>Is Face Fund a bank?</summary>
-          <p>No. Face Fund would be a technology and planning layer. Money would be held in your name at a banking partner. This concept is not a live financial product.</p>
+          <p>No. Face Fund helps you plan and save. Your money would be held in your name at a banking partner. This page is not a live financial product.</p>
+        </details>
+        <details>
+          <summary>Who holds my money?</summary>
+          <p>You do — in your name at the banking partner. Face Fund does not take custody.</p>
         </details>
         <details>
           <summary>Can I take my money out?</summary>
-          <p>Yes — any time, with no penalty in this product design. You’ll see a short confirmation (“still saving for your facelift?”) and a progress reminder first. That friction is intentional and never a lock.</p>
+          <p>Yes — any time, with no penalty in this product design. Before a withdrawal we ask once: “Still saving for your facelift?” That pause is intentional and never a lock.</p>
+        </details>
+        <details>
+          <summary>What if I change my mind about surgery?</summary>
+          <p>Withdraw any time, with no penalty. The check-in is only a pause — your money stays yours.</p>
         </details>
         <details>
           <summary>Do you finance procedures?</summary>
           <p>No. Face Fund is about saving, then paying cash. We don’t sell loans on this concept site.</p>
+        </details>
+        <details>
+          <summary>Is this only for facelifts?</summary>
+          <p>The facelift is our hero case. The same plan can cover eyelids, laser, injectables, and other care you choose.</p>
+        </details>
+        <details>
+          <summary>What does Face Fund cost?</summary>
+          <p>Pricing for members will be clear before anything goes live. We won’t invent a fee here.</p>
         </details>
         <details>
           <summary>Is this medical or financial advice?</summary>
@@ -895,6 +936,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
     </div>
   </section>
 </section>
+
 <section class="view" data-view="gift" hidden>
   <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
   <div class="wrap view-pad">
@@ -905,10 +947,10 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       <div class="panel">
         <div class="seg" id="gAmts" role="group" aria-label="Gift amounts"></div>
         <div class="field"><label for="gAmt">Amount</label><input id="gAmt" class="num" value="150"></div>
-        <div class="field"><label for="gTo">For</label><input id="gTo" value="her"></div>
+        <div class="field"><label for="gTo">For</label><input id="gTo" value="Alex"></div>
         <div class="field"><label for="gToward">Toward</label>
           <select id="gToward">
-            <option>her facelift fund</option>
+            <option>Alex's facelift fund</option>
             <option>her eyelid lift</option>
             <option>her skin plan</option>
           </select>
@@ -927,15 +969,15 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
           <div class="row" style="display:flex;justify-content:space-between"><span>Fee</span><span id="gT2">$0</span></div>
           <div class="row" style="display:flex;justify-content:space-between"><span>Total</span><span id="gT3">$150</span></div>
         </div>
-        <button class="btn navy" type="button" id="gSend">Send gift (demo)</button>
+        <button class="btn navy" type="button" id="gSend">Send gift</button>
         <p class="hint" id="gSent" style="margin-top:.8rem"></p>
       </div>
       <div>
         <div class="gift-card" id="gCard" style="background:#1E3140;color:#FFF9F3">
           <div>
-            <p class="eyebrow" style="color:#C9A46C" id="gFor">For her</p>
+            <p class="eyebrow" style="color:#C9A46C" id="gFor">For Alex</p>
             <p class="amt num" id="gCA">$150</p>
-            <p id="gCT">toward her facelift fund</p>
+            <p id="gCT">toward Alex's facelift fund</p>
             <p id="gCM" style="opacity:.8"></p>
           </div>
           <p style="margin:0;opacity:.7">Face Fund.</p>
@@ -970,7 +1012,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
       <div class="panel" style="background:var(--navy);color:var(--on-dark)">
         <p class="eyebrow">Plan summary <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
         <p class="bigbal num" id="sTotal" style="color:var(--on-dark)">$0</p>
-        <p id="sItems" style="color:rgba(250,247,240,.75)">Nothing selected yet</p>
+        <p id="sItems" style="color:rgba(250,247,240,.75)">Choose a procedure to begin.</p>
         <div class="field" style="margin-top:1rem">
           <label for="months" style="color:var(--on-dark)">Months to save · <span id="sMonthsLbl">10 months</span></label>
           <input id="months" type="range" min="3" max="36" value="10">
@@ -981,7 +1023,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
           <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid rgba(250,247,240,.15)"><span>Modeled interest</span><span class="num" id="sInt">+$0</span></div>
         </div>
         <div id="chart" class="chart-box"></div>
-        <button class="btn gold block" type="button" id="savePlan" style="margin-top:1rem">Save plan &amp; continue</button>
+        <button class="btn gold block" type="button" id="savePlan" style="margin-top:1rem">Save my plan</button>
         <p class="calc-note">Uses a 0% default yield unless you change assumptions in the calculator. Not a guaranteed return.</p>
       </div>
     </div>
@@ -1007,8 +1049,9 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
           <label for="acctName">What should we call you?</label>
           <input id="acctName" autocomplete="given-name" placeholder="First name">
         </div>
-        <button class="btn navy block" type="button" id="openAcct">Start my Face Fund (demo)</button>
-        <button class="btn ghost block" type="button" id="linkAcct" style="margin-top:.6rem">Or link a bank (demo)</button>
+        <button class="btn navy block" type="button" id="openAcct">Open my Face Fund</button>
+        <button class="btn ghost block" type="button" id="linkAcct" style="margin-top:.6rem">Connect my bank</button>
+        <p class="hint" style="margin-top:.55rem">Local demo only — nothing opens at a real bank.</p>
         <p class="disc-inline">Face Fund is not a bank. Partner bank references are illustrative.</p>
       </div>
     </div>
@@ -1032,9 +1075,9 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 <section class="view" data-view="providers" hidden>
   <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
   <div class="wrap view-pad">
-    <p class="eyebrow">Provider directory <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-    <h2>Design preview of listings</h2>
-    <p class="lede">Same illustrative network shown on the homepage. Not real clinics.</p>
+    <p class="eyebrow">Surgeons &amp; practices <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+    <h2>Surgeons we’d trust with our own faces.</h2>
+    <p class="lede">Same short list shown on the homepage. Illustrative only — not real clinics.</p>
     <div class="seg" id="provSeg2" role="group" aria-label="Provider city filter" style="margin-top:1.2rem">
       <button type="button" data-c="all" aria-pressed="true">All</button>
       <button type="button" data-c="ny" aria-pressed="false">New York</button>
@@ -1047,10 +1090,10 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 
 <div class="scrim" id="scrim" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <h3 id="mTitle">Link a bank (demo)</h3>
+    <h3 id="mTitle">Connect a bank</h3>
     <p id="mMsg" class="muted">Illustrative list — not real connections.</p>
     <div class="banks">
-      <button class="bank" type="button" data-bank="Chase">Chase <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
+      <button class="bank" type="button" data-bank="J.P. Morgan">J.P. Morgan <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
       <button class="bank" type="button" data-bank="Bank of America">Bank of America <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
       <button class="bank" type="button" data-bank="Capital One">Capital One <span class="illust"><i class="illust-dot"></i>Illustrative</span></button>
     </div>
@@ -1063,7 +1106,7 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   <div class="wrap footer-grid">
     <div>
       <h3>Face Fund.</h3>
-      <p>Saving face. Literally. A private savings plan that helps women plan and save for the care they want. Founded by Robin Levine Shobin.</p>
+      <p>Saving face. Literally. A private savings plan for the facelift — and whatever you’re quietly planning next. Founded by Robin Levine Shobin.</p>
       <div class="socials" style="margin-top:1rem">
         <a href="#" aria-label="Instagram (placeholder)" style="border-color:rgba(250,247,240,.25);color:var(--on-dark)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
         <a href="#" aria-label="TikTok (placeholder)" style="border-color:rgba(250,247,240,.25);color:var(--on-dark)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3c.4 2.4 1.9 4.1 4.2 4.5v2.3c-1.5-.1-2.9-.6-4-1.5v6.4c0 3.3-2.6 5.8-5.9 5.8S3 17.9 3 14.6s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v2.5c-.3-.1-.6-.2-.9-.2-1.9 0-3.4 1.5-3.4 3.4s1.5 3.4 3.4 3.4 3.4-1.5 3.4-3.4V3h2.3z"/></svg></a>
@@ -1073,19 +1116,22 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
     <div>
       <h3>Explore</h3>
       <ul>
+        <li><a href="#why">Why it exists</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#calc">Calculator</a></li>
         <li><a href="#robin">Robin’s story</a></li>
+        <li><a href="#banking">Banking</a></li>
+        <li><a href="#providers">Surgeons</a></li>
         <li><a href="#account">Start my plan</a></li>
       </ul>
     </div>
     <div>
       <h3>Email updates</h3>
-      <p>Internal preview list — no spam, no public launch mail yet.</p>
+      <p>For the founding list — we’ll write rarely, and only when there’s news.</p>
       <form class="signup" id="signupForm">
         <label class="skip" for="signupEmail">Email</label>
         <input id="signupEmail" type="email" required placeholder="you@email.com" autocomplete="email">
-        <button class="btn gold" type="submit">Notify me</button>
+        <button class="btn gold" type="submit">Save my place</button>
       </form>
       <p class="hint" id="signupNote" style="color:rgba(250,247,240,.6);margin-top:.5rem"></p>
     </div>
@@ -1193,7 +1239,7 @@ function applyPlanToUI(plan){
 function refreshPlanSnapshot(){
   const plan=state.plan || currentPlanFromUI();
   const total=planTotal(plan) || (plan.goal||0);
-  const items=plan.label || "Nothing selected yet";
+  const items=plan.label || "Choose a procedure to begin.";
   $("planSnapText").textContent = total
     ? `${items} · ${fmt(total)} over ${plan.months||10} months · ${CITY_LABEL[plan.city]||"US"} pricing`
     : "No plan yet — build one in the calculator or planner.";
@@ -1224,7 +1270,7 @@ function calcPlan(){
   const interest = Math.max(total - dep*n, 0);
   const picked = T.filter(t=>t.q).map(t=>`${t.q}× ${t.nm}`);
   $("sTotal").textContent = fmt(total);
-  $("sItems").textContent = picked.length ? picked.join(" · ") : "Nothing selected yet";
+  $("sItems").textContent = picked.length ? picked.join(" · ") : "Choose a procedure to begin.";
   $("sMonthsLbl").textContent = n + " months";
   $("sPay").textContent = fmt(dep*12/26);
   $("sMonth").textContent = fmt(dep);
@@ -1244,12 +1290,12 @@ $("savePlan").onclick=()=>{
 
 /* ---------- providers ---------- */
 const P = [
-  {c:"ny", n:"Atelier Skin", a:"Williamsburg, Brooklyn", tags:["Botox","Filler","RF microneedling"], perk:"$50 off first visit (preview)", g:["#2A4038","#C9A46C"]},
-  {c:"ny", n:"Madison Facial Plastics", a:"Upper East Side", tags:["Facelift","Eyelid lift","Board-certified"], perk:"Consult credited (preview)", g:["#1E3140","#3A5638"]},
-  {c:"ny", n:"The Quiet Room", a:"Tribeca", tags:["HydraFacial","Laser","Peels"], perk:"Series perk (preview)", g:["#2A4556","#C9A46C"]},
-  {c:"la", n:"Canyon Aesthetics", a:"Silver Lake", tags:["Botox","Lip filler","Nurse injectors"], perk:"Filler credit (preview)", g:["#2A4038","#7A2E34"]},
-  {c:"la", n:"Wilshire Plastic Surgery", a:"Beverly Hills", tags:["Rhinoplasty","Facelift","Board-certified"], perk:"Consult fee preview", g:["#1E3140","#C9A46C"]},
-  {c:"la", n:"Salt & Skin", a:"Santa Monica", tags:["Laser","RF microneedling","HydraFacial"], perk:"Series of three (preview)", g:["#243B34","#D4BE8A"]}
+  {c:"ny", n:"Atelier Skin", a:"Williamsburg, Brooklyn", tags:["Botox","Filler","RF microneedling"], perk:"Member note · consult credit (preview)", g:["#2A4038","#C9A46C"]},
+  {c:"ny", n:"Madison Facial Plastics", a:"Upper East Side", tags:["Facelift","Eyelid lift","Board-certified"], perk:"Member note · consult credit (preview)", g:["#1E3140","#3A5638"]},
+  {c:"ny", n:"The Quiet Room", a:"Tribeca", tags:["HydraFacial","Laser","Peels"], perk:"Member note · series credit (preview)", g:["#2A4556","#C9A46C"]},
+  {c:"la", n:"Canyon Aesthetics", a:"Silver Lake", tags:["Botox","Lip filler","Nurse injectors"], perk:"Member note · visit credit (preview)", g:["#2A4038","#7A2E34"]},
+  {c:"la", n:"Wilshire Plastic Surgery", a:"Beverly Hills", tags:["Rhinoplasty","Facelift","Board-certified"], perk:"Member note · consult credit (preview)", g:["#1E3140","#C9A46C"]},
+  {c:"la", n:"Salt & Skin", a:"Santa Monica", tags:["Laser","RF microneedling","HydraFacial"], perk:"Member note · series credit (preview)", g:["#243B34","#D4BE8A"]}
 ];
 function renderProv(c, gridId){
   const g=$(gridId); if(!g) return; g.innerHTML="";
@@ -1258,11 +1304,11 @@ function renderProv(c, gridId){
     el.innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${p.g[0]},${p.g[1]})"><span>${p.n}</span></div>
       <p class="eyebrow">${p.c==="ny"?"New York":"Los Angeles"} · ${p.a} <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
       <div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
-      <p style="margin:.7rem 0;font-size:.92rem;color:var(--ink-2)"><b>Saver perk</b> · ${p.perk}</p>
-      <button class="btn ghost" type="button" style="padding:9px 14px;font-size:.85rem" data-prov="${p.n}">Save this perk</button>`;
+      <p style="margin:.7rem 0;font-size:.92rem;color:var(--ink-2)"><b>Member note</b> · ${p.perk}</p>
+      <button class="btn ghost" type="button" style="padding:9px 14px;font-size:.85rem" data-prov="${p.n}">Save for later</button>`;
     el.querySelector("button").onclick=()=>{
-      if(!state.account){ toast("Open or link an account first, then claim the perk."); location.hash="account"; return; }
-      state.account.perk={provider:p.n, text:p.perk}; saveState(state); toast(`Saved ${p.n} perk to your fund.`); renderDashboard();
+      if(!state.account){ toast("Open or link an account first, then save a practice note."); location.hash="account"; return; }
+      state.account.perk={provider:p.n, text:p.perk}; saveState(state); toast(`Saved ${p.n} note to your fund.`); renderDashboard();
     };
     g.appendChild(el);
   });
@@ -1297,7 +1343,7 @@ function createAccount({method, bank}){
   const monthly = Math.round((Math.max(goal-head,0)/months)*100)/100;
   const biweekly = Math.round(monthly*12/26*100)/100;
   state.account={
-    name, method, bank: bank||"Chase (illustrative)",
+    name, method, bank: bank||"J.P. Morgan (illustrative)",
     openedAt: Date.now(),
     balance: monthly,
     goal,
@@ -1310,7 +1356,7 @@ function createAccount({method, bank}){
   $("acctName").value=name;
   saveState(state);
   claimPendingGift();
-  toast(method==="linked" ? `Linked ${bank} (demo).` : "Face Fund Savings opened (demo).");
+  toast(method==="linked" ? `Linked ${bank} — illustrative.` : "Face Fund opened in this browser.");
   location.hash="dashboard";
   renderDashboard();
 }
@@ -1319,7 +1365,7 @@ $("openAcct").onclick=()=>createAccount({method:"facefund"});
 function exampleDashboard(){
   return {
     example:true, name:"Member", pct:42, bal:10500, goal:25000,
-    bank:"Face Fund Savings · Chase (illustrative)",
+    bank:"Face Fund Savings · J.P. Morgan (illustrative)",
     fundedBy:"Oct 2027", deposit:500, streak:6, interest:0,
     label:"Facelift plan · NYC pricing",
     calendar:[
@@ -1360,12 +1406,12 @@ function liveDashboard(){
   }):[{d:calLabel(Math.max(monthsLeft,1)), title:"Your goal", meta:`est. ${fmt(goal)}`, pill:left?`${fmt(left)} to go`:"Funded", kind:left?"soon":"ok"}];
   return {
     example:false, name:a.name, pct, bal, goal,
-    bank: a.method==="linked" ? `Linked · ${a.bank}` : "Face Fund Savings · Chase (illustrative)",
+    bank: a.method==="linked" ? `Linked · ${a.bank}` : "Face Fund Savings · J.P. Morgan (illustrative)",
     fundedBy: monthName(monthsLeft||1),
     deposit:a.deposit, streak:a.streak||1, interest:a.interest||0,
     label:(plan&&plan.label)||"Your plan",
     calendar, txs:a.txs||[],
-    nudge: `${money2(a.deposit)} on your cadence keeps your streak at ${(a.streak||1)+1}.`,
+    nudge: `Your next ${money2(a.deposit)} keeps this plan on pace.`,
     perk:a.perk
   };
 }
@@ -1379,8 +1425,8 @@ function renderDashboard(){
   const txs=(d.txs||[]).slice(0,6).map(t=>`<div><span>${t.d} · ${t.label}</span><span>+${Number(t.amt).toFixed(2)}</span></div>`).join("")||`<div><span>No deposits yet</span><span>+0.00</span></div>`;
   const cal=(d.calendar||[]).map(c=>`<div class="tl"><span class="d">${c.d}</span><div><b>${c.title}</b><br><span style="font-size:.85rem;color:var(--muted)">${c.meta}</span></div><span class="pill ${c.kind}">${c.pill}</span></div>`).join("");
   const perk=d.perk
-    ? `<div class="panel"><p class="eyebrow">Saver perk unlocked</p><h3 style="margin:8px 0">${d.perk.text}</h3><p style="font-size:.9rem;color:var(--ink-2)">At ${d.perk.provider} (illustrative). Show your Face Fund pass when you book.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`
-    : `<div class="panel"><p class="eyebrow">Saver perks</p><h3 style="margin:8px 0">Pick a provider perk</h3><p style="font-size:.9rem;color:var(--ink-2)">Browse the directory and save a demo perk to this fund.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`;
+    ? `<div class="panel"><p class="eyebrow">Saved for later</p><h3 style="margin:8px 0">${d.perk.text}</h3><p style="font-size:.9rem;color:var(--ink-2)">At ${d.perk.provider} (illustrative). Show your Face Fund pass when you book.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`
+    : `<div class="panel"><p class="eyebrow">Notes for later</p><h3 style="margin:8px 0">Save a practice for later</h3><p style="font-size:.9rem;color:var(--ink-2)">Browse the short list and save a practice note to this fund.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`;
   const actions = d.example ? "" : `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
       <button class="btn navy" type="button" id="demoDeposit" style="padding:10px 16px;font-size:.88rem">Add ${money2(d.deposit)} deposit</button>
       <button class="btn ghost" type="button" id="demoWithdraw" style="padding:10px 16px;font-size:.88rem">Withdraw…</button>
@@ -1405,8 +1451,8 @@ function renderDashboard(){
           </div>
         </div>
         <div class="kpis num">
-          <div><b>${d.streak}</b><span>deposits in a row</span></div>
-          <div><b>${money2(d.deposit)}</b><span>cadence amount</span></div>
+          <div><b>${d.streak}</b><span>transfers so far</span></div>
+          <div><b>${money2(d.deposit)}</b><span>each transfer</span></div>
           <div><b style="color:var(--good)">+${money2(d.interest).slice(1)}</b><span>interest modeled</span></div>
         </div>
       </div>
@@ -1419,7 +1465,7 @@ function renderDashboard(){
       <div class="nudge">
         <p class="eyebrow" style="color:var(--warn)">This week</p>
         <h3>${d.nudge}</h3>
-        <div class="streak" aria-label="Deposit streak">${streakDots}</div>
+        <div class="streak" aria-label="Transfer progress">${streakDots}</div>
         <p style="font-size:.88rem;color:var(--ink-2)">${d.example?"Example account for layout only.":"Demo only — deposits stay in this browser."}</p>
       </div>
       <div class="panel">
@@ -1444,7 +1490,7 @@ function renderDashboard(){
     const amt=Math.min(100, a.balance);
     a.balance=Math.round((a.balance-amt)*100)/100;
     a.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Withdrawal", amt:-amt},...(a.txs||[])];
-    saveState(state); toast(`Withdrew ${money2(amt)} (demo).`); renderDashboard();
+    saveState(state); toast(`Withdrew ${money2(amt)} — local demo.`); renderDashboard();
   };
   if(resetBtn) resetBtn.onclick=()=>{
     state={plan:state.plan, account:null}; saveState(state); toast("Demo fund cleared."); renderDashboard();
@@ -1678,7 +1724,7 @@ $("gSend").onclick=()=>{
   } else {
     $("gSent").textContent=`Demo only: gift of ${money(amt)} for ${to} is ready to claim. Open a fund named "${to}" (or match the name) to apply it. Nothing was charged.`;
     state.pendingGift={amt, to, toward:$("gToward").value, msg:$("gMsg").value}; saveState(state);
-    toast("Gift staged locally — open a matching fund to claim it.");
+    toast("Gift saved in this browser. Open a fund to claim it.");
   }
   renderGift();
 };
