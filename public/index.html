@@ -274,7 +274,48 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 .step-card h3{margin-bottom:.45rem}
 .step-card p{margin:0;color:var(--ink-2);font-size:1rem}
 
-/* Calculator */
+/* Guided calculator */
+.guide-shell{padding:1.5rem 1.5rem 1.7rem;max-width:52rem}
+.guide-steps{
+  display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.35rem
+}
+.guide-steps span{
+  font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;background:#fff
+}
+.guide-steps span.on{background:var(--navy);border-color:var(--navy);color:var(--on-dark)}
+.guide-q{margin:0 0 .45rem;font-size:clamp(1.45rem,2.6vw,1.9rem)}
+.choice-grid{display:grid;gap:.65rem;margin-top:1rem}
+@media(min-width:640px){.choice-grid{grid-template-columns:repeat(2,1fr)}}
+.choice{
+  text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--r);
+  padding:1.05rem 1.15rem;cursor:pointer;box-shadow:var(--shadow-soft);font:inherit;color:var(--ink)
+}
+.choice:hover{border-color:var(--gold)}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--gold-soft);box-shadow:var(--shadow)}
+.choice b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:600;margin-bottom:.2rem}
+.choice span{display:block;color:var(--ink-2);font-size:.95rem}
+.guide-nav{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}
+.linkish{
+  background:none;border:0;padding:0;color:var(--navy);font:inherit;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer
+}
+.tier-grid{display:grid;gap:.85rem;margin:1.1rem 0 1.4rem}
+@media(min-width:720px){.tier-grid{grid-template-columns:1fr 1fr}}
+.tier{
+  text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--r);
+  padding:1.2rem 1.25rem;cursor:pointer;box-shadow:var(--shadow-soft);font:inherit;color:var(--ink)
+}
+.tier[aria-pressed="true"]{border-color:var(--navy);background:linear-gradient(180deg,#FFF9F3,#F5E6CF);box-shadow:var(--shadow)}
+.tier .tier-label{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
+.tier .tier-range{font-family:var(--display);font-size:clamp(1.5rem,2.5vw,1.9rem);margin:.2rem 0 .45rem}
+.tier .tier-note{margin:0;color:var(--ink-2);font-size:.95rem}
+.plan-summary{margin-top:.4rem}
+.plan-ring-wrap{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+.how-est{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:.8rem;color:var(--ink-2);font-size:.92rem}
+.how-est summary{cursor:pointer;font-weight:600;color:var(--navy);list-style:none}
+.how-est summary::-webkit-details-marker{display:none}
+.how-est p{margin:.55rem 0 0}
 .calc-shell{
   display:grid;gap:1.25rem
 }
@@ -644,123 +685,83 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
 
   <section class="section band" id="calc">
     <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between">
-        <div>
-          <p class="eyebrow">Savings calculator <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-          <h2>See what it takes.</h2>
-          <p class="lede">Estimates only — not a rate offer, not financial advice. Default yield is 0% so the plan stays conservative unless you choose otherwise.</p>
+      <p class="eyebrow">Savings plan <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+      <h2>Three quiet questions.</h2>
+      <p class="lede">You choose the procedure, city, and timing. We estimate the rest — then show what to set aside each month. Estimates, not quotes.</p>
+
+      <div class="guide-shell panel" style="margin-top:1.6rem">
+        <div class="guide-steps" id="guideSteps" aria-label="Progress">
+          <span data-s="1" class="on">1 · Procedure</span>
+          <span data-s="2">2 · City</span>
+          <span data-s="3">3 · When</span>
+          <span data-s="4">Your plan</span>
         </div>
-      </div>
 
-      <div class="calc-shell" style="margin-top:1.6rem">
-        <div class="panel">
-          <div class="seg" id="modeSeg" role="group" aria-label="Calculator mode">
-            <button type="button" data-m="time" aria-pressed="true">I know my monthly amount</button>
-            <button type="button" data-m="amount" aria-pressed="false">I know my target date</button>
-          </div>
-
-          <p class="eyebrow" style="margin-top:.2rem">Procedure</p>
-          <div class="picks" id="picks" role="group" aria-label="Procedure picker"></div>
-
-          <div class="field" id="goalFields" style="margin-top:1rem">
-            <label for="cGoal">Goal amount (USD)</label>
-            <input id="cGoal" class="num" inputmode="decimal" value="25,000" autocomplete="off">
-            <p class="hint" id="cGoalNote">Facelift is the hero case — all-in estimate including facility and anesthesia. Ranges vary by city and surgeon.</p>
-          </div>
-
-          <div class="field">
-            <label for="cCity">City</label>
-            <select id="cCity">
-              <option value="us">US default</option>
-              <option value="nyc">New York City</option>
-              <option value="la">Los Angeles</option>
-              <option value="dallas">Dallas</option>
-              <option value="miami">Miami</option>
-            </select>
-            <p class="hint">City adjusts the illustrative price range — not a real quote.</p>
-          </div>
-
-          <div class="field">
-            <label for="cHave">Starting deposit already saved</label>
-            <input id="cHave" class="num" inputmode="decimal" value="0" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label for="cGifts">Expected gifts from friends &amp; family</label>
-            <input id="cGifts" class="num" inputmode="decimal" value="0" autocomplete="off">
-            <p class="hint">Optional. Count only gifts you’re reasonably sure about.</p>
-          </div>
-
-          <div class="field" id="fBudget">
-            <label for="cBudget">I can set aside</label>
-            <div style="display:grid;grid-template-columns:1fr auto;gap:.5rem">
-              <input id="cBudget" class="num" inputmode="decimal" value="500" autocomplete="off">
-              <select id="cFreq" aria-label="Frequency">
-                <option value="12">a month</option>
-                <option value="26">every 2 weeks</option>
-                <option value="24">twice a month</option>
-                <option value="52">a week</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field" id="fDate" hidden>
-            <label for="cMonths">Target timeline · <span id="cDateLbl">—</span></label>
-            <input id="cMonths" type="range" min="3" max="60" value="18">
-            <p class="hint"><span id="cMonthsLbl">18 months</span> from now</p>
-          </div>
-
-          <div class="field">
-            <label for="cAge">Planning age (optional)</label>
-            <input id="cAge" class="num" inputmode="numeric" placeholder="e.g. 48" autocomplete="off">
-            <p class="hint">Used with cost inflation to show a future price at that age.</p>
-          </div>
-          <div class="field">
-            <label for="cCurrentAge">Your age now (optional)</label>
-            <input id="cCurrentAge" class="num" inputmode="numeric" placeholder="e.g. 36" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label for="cInfl">Assumed annual cost inflation (%) <span class="illust"><i class="illust-dot"></i>Illustrative</span></label>
-            <input id="cInfl" class="num" inputmode="decimal" value="3" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label for="cApy">Assumed annual yield / APY (%) <span class="illust"><i class="illust-dot"></i>Illustrative</span></label>
-            <input id="cApy" class="num" inputmode="decimal" value="0" autocomplete="off">
-            <p class="hint">Default is 0% (conservative). Adjust only if you want to model interest. Not a guaranteed return.</p>
-          </div>
-
-          <p class="eyebrow">Recovery &amp; extras (optional)</p>
-          <div id="addons">
-            <div class="addon-row">
-              <label><input type="checkbox" id="addTravel" data-amt="1500"> Travel &amp; lodging</label>
-              <span class="num muted">+$1,500</span>
-            </div>
-            <div class="addon-row">
-              <label><input type="checkbox" id="addAfter" data-amt="800"> Aftercare &amp; prescriptions</label>
-              <span class="num muted">+$800</span>
-            </div>
-            <div class="addon-row">
-              <label><input type="checkbox" id="addTime" data-amt="2000"> Time off / help at home</label>
-              <span class="num muted">+$2,000</span>
-            </div>
+        <div class="guide-pane" id="stepProc">
+          <h3 class="guide-q">What are you planning?</h3>
+          <p class="hint">Facelift is selected to start. Tap another if you like.</p>
+          <div class="choice-grid" id="procChoices" role="listbox" aria-label="Procedure"></div>
+          <div class="guide-nav">
+            <button type="button" class="btn navy" id="toCity">Continue</button>
           </div>
         </div>
 
-        <div>
-          <div class="result-card" aria-live="polite">
-            <p class="eyebrow" id="aEyebrow">Monthly amount needed</p>
-            <p class="big num" id="aBig">—</p>
-            <p class="sub" id="aSub">Enter a goal to see your plan.</p>
-            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="aProg"></div></div>
-            <p class="hint" id="aProgLbl" style="color:rgba(250,247,240,.65);margin:0">Progress toward goal</p>
-            <div class="rows num" id="aRows"></div>
-            <div class="chart-box" id="aChart"></div>
-            <p class="err" id="aErr" hidden></p>
-            <p class="calc-note">Illustrative calculator output. Rates, inflation, and prices are assumptions you control — not promises. Face Fund does not guarantee returns or procedure outcomes.</p>
-            <div class="btn-row">
-              <button class="btn gold" type="button" id="calcStart">Start my plan with this goal</button>
+        <div class="guide-pane" id="stepCity" hidden>
+          <h3 class="guide-q">Where will you most likely book?</h3>
+          <div class="choice-grid" id="cityChoices" role="listbox" aria-label="City"></div>
+          <div class="guide-nav">
+            <button type="button" class="btn ghost" id="backProc">Back</button>
+            <button type="button" class="btn navy" id="toWhen">Continue</button>
+          </div>
+        </div>
+
+        <div class="guide-pane" id="stepWhen" hidden>
+          <h3 class="guide-q">When do you want to be ready?</h3>
+          <div class="choice-grid" id="whenChoices" role="listbox" aria-label="Timeline"></div>
+          <p style="margin:1.2rem 0 .4rem"><button type="button" class="linkish" id="toggleHeadstart">+ Add a head start (optional)</button></p>
+          <div id="headstartBox" hidden>
+            <div class="field">
+              <label for="cHave">Already saved</label>
+              <input id="cHave" class="num" inputmode="decimal" value="0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="cGifts">Expected gifts</label>
+              <input id="cGifts" class="num" inputmode="decimal" value="0" autocomplete="off">
+            </div>
+          </div>
+          <div class="guide-nav">
+            <button type="button" class="btn ghost" id="backCity">Back</button>
+            <button type="button" class="btn navy" id="toResult">See my plan</button>
+          </div>
+        </div>
+
+        <div class="guide-pane" id="stepResult" hidden>
+          <p class="eyebrow">For you in <span id="rCityLbl">New York</span> <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+          <h3 class="guide-q" id="rProcLbl">Your facelift plan</h3>
+          <p class="hint">Estimates, not quotes. Pick the path that feels right — we’ll do the monthly math.</p>
+          <div class="tier-grid" id="tierGrid"></div>
+          <div class="plan-summary" id="planSummary" aria-live="polite">
+            <div class="plan-ring-wrap">
+              <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="Plan progress">
+                <circle cx="85" cy="85" r="72" fill="none" stroke="var(--ivory-2)" stroke-width="12"/>
+                <circle id="rRing" cx="85" cy="85" r="72" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" transform="rotate(-90 85 85)"/>
+                <text x="85" y="82" text-anchor="middle" font-size="28" id="rRingPct">0%</text>
+                <text x="85" y="108" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.1em">READY</text>
+              </svg>
+              <div>
+                <p class="eyebrow" style="margin:0">Set aside about</p>
+                <p class="bigbal num" id="rMonthly">—</p>
+                <p class="muted" id="rDateLine">Ready by —</p>
+                <p class="muted num" id="rTotalLine">Toward —</p>
+              </div>
+            </div>
+            <button class="btn navy block" type="button" id="calcStart" style="margin-top:1.2rem">Start my plan</button>
+            <details class="how-est">
+              <summary>How we estimated this <span class="illust"><i class="illust-dot"></i>Illustrative</span></summary>
+              <p>We use city and surgeon-tier ranges (all-in style estimates), bake in a conservative <b>0% yield</b> and about <b>2% per year</b> modest cost growth over your timeline, then divide what’s left by the months you chose. Not a rate offer, not a quote, and not financial advice.</p>
+            </details>
+            <div class="guide-nav" style="margin-top:.8rem">
+              <button type="button" class="btn ghost" id="backWhen">Change answers</button>
             </div>
           </div>
         </div>
@@ -991,25 +992,24 @@ h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
   <div class="demo-bar"><div class="wrap demo-tabs" data-demo-nav></div></div>
   <div class="wrap view-pad">
     <p class="eyebrow">Start my plan</p>
-    <h2>Open a Face Fund Savings preview.</h2>
-    <p class="lede">Local demo only — nothing opens at a real bank. Your plan carries in from the calculator if you started there.</p>
+    <h2>One name. Then you’re in.</h2>
+    <p class="lede">Local demo only — nothing opens at a real bank. Your calculator choices carry over.</p>
     <div class="acct-layout" style="margin-top:1.4rem">
       <div class="panel">
         <p class="eyebrow">Your plan</p>
-        <div id="planSnapshot"><p id="planSnapText">No plan yet — build one in the calculator or planner.</p></div>
+        <div id="planSnapshot"><p id="planSnapText">No plan yet — answer the three questions first.</p></div>
         <div class="btn-row">
-          <a class="btn ghost" href="#calc">Back to calculator</a>
-          <a class="btn ghost" href="#plan">Edit plan</a>
+          <a class="btn ghost" href="#calc">Back to the three questions</a>
         </div>
       </div>
       <div class="panel">
         <div class="field">
-          <label for="acctName">First name</label>
-          <input id="acctName" autocomplete="given-name" placeholder="Your first name">
+          <label for="acctName">What should we call you?</label>
+          <input id="acctName" autocomplete="given-name" placeholder="First name">
         </div>
-        <button class="btn navy block" type="button" id="openAcct">Open Face Fund Savings (demo)</button>
-        <button class="btn ghost block" type="button" id="linkAcct" style="margin-top:.6rem">Link a bank (demo)</button>
-        <p class="disc-inline">Face Fund is not a bank. Partner bank references on this page are illustrative.</p>
+        <button class="btn navy block" type="button" id="openAcct">Start my Face Fund (demo)</button>
+        <button class="btn ghost block" type="button" id="linkAcct" style="margin-top:.6rem">Or link a bank (demo)</button>
+        <p class="disc-inline">Face Fund is not a bank. Partner bank references are illustrative.</p>
       </div>
     </div>
   </div>
@@ -1287,13 +1287,14 @@ scrim.querySelectorAll(".bank").forEach(b=>b.onclick=()=>{ createAccount({method
 
 function createAccount({method, bank}){
   const name=($("acctName").value.trim()||"Member").replace(/[<>]/g,"");
-  if(!state.plan){
+  if(!state.plan || !(state.plan.goal||planTotal(state.plan))){
     const ui=currentPlanFromUI();
-    state.plan = ui.items.length ? ui : {city:"ny", months:18, items:[{id:"face",q:1}], label:"1× Facelift", goal:0};
+    state.plan = ui.items.length ? ui : {city:"ny", months:24, items:[{id:"face",q:1}], label:"Facelift · top-tier · New York", goal:65000};
   }
   const goal=Math.max(planTotal(state.plan), state.plan.goal||0, 500);
-  const months=state.plan.months||18;
-  const monthly = Math.round((goal/months)*100)/100;
+  const months=state.plan.months||24;
+  const head=state.plan.headstart||0;
+  const monthly = Math.round((Math.max(goal-head,0)/months)*100)/100;
   const biweekly = Math.round(monthly*12/26*100)/100;
   state.account={
     name, method, bank: bank||"Chase (illustrative)",
@@ -1329,7 +1330,7 @@ function exampleDashboard(){
       {d:"Nov 1", label:"Transfer", amt:500},{d:"Oct 1", label:"Transfer", amt:500},
       {d:"Sep 1", label:"Transfer", amt:500},{d:"Aug 12", label:"Gift", amt:1000}
     ],
-    nudge:"Your next $500 keeps the plan on pace.",
+    nudge:"Your next transfer keeps the plan on pace.",
     perk:null
   };
 }
@@ -1371,8 +1372,8 @@ function liveDashboard(){
 function renderDashboard(){
   const d = state.account ? liveDashboard() : exampleDashboard();
   $("dashGreeting").textContent=greeting();
-  $("dashTitle").textContent=`${d.name}'s Face Fund`;
-  $("dashBadge").innerHTML = `<i class="illust-dot"></i>${d.example?"Example account":"Your demo fund"}`;
+  $("dashTitle").textContent=d.example ? "Your Face Fund" : `${d.name}'s Face Fund`;
+  $("dashBadge").innerHTML = `<i class="illust-dot"></i>${d.example?"Preview":"Your demo fund"}`;
   const circ=2*Math.PI*72, offset=circ*(1-d.pct/100);
   const streakDots=Array.from({length:10},(_,i)=>`<i class="${i<Math.min(d.streak,10)?"":"off"}"></i>`).join("");
   const txs=(d.txs||[]).slice(0,6).map(t=>`<div><span>${t.d} · ${t.label}</span><span>+${Number(t.amt).toFixed(2)}</span></div>`).join("")||`<div><span>No deposits yet</span><span>+0.00</span></div>`;
@@ -1450,167 +1451,195 @@ function renderDashboard(){
   };
 }
 
-/* ---------- calculator ---------- */
-const PICKS = [
-  {k:"face", nm:"Facelift", amt:25000, note:"Hero case. All-in estimate incl. facility and anesthesia. Typical range ~$18k–$40k+ by city and surgeon."},
-  {k:"bleph", nm:"Eyelid lift", amt:6500, note:"Upper blepharoplasty all-in estimate. Typical range ~$4k–$9k."},
-  {k:"rhino", nm:"Rhinoplasty", amt:12000, note:"All-in estimate. Typical range ~$8k–$18k."},
-  {k:"laser", nm:"Laser resurfacing", amt:1800, note:"Fractional laser, per session range."},
-  {k:"rf", nm:"RF microneedling ×3", amt:2700, note:"Series of three sessions."},
-  {k:"botox", nm:"Botox", amt:550, note:"One session, forehead and 11s."},
-  {k:"lip", nm:"Lip filler", amt:800, note:"One syringe."},
-  {k:"custom", nm:"Custom amount", amt:null, note:"Type the quote from your provider."}
+/* ---------- guided calculator ---------- */
+const YIELD = 0;          // conservative baked default
+const COST_GROWTH = 0.02; // modest baked cost growth
+const PROCS = [
+  {k:"face", nm:"Facelift", blurb:"The hero case — all-in style estimate."},
+  {k:"bleph", nm:"Eyelid lift", blurb:"Upper lids, all-in style estimate."},
+  {k:"rhino", nm:"Rhinoplasty", blurb:"Nose surgery, all-in style estimate."},
+  {k:"laser", nm:"Laser resurfacing", blurb:"A significant skin reset."}
 ];
-let mode="time", pick="face";
+const CITIES = [
+  {k:"nyc", nm:"New York", prep:"in New York"},
+  {k:"la", nm:"Los Angeles", prep:"in Los Angeles"},
+  {k:"dallas", nm:"Dallas", prep:"in Dallas"},
+  {k:"miami", nm:"Miami", prep:"in Miami"},
+  {k:"other", nm:"Other", prep:"near you"}
+];
+const WHENS = [
+  {k:12, nm:"In 12 months", blurb:"Soon — a focused year."},
+  {k:18, nm:"In 18 months", blurb:"Steady and realistic."},
+  {k:24, nm:"In 24 months", blurb:"Room to breathe."},
+  {k:36, nm:"In 36 months", blurb:"A longer, gentler climb."},
+  {k:"unsure", nm:"I’m not sure yet", blurb:"We’ll use 24 months as a calm default."}
+];
+// Illustrative all-in ranges by procedure + city + tier [lo, hi]
+const RANGES = {
+  face:{
+    nyc:{mid:[22000,38000], top:[45000,85000]},
+    la:{mid:[20000,35000], top:[42000,78000]},
+    dallas:{mid:[18000,30000], top:[32000,58000]},
+    miami:{mid:[18000,32000], top:[35000,65000]},
+    other:{mid:[16000,28000], top:[30000,55000]}
+  },
+  bleph:{
+    nyc:{mid:[4500,7500], top:[8000,14000]},
+    la:{mid:[4200,7000], top:[7500,13000]},
+    dallas:{mid:[3500,6000], top:[6500,11000]},
+    miami:{mid:[3800,6500], top:[7000,12000]},
+    other:{mid:[3200,5800], top:[6000,10000]}
+  },
+  rhino:{
+    nyc:{mid:[9000,16000], top:[18000,32000]},
+    la:{mid:[8500,15000], top:[17000,30000]},
+    dallas:{mid:[7500,13000], top:[14000,24000]},
+    miami:{mid:[8000,14000], top:[15000,26000]},
+    other:{mid:[7000,12000], top:[13000,22000]}
+  },
+  laser:{
+    nyc:{mid:[1800,3500], top:[4000,8000]},
+    la:{mid:[1600,3200], top:[3800,7500]},
+    dallas:{mid:[1400,2800], top:[3200,6000]},
+    miami:{mid:[1500,3000], top:[3500,6500]},
+    other:{mid:[1200,2600], top:[3000,5500]}
+  }
+};
+const TIER_COPY = {
+  top:{label:"Top-tier surgeon", note:"A highly sought-after board-certified surgeon with a deep facelift (or specialty) practice — longer waits, fuller all-in pricing."},
+  mid:{label:"Experienced mid-tier surgeon", note:"A solid, board-certified surgeon with strong experience — still excellent care, typically a calmer fee range."}
+};
 
-function monthsToFund(goal,have,perMonth,i){
-  let b=have,n=0; if(b>=goal) return 0;
-  if(perMonth<=0 && i<=0) return null;
-  while(b<goal && n<600){ b=b*(1+i)+perMonth; n++; }
-  return b>=goal? n : null;
+let guide = {proc:"face", city:"nyc", when:24, tier:"top", step:1};
+function rangeMoney(lo,hi){ return `${money(lo)} to ${money(hi)}`; }
+function growRange(lo,hi,months){
+  const years = Math.max(months,1)/12;
+  const f = Math.pow(1+COST_GROWTH, years);
+  return [Math.round(lo*f), Math.round(hi*f)];
+}
+function midpoint(lo,hi){ return Math.round((lo+hi)/2); }
+function whenMonths(){
+  return guide.when==="unsure" ? 24 : +guide.when;
+}
+function currentRanges(){
+  const block = RANGES[guide.proc][guide.city];
+  const m = whenMonths();
+  return {
+    mid: growRange(block.mid[0], block.mid[1], m),
+    top: growRange(block.top[0], block.top[1], m)
+  };
+}
+function setGuideStep(n, opts={}){
+  guide.step=n;
+  ["stepProc","stepCity","stepWhen","stepResult"].forEach((id,i)=>{ $(id).hidden = (i+1)!==n; });
+  document.querySelectorAll("#guideSteps span").forEach(s=>{
+    s.classList.toggle("on", +s.dataset.s===n);
+  });
+  if(n===4) renderResult();
+  if(opts.scroll!==false) window.scrollTo({top: $("calc").offsetTop - 80, behavior:"smooth"});
+}
+function paintChoices(boxId, items, selected, onPick, map){
+  const box=$(boxId); box.innerHTML="";
+  items.forEach(it=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="choice"; b.setAttribute("role","option");
+    b.setAttribute("aria-pressed", it.k===selected?"true":"false");
+    const m=map(it);
+    b.innerHTML=`<b>${m.title}</b><span>${m.sub}</span>`;
+    b.onclick=()=>onPick(it.k);
+    box.appendChild(b);
+  });
+}
+function renderGuideChoices(){
+  paintChoices("procChoices", PROCS, guide.proc, k=>{ guide.proc=k; renderGuideChoices(); }, it=>({title:it.nm, sub:it.blurb}));
+  paintChoices("cityChoices", CITIES, guide.city, k=>{ guide.city=k; renderGuideChoices(); }, it=>({title:it.nm, sub:"Illustrative pricing for this market"}));
+  paintChoices("whenChoices", WHENS, guide.when, k=>{ guide.when=k; renderGuideChoices(); }, it=>({title:it.nm, sub:it.blurb}));
+}
+function renderResult(){
+  const city=CITIES.find(c=>c.k===guide.city);
+  const proc=PROCS.find(p=>p.k===guide.proc);
+  const ranges=currentRanges();
+  $("rCityLbl").textContent=city.nm;
+  $("rProcLbl").textContent=`Your ${proc.nm.toLowerCase()} plan`;
+  const tiers=[["top",ranges.top],["mid",ranges.mid]];
+  $("tierGrid").innerHTML = tiers.map(([key,rg])=>{
+    const copy=TIER_COPY[key];
+    return `<button type="button" class="tier" data-tier="${key}" aria-pressed="${guide.tier===key?"true":"false"}">
+      <p class="tier-label">${copy.label} ${city.prep}</p>
+      <p class="tier-range num">about ${rangeMoney(rg[0],rg[1])}</p>
+      <p class="tier-note">${copy.note}</p>
+    </button>`;
+  }).join("");
+  $("tierGrid").querySelectorAll(".tier").forEach(b=>b.onclick=()=>{ guide.tier=b.dataset.tier; renderResult(); });
+  updatePlanNumbers();
+}
+function updatePlanNumbers(){
+  const ranges=currentRanges();
+  const rg = guide.tier==="top" ? ranges.top : ranges.mid;
+  const months=whenMonths();
+  const have=Math.max(0, num($("cHave"))) + Math.max(0, num($("cGifts")));
+  // conservative: 0% yield; goal uses range midpoint after modest growth already applied
+  const goal=midpoint(rg[0], rg[1]);
+  const need=Math.max(goal-have,0);
+  const monthly = months? Math.ceil(need/months) : 0;
+  const pct=Math.max(0,Math.min(100, Math.round(have/Math.max(goal,1)*100)));
+  const circ=2*Math.PI*72;
+  $("rMonthly").textContent = need===0 ? "$0 / month" : `${money(monthly)} / month`;
+  $("rDateLine").textContent = need===0
+    ? "You already cover this illustrative midpoint."
+    : `Ready around ${monthName(months)} · ${dur(months)}${guide.when==="unsure"?" (our calm default)":""}`;
+  $("rTotalLine").textContent = `Toward about ${rangeMoney(rg[0],rg[1])} · estimates, not quotes`;
+  $("rRingPct").textContent = pct+"%";
+  $("rRing").setAttribute("stroke-dashoffset", (circ*(1-pct/100)).toFixed(1));
 }
 function chartSVG(goal,have,perMonth,i,n, light){
   const W=300,H=100,pad=6; let b=have; const pts=[[0,b]];
   for(let k=1;k<=n;k++){b=b*(1+i)+perMonth;pts.push([k,Math.min(b,Math.max(goal,1)*1.02)]);}
   const top=Math.max(goal,1), x=k=>pad+(W-2*pad)*k/Math.max(n,1), y=v=>H-pad-(H-2*pad)*v/top;
   const line=pts.map((p,j)=>(j?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
-  const stroke = light ? "rgba(250,247,240,.9)" : "currentColor";
-  return `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Savings grow to the goal over ${n} months">
-    <line x1="${pad}" x2="${W-pad}" y1="${y(goal)}" y2="${y(goal)}" stroke="${stroke}" stroke-opacity=".3" stroke-dasharray="3 4"/>
-    <path d="${line} L ${x(n)} ${H-pad} L ${pad} ${H-pad} Z" fill="${stroke}" fill-opacity=".08"/>
-    <path d="${line}" fill="none" stroke="${stroke}" stroke-width="2.2"/>
-    <circle cx="${x(n)}" cy="${y(pts[pts.length-1][1])}" r="4" fill="${stroke}"/>
-    <text x="${pad}" y="${H+14}" font-size="10" fill="${stroke}" fill-opacity=".6">Today</text>
-    <text x="${W-pad}" y="${H+14}" font-size="10" text-anchor="end" fill="${stroke}" fill-opacity=".6">${monthName(n)}</text></svg>`;
+  const stroke = light ? "rgba(255,249,243,.9)" : "currentColor";
+  return `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Savings grow over ${n} months">
+    <path d="${line}" fill="none" stroke="${stroke}" stroke-width="2.2"/></svg>`;
 }
 
-function addOnsTotal(){
-  return [...document.querySelectorAll("#addons input[type=checkbox]:checked")].reduce((s,el)=>s+(+el.dataset.amt||0),0);
-}
-function baseGoalForPick(){
-  const p=PICKS.find(x=>x.k===pick);
-  if(p && p.amt!=null){
-    const c=$("cCity").value;
-    return Math.round(p.amt*(MULT[c]||1));
-  }
-  return num($("cGoal"));
-}
-function renderPicks(){
-  $("picks").innerHTML = PICKS.map(p=>`<button type="button" aria-pressed="${p.k===pick}" data-k="${p.k}">${p.nm}${p.amt?` · from ${money(p.amt)}`:""}</button>`).join("");
-  $("picks").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    pick=b.dataset.k; const p=PICKS.find(x=>x.k===pick);
-    if(p.amt!=null){
-      const c=$("cCity").value;
-      $("cGoal").value=Math.round(p.amt*(MULT[c]||1)).toLocaleString("en-US");
-    }
-    $("cGoalNote").textContent=p.note; renderPicks(); runCalc();
-    if(p.amt==null) $("cGoal").focus();
-  });
-}
-
-function runCalc(){
-  const err=$("aErr"); err.hidden=true; err.textContent="";
-  const cityMul = MULT[$("cCity").value]||1;
-  let goal = num($("cGoal"));
-  if(pick!=="custom"){
-    const p=PICKS.find(x=>x.k===pick);
-    if(p&&p.amt!=null){ goal = Math.round(p.amt*cityMul); $("cGoal").value=goal.toLocaleString("en-US"); }
-  }
-  goal += addOnsTotal();
-  const have = num($("cHave")) + num($("cGifts"));
-  const apyRaw = num($("cApy"));
-  const inflRaw = num($("cInfl"));
-  if(apyRaw<0 || apyRaw>20){ err.hidden=false; err.textContent="Yield must be between 0% and 20%."; }
-  if(inflRaw<0 || inflRaw>15){ err.hidden=false; err.textContent="Inflation assumption must be between 0% and 15%."; }
-  if(goal<0 || num($("cHave"))<0 || num($("cGifts"))<0 || num($("cBudget"))<0){
-    err.hidden=false; err.textContent="Amounts can’t be negative.";
-  }
-  const apy=Math.min(Math.max(apyRaw,0),20)/100;
-  const infl=Math.min(Math.max(inflRaw,0),15)/100;
-  const i=Math.pow(1+apy,1/12)-1;
-  const per=num($("cBudget")), f=+$("cFreq").value, perMonth=per*f/12;
-  const left=Math.max(goal-have,0);
-  $("fBudget").hidden = mode==="amount";
-  $("fDate").hidden = mode!=="amount";
-
-  // future cost at planning age
-  const ageNow = num($("cCurrentAge")), agePlan = num($("cAge"));
-  let futureNote=null, futureGoal=goal;
-  if(ageNow>0 && agePlan>ageNow && agePlan<100 && ageNow<100){
-    const years=agePlan-ageNow;
-    futureGoal = goal * Math.pow(1+infl, years);
-    futureNote = `At age ${agePlan}, today’s ${money(goal)} could be about ${money(futureGoal)} at ${inflRaw}% annual cost inflation (illustrative).`;
-  }
-
-  const targetGoal = futureNote ? futureGoal : goal;
-  let rows=[];
-  if(mode==="time"){
-    $("aEyebrow").textContent="You'll be fully funded in";
-    if(goal<=0){ $("aBig").textContent="—"; $("aSub").textContent="Pick a treatment or type a goal amount."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; $("aProg").style.width="0%"; return; }
-    const n=monthsToFund(targetGoal,have,perMonth,i);
-    if(n===0){ $("aBig").textContent="You're there"; $("aSub").textContent="You already have enough saved for this illustrative goal."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; $("aProg").style.width="100%"; $("aProgLbl").textContent="100% of goal covered by savings on hand"; return; }
-    if(n===null){ $("aBig").textContent="Add a budget"; $("aSub").textContent="Put in how much you can set aside to see your date."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; $("aProg").style.width="0%"; return; }
-    let b=have; for(let k=0;k<n;k++) b=b*(1+i)+perMonth;
-    const deposited=perMonth*n, interest=Math.max(b-have-deposited,0);
-    $("aBig").textContent=dur(n);
-    $("aSub").innerHTML=`Saving ${money(per)} ${FREQ[f]}, you can fund about ${money(targetGoal)} by <b>${monthName(n)}</b>.` + (futureNote?`<br>${futureNote}`:"");
-    rows=[["Procedure + extras (today)",money(goal)],["You put in",money(deposited)],["Interest modeled","+"+money(interest)]];
-    if(f!==12) rows.splice(1,0,["About a month",money(perMonth)]);
-    if(num($("cGifts"))>0) rows.push(["Gifts counted",money(num($("cGifts")))]);
-    $("aChart").innerHTML=chartSVG(targetGoal,have,perMonth,i,n,true);
-    const pct=Math.max(0,Math.min(100, Math.round(have/Math.max(targetGoal,1)*100)));
-    $("aProg").style.width=pct+"%";
-    $("aProgLbl").textContent=`${pct}% already on hand toward the illustrative goal`;
-  }
-  if(mode==="amount"){
-    const n=+$("cMonths").value;
-    $("cDateLbl").textContent=monthName(n); $("cMonthsLbl").textContent=dur(n)+" from now";
-    $("aEyebrow").textContent="To be funded by "+monthName(n)+", save";
-    if(goal<=0){ $("aBig").textContent="—"; $("aSub").textContent="Pick a treatment or type a goal amount."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; return; }
-    // if planning age implies a different horizon, still use slider months for savings math; show inflation separately
-    const useGoal = targetGoal;
-    const g=(1+i)**n, need=Math.max(useGoal-have*g,0), pm= need? (i? need*i/(g-1): need/n) : 0;
-    if(!pm){ $("aBig").textContent="$0"; $("aSub").textContent="What you've saved already covers this illustrative goal by then."; $("aRows").innerHTML=""; $("aChart").innerHTML=""; $("aProg").style.width="100%"; return; }
-    $("aBig").innerHTML=money(pm)+`<span style="font-size:.45em;opacity:.7"> a month</span>`;
-    $("aSub").innerHTML=`to fund about ${money(useGoal)} in ${dur(n)}.` + (futureNote?`<br>${futureNote}`:"");
-    const interest=Math.max(useGoal-have-pm*n,0);
-    rows=[["Per paycheck (every 2 weeks)",money(pm*12/26)],["Per week",money(pm*12/52)],["Interest modeled","+"+money(interest)],["Procedure + extras (today)",money(goal)]];
-    $("aChart").innerHTML=chartSVG(useGoal,have,pm,i,n,true);
-    const pct=Math.max(0,Math.min(100, Math.round(have/Math.max(useGoal,1)*100)));
-    $("aProg").style.width=pct+"%";
-    $("aProgLbl").textContent=`${pct}% already on hand toward the illustrative goal`;
-  }
-  $("aRows").innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
-}
-
-document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
-  mode=b.dataset.m; document.querySelectorAll("#modeSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); runCalc();});
-["cGoal","cHave","cBudget","cApy","cGifts","cInfl","cAge","cCurrentAge"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="cGoal"){pick="custom";renderPicks();} runCalc(); }));
-["cFreq","cMonths","cCity"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="cCity" && pick!=="custom"){ /* refresh city price */ } runCalc(); }));
-document.querySelectorAll("#addons input").forEach(el=>el.addEventListener("change",runCalc));
-["cGoal","cHave","cBudget","cGifts"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
-$("calcStart").onclick=()=>{
-  const cityKey=$("cCity").value==="nyc"?"ny":$("cCity").value;
-  let goal=num($("cGoal"))+addOnsTotal();
-  const have=num($("cHave"))+num($("cGifts"));
-  const apy=Math.min(Math.max(num($("cApy")),0),20)/100;
-  const i=Math.pow(1+apy,1/12)-1;
-  const months=mode==="amount"? +$("cMonths").value : Math.max(monthsToFund(goal,have,num($("cBudget"))*(+$("cFreq").value)/12, i)||18, 3);
-  const pickMap={botox:"botox",lip:"lip",rf:"rfmn",bleph:"bleph",rhino:"rhino",face:"face",laser:"laser"};
-  const tid=pickMap[pick];
-  if(tid){
-    T.forEach(t=>t.q=0); const row=T.find(t=>t.id===tid); if(row) row.q = pick==="rf"?3:1;
-    city=cityKey; document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.city===city?"true":"false"));
-    $("months").value=Math.min(36,Math.max(3,months));
-    state.plan=currentPlanFromUI();
-    state.plan.goal=goal;
-    state.plan.months=Math.min(36,Math.max(3,months));
-  } else {
-    state.plan={city:cityKey, months:Math.min(36,Math.max(3,months||18)), items:[], label:pick==="custom"?"Custom goal":"Calculator goal", goal};
-  }
-  saveState(state); refreshPlanSnapshot(); toast("Goal carried into your plan."); location.hash="account";
+$("toCity").onclick=()=>setGuideStep(2);
+$("backProc").onclick=()=>setGuideStep(1);
+$("toWhen").onclick=()=>setGuideStep(3);
+$("backCity").onclick=()=>setGuideStep(2);
+$("toResult").onclick=()=>setGuideStep(4);
+$("backWhen").onclick=()=>setGuideStep(3);
+$("toggleHeadstart").onclick=()=>{
+  const box=$("headstartBox");
+  box.hidden=!box.hidden;
+  $("toggleHeadstart").textContent = box.hidden ? "+ Add a head start (optional)" : "Hide head start";
 };
-renderPicks(); runCalc();
+["cHave","cGifts"].forEach(id=>$(id).addEventListener("input",()=>{ if(guide.step===4) updatePlanNumbers(); }));
+["cHave","cGifts"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
+
+$("calcStart").onclick=()=>{
+  const ranges=currentRanges();
+  const rg = guide.tier==="top" ? ranges.top : ranges.mid;
+  const months=whenMonths();
+  const have=Math.max(0,num($("cHave")))+Math.max(0,num($("cGifts")));
+  const goal=midpoint(rg[0],rg[1]);
+  const cityKey = guide.city==="nyc"?"ny":(guide.city==="other"?"us":guide.city);
+  const pickMap={face:"face",bleph:"bleph",rhino:"rhino",laser:"laser"};
+  const tid=pickMap[guide.proc];
+  T.forEach(t=>t.q=0); const row=T.find(t=>t.id===tid); if(row) row.q=1;
+  city=cityKey;
+  document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.city===city?"true":"false"));
+  $("months").value=Math.min(36,Math.max(3,months));
+  state.plan=currentPlanFromUI();
+  state.plan.goal=goal;
+  state.plan.months=Math.min(36,Math.max(3,months));
+  state.plan.label=`${PROCS.find(p=>p.k===guide.proc).nm} · ${guide.tier==="top"?"top-tier":"mid-tier"} · ${CITIES.find(c=>c.k===guide.city).nm}`;
+  state.plan.range=rg;
+  state.plan.headstart=have;
+  state.plan.guide={...guide};
+  saveState(state); refreshPlanSnapshot(); toast("Plan ready — one name and you’re in."); location.hash="account";
+};
+renderGuideChoices();
+setGuideStep(1, {scroll:false});
 
 /* ---------- gifting ---------- */
 const GDES=[{bg:"#1E3140",fg:"#FFF9F3"},{bg:"#2A4038",fg:"#FFF9F3"},{bg:"#C9A46C",fg:"#1E3140"},{bg:"linear-gradient(135deg,#F3EBD9,#C9A46C)",fg:"#1E3140"}];
