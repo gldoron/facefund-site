@@ -1,0 +1,21 @@
+{
+  "name": "Face Fund",
+  "short_name": "Face Fund",
+  "description": "A private savings plan for the procedure you've been planning.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#122430",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
