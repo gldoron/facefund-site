@@ -1,7 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Face Fund helps you plan and save for aesthetic treatments in a high-yield account in your own name—then pay cash when you book.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="Face Fund">
+<meta property="og:description" content="Saving face. Literally. Plan and save for aesthetic treatments without going into debt.">
+<meta property="og:type" content="website">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Face Fund</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,13 +50,21 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .bar{display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:flex;align-items:baseline;gap:0;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;white-space:nowrap}
 .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block;margin-left:3px}
-nav.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.skip{position:absolute;left:12px;top:12px;z-index:100;padding:10px 14px;background:var(--navy);color:var(--on-navy);border-radius:8px;text-decoration:none;transform:translateY(-160%);transition:transform .15s}
+.skip:focus{transform:none}
+.nav-wrap{position:relative;margin-left:auto;min-width:0;flex:1;display:flex;justify-content:flex-end}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent);padding-right:18px}
+nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{text-decoration:none;font-size:.9rem;padding:8px 12px;border-radius:999px;color:var(--ink-2);white-space:nowrap}
 nav.tabs a[aria-current="page"]{background:var(--navy);color:var(--on-navy)}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.rose{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(140%);background:var(--navy);color:var(--on-navy);padding:12px 18px;border-radius:999px;font-size:.9rem;z-index:60;box-shadow:0 12px 40px rgba(0,0,0,.25);transition:transform .25s ease,opacity .2s ease,visibility .2s;max-width:min(92vw,420px);text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.btn{transition:none}}
 
 section{padding-block:72px}
 .hair{border-top:1px solid var(--line)}
@@ -270,23 +284,26 @@ textarea.txt{min-height:84px;resize:vertical}
 @media (max-width:620px){#modeSeg{display:grid;width:100%}#modeSeg button{text-align:left;border-radius:12px}}
 </style>
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap bar">
     <a class="logo" href="#home" aria-label="Face Fund home">Face Fund<span class="dot"></span></a>
-    <nav class="tabs" aria-label="Main">
-      <a href="#home">Home</a>
-      <a href="#calc">Calculator</a>
-      <a href="#gift">Gift</a>
-      <a href="#plan">Plan</a>
-      <a href="#account">Account</a>
-      <a href="#dashboard">My Fund</a>
-      <a href="#providers">Providers</a>
-    </nav>
+    <div class="nav-wrap">
+      <nav class="tabs" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#calc">Calculator</a>
+        <a href="#gift">Gift</a>
+        <a href="#plan">Plan</a>
+        <a href="#account">Account</a>
+        <a href="#dashboard">My Fund</a>
+        <a href="#providers">Providers</a>
+      </nav>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 <!-- HOME -->
 <div data-view="home">
   <div class="wrap hero">
@@ -440,7 +457,7 @@ textarea.txt{min-height:84px;resize:vertical}
       <div class="chart" id="aChart"></div>
       <div class="fits num" id="aFits" hidden></div>
       <p class="debt" id="aDebt"></p>
-      <a class="btn" href="#account">Start saving →</a>
+      <button class="btn" id="calcStart" type="button">Start saving →</button>
       <p class="sub" style="font-size:.74rem">Estimates only, not financial advice. Interest compounds monthly at the rate shown; real rates are variable.</p>
     </aside>
   </div>
@@ -538,7 +555,7 @@ textarea.txt{min-height:84px;resize:vertical}
         <div class="row"><span>Interest you earn</span><span id="sInt">$0</span></div>
       </div>
       <div class="chart" id="chart"></div>
-      <a class="btn" href="#account">Choose where to save →</a>
+      <button class="btn" id="savePlan" type="button">Choose where to save →</button>
       <p class="sub" style="font-size:.74rem">Assumes a 4.00% APY placeholder rate compounded monthly. Rates are variable.</p>
     </aside>
   </div>
@@ -550,6 +567,17 @@ textarea.txt{min-height:84px;resize:vertical}
     <p class="eyebrow">Step 2 of 2 · Where your money lives</p>
     <h2>Your money stays in your name.</h2>
     <p class="lede">Face Fund never holds your money. Save in an account you already have, or open one with our partner bank in about five minutes.</p>
+  </div>
+  <div class="wrap panel" style="margin-bottom:8px" id="planSnapshot">
+    <p class="eyebrow">Your plan</p>
+    <p id="planSnapText" style="margin-top:8px;color:var(--ink-2)">Build a plan first, or open an account with a starter goal.</p>
+    <a href="#plan" style="font-size:.88rem;margin-top:8px;display:inline-block">Edit plan</a>
+  </div>
+  <div class="wrap" style="padding-block:8px 0">
+    <div class="field" style="margin-top:0;max-width:360px">
+      <label class="lbl" for="acctName">Your first name</label>
+      <input class="txt" id="acctName" maxlength="24" placeholder="Maya" autocomplete="given-name">
+    </div>
   </div>
   <div class="wrap choices">
     <div class="choice feature">
@@ -593,65 +621,12 @@ textarea.txt{min-height:84px;resize:vertical}
 <div data-view="dashboard" hidden>
   <div class="wrap page-head">
     <div class="hello">
-      <div><p class="eyebrow">Good morning</p><h2>Maya's Face Fund</h2></div>
-      <span class="example">Example account</span>
+      <div><p class="eyebrow" id="dashGreeting">Good morning</p><h2 id="dashTitle">Maya's Face Fund</h2></div>
+      <span class="example" id="dashBadge">Example account</span>
     </div>
   </div>
-  <div class="wrap dash">
-    <div style="display:grid;gap:24px;align-content:start">
-      <div class="panel">
-        <div class="goal">
-          <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="58 percent funded">
-            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--pearl-2)" stroke-width="12"/>
-            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--rose)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="190" transform="rotate(-90 85 85)"/>
-            <text x="85" y="88" text-anchor="middle" font-size="38">58%</text>
-            <text x="85" y="112" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.12em">FUNDED</text>
-          </svg>
-          <div>
-            <p class="eyebrow">Spring refresh · Brooklyn pricing</p>
-            <p class="bigbal num" style="margin-top:8px">$1,240<small>.18 of $2,150</small></p>
-            <p style="color:var(--ink-2);margin-top:8px">On track to be fully funded by <b>Apr 18</b>. Face Fund Savings · Partner Bank ···· 4417</p>
-          </div>
-        </div>
-        <div class="kpis num">
-          <div><b>9</b><span>deposits in a row</span></div>
-          <div><b>$85</b><span>every other Friday</span></div>
-          <div><b style="color:var(--good)">+$21.34</b><span>interest in 2026</span></div>
-        </div>
-      </div>
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Treatment calendar</h3><a href="#plan" style="font-size:.88rem">Edit plan</a></div>
-        <div class="timeline num">
-          <div class="tl"><span class="d">FEB 14</span><div><b>Botox</b> · forehead and 11s<br><span style="font-size:.85rem;color:var(--muted)">est. $650 · Atelier Skin (example)</span></div><span class="pill ok">Funded</span></div>
-          <div class="tl"><span class="d">APR 18</span><div><b>Lip filler</b> · 1 syringe<br><span style="font-size:.85rem;color:var(--muted)">est. $1,000</span></div><span class="pill soon">$410 to go</span></div>
-          <div class="tl"><span class="d">JUN 13</span><div><b>Botox</b> · touch-up cycle<br><span style="font-size:.85rem;color:var(--muted)">est. $500</span></div><span class="pill later">Saving next</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="side">
-      <div class="nudge">
-        <p class="eyebrow" style="color:var(--rose)">This week</p>
-        <h3>Friday's $85 keeps your streak at 10.</h3>
-        <div class="streak" aria-label="Deposit streak"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
-        <p style="font-size:.88rem;color:var(--ink-2)">Your transfer is scheduled at your bank. We'll confirm when it lands.</p>
-      </div>
-      <div class="panel">
-        <h3 style="margin-bottom:8px">Recent deposits</h3>
-        <div class="tx num">
-          <div><span>Nov 21 · Transfer</span><span>+$85.00</span></div>
-          <div><span>Nov 07 · Transfer</span><span>+$85.00</span></div>
-          <div><span>Oct 31 · Interest</span><span>+$3.92</span></div>
-          <div><span>Oct 24 · Transfer</span><span>+$85.00</span></div>
-          <div><span>Oct 10 · Birthday money</span><span>+$150.00</span></div>
-        </div>
-      </div>
-      <div class="panel">
-        <p class="eyebrow">Saver perk unlocked</p>
-        <h3 style="margin:8px 0">$50 off your first visit</h3>
-        <p style="font-size:.9rem;color:var(--ink-2)">At Atelier Skin in Williamsburg (example). Show your Face Fund pass when you book.</p>
-        <a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a>
-      </div>
-    </div>
+  <div class="wrap dash" id="dashRoot">
+    <!-- filled by renderDashboard() -->
   </div>
 </div>
 
@@ -678,27 +653,31 @@ textarea.txt{min-height:84px;resize:vertical}
 <footer>
   <div class="wrap legal">
     <p><strong>Face Fund</strong> is a financial technology company, not a bank. Face Fund Savings accounts are provided by Partner Bank, N.A., Member FDIC. FDIC insurance covers deposits at Partner Bank, N.A. up to $250,000 per depositor, for each account ownership category, if the bank fails. It doesn't protect against the failure of Face Fund.</p>
-    <p>Face Fund doesn't offer loans or financing and doesn't give medical or investment advice. Treatment prices are estimates. This page is a design preview: the bank, rates, providers and the account shown are placeholders.</p>
+    <p>Face Fund doesn't offer loans or financing and doesn't give medical or investment advice. Treatment prices are estimates. Banking partners, rates, providers and demo accounts shown here are placeholders for this local website.</p>
     <p>© 2026 Face Fund (working name).</p>
   </div>
 </footer>
 
 <div class="scrim" id="scrim" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <p class="eyebrow">Secure connection · preview</p>
+    <p class="eyebrow">Secure connection · local demo</p>
     <h3 id="mTitle">Choose your bank</h3>
-    <p class="note">In the live app this opens our account-linking partner. Face Fund gets read-only access to the balance and never sees your login.</p>
-    <button class="bank"><span>Your big national bank</span><span>→</span></button>
-    <button class="bank"><span>Your online savings bank</span><span>→</span></button>
-    <button class="bank"><span>Your credit union</span><span>→</span></button>
+    <p class="note">In the live app this opens our account-linking partner. Here it creates a local demo fund with a linked bank label—Face Fund never sees a real login.</p>
+    <button class="bank" type="button" data-bank="National Bank"><span>Your big national bank</span><span>→</span></button>
+    <button class="bank" type="button" data-bank="Online Savings"><span>Your online savings bank</span><span>→</span></button>
+    <button class="bank" type="button" data-bank="Credit Union"><span>Your credit union</span><span>→</span></button>
     <p class="note" id="mMsg"></p>
     <button class="btn ghost" id="mClose" style="justify-self:start">Close</button>
   </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const $ = id => document.getElementById(id);
 const APY = 0.04;
+const STORE_KEY = "facefund-demo-v1";
 const MULT = {us:1, ny:1.3, la:1.25};
+const CITY_LABEL = {us:"US average", ny:"New York", la:"Los Angeles"};
 const T = [
   {g:"Injectables", id:"botox", nm:"Botox or Dysport", meta:"Forehead and 11s · lasts 3–4 months", p:500, q:3, unit:"session"},
   {g:"Injectables", id:"lip", nm:"Lip filler", meta:"1 syringe · lasts 6–12 months", p:750, q:1, unit:"syringe"},
@@ -712,6 +691,53 @@ const T = [
 ];
 let city = "ny";
 const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+const money2 = n => "$" + (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const shortDate = n => { const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return d.toLocaleDateString("en-US",{month:"short",year:"numeric"}); };
+const monthName = n => { const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return d.toLocaleDateString("en-US",{month:"long",year:"numeric"}); };
+const calLabel = n => { const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase(); };
+const greeting = () => { const h=new Date().getHours(); return h<12?"Good morning":h<18?"Good afternoon":"Good evening"; };
+
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)||"null") || {plan:null,account:null}; }
+  catch{ return {plan:null,account:null}; }
+}
+function saveState(s){ localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
+let state = loadState();
+
+function toast(msg){
+  const el=$("toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2800);
+}
+
+function planTotal(plan){
+  if(!plan) return 0;
+  return plan.items.reduce((s,it)=>{
+    const t=T.find(x=>x.id===it.id); return s+(t? t.p*it.q*MULT[plan.city]:0);
+  },0);
+}
+function currentPlanFromUI(){
+  return {
+    city, months:+$("months").value,
+    items:T.filter(t=>t.q).map(t=>({id:t.id,q:t.q})),
+    label: T.filter(t=>t.q).map(t=>`${t.q}× ${t.nm}`).join(" · ") || "Custom goal"
+  };
+}
+function applyPlanToUI(plan){
+  if(!plan) return;
+  city=plan.city||"ny";
+  document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.city===city?"true":"false"));
+  T.forEach(t=>{ const hit=(plan.items||[]).find(i=>i.id===t.id); t.q=hit?hit.q:0; });
+  if(plan.months) $("months").value=plan.months;
+  renderTreatments(); calc();
+}
+function refreshPlanSnapshot(){
+  const plan=state.plan || currentPlanFromUI();
+  const total=planTotal(plan) || (plan.goal||0);
+  const items=plan.label || "Nothing selected yet";
+  $("planSnapText").textContent = total
+    ? `${items} · ${fmt(total)} over ${plan.months||10} months · ${CITY_LABEL[plan.city]||"US"} pricing`
+    : "Build a plan first, or open an account with a starter goal of $2,000.";
+}
 
 function renderTreatments(){
   const box = document.getElementById("treatments"); box.innerHTML = "";
@@ -742,23 +768,29 @@ function calc(){
   document.getElementById("sPay").textContent = fmt(dep*12/26);
   document.getElementById("sMonth").textContent = fmt(dep);
   document.getElementById("sInt").textContent = "+" + fmt(interest);
-  // chart
   const W=300,H=110,pad=6; let bal=0; const pts=[[0,0]];
   for(let k=1;k<=n;k++){bal=bal*(1+i)+dep;pts.push([k,bal]);}
-  const x=k=>pad+(W-2*pad)*k/n, y=v=>H-pad-(H-2*pad)*(total? v/total:0);
+  const x=k=>pad+(W-2*pad)*k/Math.max(n,1), y=v=>H-pad-(H-2*pad)*(total? v/total:0);
   const line=pts.map((p,j)=>(j?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
   document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H+18}" role="img" aria-label="Balance grows to the goal over ${n} months">
     <line x1="${pad}" x2="${W-pad}" y1="${y(total)}" y2="${y(total)}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 4"/>
     <path d="${line} L ${x(n)} ${H-pad} L ${pad} ${H-pad} Z" fill="var(--rose)" fill-opacity=".18"/>
     <path d="${line}" fill="none" stroke="var(--rose)" stroke-width="2.2"/>
-    <circle cx="${x(n)}" cy="${y(pts[n][1])}" r="4" fill="var(--rose)"/>
+    <circle cx="${x(n)}" cy="${y(pts[n][1]||0)}" r="4" fill="var(--rose)"/>
     <text x="${pad}" y="${H+14}" font-size="10" fill="currentColor" fill-opacity=".6">Today</text>
     <text x="${W-pad}" y="${H+14}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".6">Month ${n} · funded</text></svg>`;
 }
 document.getElementById("months").addEventListener("input",calc);
 document.querySelectorAll("#citySeg button").forEach(b=>b.onclick=()=>{
-  city=b.dataset.city; document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  city=b.dataset.city; document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
   renderTreatments();calc();});
+
+$("savePlan").onclick=()=>{
+  const plan=currentPlanFromUI();
+  if(!plan.items.length){ toast("Pick at least one treatment first."); return; }
+  state.plan=plan; saveState(state); refreshPlanSnapshot();
+  toast("Plan saved locally."); location.hash="account";
+};
 
 // ticker
 const tk = T.map(t=>`${t.nm}<b>${fmt(t.p)}</b>`).join("");
@@ -781,20 +813,199 @@ function renderProv(c){
       <div class="bd"><p class="eyebrow">${p.c==="ny"?"New York":"Los Angeles"} · ${p.a}</p>
       <div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
       <div class="perk"><b>Saver perk</b> · ${p.perk}</div>
+      <button class="btn ghost" type="button" style="justify-self:start;padding:9px 14px;font-size:.85rem" data-prov="${p.n}">Save this perk</button>
       <p style="font-size:.78rem;color:var(--muted)">Example listing</p></div>`;
+    el.querySelector("button").onclick=()=>{
+      if(!state.account){ toast("Open or link an account first, then claim the perk."); location.hash="account"; return; }
+      state.account.perk={provider:p.n, text:p.perk}; saveState(state); toast(`Saved ${p.n} perk to your fund.`); renderDashboard();
+    };
     g.appendChild(el);
   });
 }
 document.querySelectorAll("#provSeg button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#provSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderProv(b.dataset.c);});
+  document.querySelectorAll("#provSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); renderProv(b.dataset.c);});
 
-// modal
-const scrim=document.getElementById("scrim");
-document.getElementById("linkAcct").onclick=()=>{document.getElementById("mMsg").textContent="";scrim.hidden=false;};
-document.getElementById("mClose").onclick=()=>scrim.hidden=true;
-scrim.addEventListener("click",e=>{if(e.target===scrim)scrim.hidden=true;});
-scrim.querySelectorAll(".bank").forEach(b=>b.onclick=()=>{document.getElementById("mMsg").textContent="Bank linking isn't connected in this preview. In the live app you'd sign in with your bank here.";});
-document.getElementById("openAcct").onclick=()=>{location.hash="dashboard";};
+function openModal(){
+  $("mMsg").textContent="";
+  $("scrim").hidden=false;
+  $("mClose").focus();
+}
+function closeModal(){ $("scrim").hidden=true; }
+const scrim=$("scrim");
+$("linkAcct").onclick=openModal;
+$("mClose").onclick=closeModal;
+scrim.addEventListener("click",e=>{if(e.target===scrim)closeModal();});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !scrim.hidden) closeModal(); });
+scrim.querySelectorAll(".bank").forEach(b=>b.onclick=()=>{
+  createAccount({method:"linked", bank:b.dataset.bank});
+  closeModal();
+});
+
+function createAccount({method, bank}){
+  const name=($("acctName").value.trim()||"Maya").replace(/[<>]/g,"");
+  if(!state.plan){
+    const ui=currentPlanFromUI();
+    state.plan = ui.items.length ? ui : {city:"ny", months:10, items:[{id:"botox",q:2},{id:"lip",q:1}], label:"2× Botox or Dysport · 1× Lip filler", goal:0};
+  }
+  const goal=Math.max(planTotal(state.plan), state.plan.goal||0, 500);
+  const months=state.plan.months||10;
+  const i=Math.pow(1+APY,1/12)-1;
+  const dep = goal * i / (Math.pow(1+i,months)-1);
+  const monthly = Math.round(dep*100)/100;
+  const biweekly = Math.round(dep*12/26*100)/100;
+  state.account={
+    name, method, bank: bank||"Partner Bank, N.A.",
+    openedAt: Date.now(),
+    balance: monthly,
+    goal,
+    deposit: biweekly,
+    streak: 1,
+    interest: Math.round(monthly*APY/12*100)/100,
+    txs:[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label: method==="linked"?"Linked transfer":"Opening deposit", amt:monthly}],
+    perk: state.account&&state.account.perk || null
+  };
+  $("acctName").value=name;
+  saveState(state);
+  claimPendingGift();
+  toast(method==="linked" ? `Linked ${bank} (demo).` : "Face Fund Savings opened (demo).");
+  location.hash="dashboard";
+  renderDashboard();
+}
+$("openAcct").onclick=()=>createAccount({method:"facefund"});
+
+function exampleDashboard(){
+  return {
+    example:true, name:"Maya", pct:58, bal:1240.18, goal:2150,
+    bank:"Face Fund Savings · Partner Bank ···· 4417",
+    fundedBy:"Apr 18", deposit:85, streak:9, interest:21.34,
+    label:"Spring refresh · Brooklyn pricing",
+    calendar:[
+      {d:"FEB 14", title:"Botox", meta:"forehead and 11s · est. $650 · Atelier Skin (example)", pill:"Funded", kind:"ok"},
+      {d:"APR 18", title:"Lip filler", meta:"1 syringe · est. $1,000", pill:"$410 to go", kind:"soon"},
+      {d:"JUN 13", title:"Botox", meta:"touch-up cycle · est. $500", pill:"Saving next", kind:"later"}
+    ],
+    txs:[
+      {d:"Nov 21", label:"Transfer", amt:85},{d:"Nov 07", label:"Transfer", amt:85},
+      {d:"Oct 31", label:"Interest", amt:3.92},{d:"Oct 24", label:"Transfer", amt:85},
+      {d:"Oct 10", label:"Birthday money", amt:150}
+    ],
+    nudge:"Friday's $85 keeps your streak at 10.",
+    perk:{provider:"Atelier Skin", text:"$50 off your first visit"}
+  };
+}
+
+function liveDashboard(){
+  const a=state.account, plan=state.plan;
+  const goal=a.goal||planTotal(plan)||2000;
+  const bal=a.balance||0;
+  const pct=Math.max(0,Math.min(100,Math.round(bal/goal*100)));
+  const left=Math.max(goal-bal,0);
+  const i=Math.pow(1+APY,1/12)-1;
+  let monthsLeft=0, b=bal;
+  while(b<goal && monthsLeft<600){ b=b*(1+i)+(a.deposit*26/12); monthsLeft++; }
+  const items=(plan&&plan.items||[]).map(it=>{
+    const t=T.find(x=>x.id===it.id); if(!t) return null;
+    return {nm:t.nm, q:it.q, cost:t.p*it.q*MULT[plan.city||"ny"], meta:t.meta};
+  }).filter(Boolean);
+  let running=bal;
+  const span=(state.plan&&state.plan.months)||10;
+  const calendar=items.length? items.map((it,idx)=>{
+    const funded=running>=it.cost; if(funded) running-=it.cost;
+    const when=calLabel(Math.max(1, Math.ceil((idx+1)*span/Math.max(items.length,1))));
+    return {
+      d:when,
+      title:it.nm, meta:`${it.q}× · est. ${fmt(it.cost)}`,
+      pill:funded?"Funded":(idx===0?`${fmt(Math.max(it.cost-bal,0))} to go`:"Saving next"),
+      kind:funded?"ok":(idx===0?"soon":"later")
+    };
+  }):[{d:calLabel(Math.max(monthsLeft,1)), title:"Your goal", meta:`est. ${fmt(goal)}`, pill:left?`${fmt(left)} to go`:"Funded", kind:left?"soon":"ok"}];
+  return {
+    example:false, name:a.name, pct, bal, goal,
+    bank: a.method==="linked"
+      ? `Linked · ${a.bank}`
+      : "Face Fund Savings · Partner Bank ···· 4417",
+    fundedBy: monthName(monthsLeft||1),
+    deposit:a.deposit, streak:a.streak||1, interest:a.interest||0,
+    label:(plan&&plan.label)||"Your plan",
+    calendar, txs:a.txs||[],
+    nudge: `${money2(a.deposit)} every other Friday keeps your streak at ${(a.streak||1)+1}.`,
+    perk:a.perk
+  };
+}
+
+function renderDashboard(){
+  const d = state.account ? liveDashboard() : exampleDashboard();
+  $("dashGreeting").textContent=greeting();
+  $("dashTitle").textContent=`${d.name}'s Face Fund`;
+  $("dashBadge").textContent=d.example?"Example account":"Your demo fund";
+  $("dashBadge").style.color=d.example?"":"var(--good)";
+  $("dashBadge").style.borderColor=d.example?"":"var(--good)";
+  const circ=2*Math.PI*72, offset=circ*(1-d.pct/100);
+  const streakDots=Array.from({length:10},(_,i)=>`<i class="${i<Math.min(d.streak,10)?"":"off"}"></i>`).join("");
+  const txs=(d.txs||[]).slice(0,6).map(t=>`<div><span>${t.d} · ${t.label}</span><span>+${Number(t.amt).toFixed(2)}</span></div>`).join("")||`<div><span>No deposits yet</span><span>+0.00</span></div>`;
+  const cal=(d.calendar||[]).map(c=>`<div class="tl"><span class="d">${c.d}</span><div><b>${c.title}</b><br><span style="font-size:.85rem;color:var(--muted)">${c.meta}</span></div><span class="pill ${c.kind}">${c.pill}</span></div>`).join("");
+  const perk=d.perk
+    ? `<div class="panel"><p class="eyebrow">Saver perk unlocked</p><h3 style="margin:8px 0">${d.perk.text}</h3><p style="font-size:.9rem;color:var(--ink-2)">At ${d.perk.provider} (example). Show your Face Fund pass when you book.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`
+    : `<div class="panel"><p class="eyebrow">Saver perks</p><h3 style="margin:8px 0">Pick a provider perk</h3><p style="font-size:.9rem;color:var(--ink-2)">Browse the directory and save a demo perk to this fund.</p><a class="btn ghost" href="#providers" style="margin-top:14px">See providers</a></div>`;
+  const actions = d.example ? "" : `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn rose" type="button" id="demoDeposit" style="padding:10px 16px;font-size:.88rem">Add ${money2(d.deposit)} deposit</button>
+      <button class="btn ghost" type="button" id="resetDemo" style="padding:10px 16px;font-size:.88rem">Reset demo</button>
+    </div>`;
+  const balWhole=Math.floor(d.bal), balFrac=((d.bal%1).toFixed(2)).slice(1);
+  $("dashRoot").innerHTML=`
+    <div style="display:grid;gap:24px;align-content:start">
+      <div class="panel">
+        <div class="goal">
+          <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="${d.pct} percent funded">
+            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--pearl-2)" stroke-width="12"/>
+            <circle cx="85" cy="85" r="72" fill="none" stroke="var(--rose)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 85 85)"/>
+            <text x="85" y="88" text-anchor="middle" font-size="38">${d.pct}%</text>
+            <text x="85" y="112" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.12em">FUNDED</text>
+          </svg>
+          <div>
+            <p class="eyebrow">${d.label}</p>
+            <p class="bigbal num" style="margin-top:8px">$${balWhole.toLocaleString("en-US")}<small>${balFrac} of ${fmt(d.goal)}</small></p>
+            <p style="color:var(--ink-2);margin-top:8px">On track to be fully funded by <b>${d.fundedBy}</b>. ${d.bank}</p>
+            ${actions}
+          </div>
+        </div>
+        <div class="kpis num">
+          <div><b>${d.streak}</b><span>deposits in a row</span></div>
+          <div><b>${money2(d.deposit)}</b><span>every other Friday</span></div>
+          <div><b style="color:var(--good)">+${money2(d.interest).slice(1)}</b><span>interest earned</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Treatment calendar</h3><a href="#plan" style="font-size:.88rem">Edit plan</a></div>
+        <div class="timeline num">${cal}</div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="nudge">
+        <p class="eyebrow" style="color:var(--rose)">This week</p>
+        <h3>${d.nudge}</h3>
+        <div class="streak" aria-label="Deposit streak">${streakDots}</div>
+        <p style="font-size:.88rem;color:var(--ink-2)">${d.example?"Your transfer is scheduled at your bank. We'll confirm when it lands.":"Demo only — deposits stay in this browser."}</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:8px">Recent deposits</h3>
+        <div class="tx num">${txs}</div>
+      </div>
+      ${perk}
+    </div>`;
+  const depBtn=$("demoDeposit"), resetBtn=$("resetDemo");
+  if(depBtn) depBtn.onclick=()=>{
+    const a=state.account; if(!a) return;
+    a.balance=Math.round((a.balance+a.deposit)*100)/100;
+    a.streak=(a.streak||0)+1;
+    a.interest=Math.round((a.interest+a.deposit*APY/26)*100)/100;
+    a.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Transfer", amt:a.deposit},...(a.txs||[])];
+    saveState(state); toast(`Added ${money2(a.deposit)}.`); renderDashboard();
+  };
+  if(resetBtn) resetBtn.onclick=()=>{
+    state={plan:state.plan, account:null}; saveState(state); toast("Demo fund cleared."); renderDashboard();
+  };
+}
 
 // ---------- savings calculator ----------
 const PICKS = [
@@ -816,11 +1027,8 @@ const UPKEEP = [
 ];
 const BIG = [{nm:"RF microneedling ×3", amt:2700},{nm:"Eyelid lift", amt:6000},{nm:"Rhinoplasty", amt:11000},{nm:"Facelift", amt:20000}];
 let mode="time", pick="custom";
-const $=id=>document.getElementById(id);
 const num=el=>{const v=parseFloat(String(el.value).replace(/[^0-9.]/g,""));return isFinite(v)?v:0;};
 const money=n=>"$"+(n<100&&n%1? n.toFixed(2): Math.round(n).toLocaleString("en-US"));
-const monthName=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return d.toLocaleDateString("en-US",{month:"long",year:"numeric"});};
-const shortDate=n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return d.toLocaleDateString("en-US",{month:"short",year:"numeric"});};
 const dur=n=>{const y=Math.floor(n/12),m=n%12;return [y?y+(y>1?" years":" year"):"",m?m+(m>1?" months":" month"):""].filter(Boolean).join(" ")||"0 months";};
 const FREQ={"12":"a month","26":"a paycheck","24":"a paycheck","52":"a week"};
 
@@ -910,17 +1118,33 @@ function runCalc(){
   $("aRows").innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
 }
 document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
-  mode=b.dataset.m; document.querySelectorAll("#modeSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b)); runCalc();});
+  mode=b.dataset.m; document.querySelectorAll("#modeSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); runCalc();});
 ["cGoal","cHave","cBudget","cApy"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="cGoal"){pick="custom";renderPicks();} runCalc(); }));
 ["cFreq","cMonths"].forEach(id=>$(id).addEventListener("input",runCalc));
 ["cGoal","cHave","cBudget"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
+$("calcStart").onclick=()=>{
+  const goal=num($("cGoal"))||2000;
+  const months=mode==="amount"? +$("cMonths").value : Math.max(monthsToFund(goal,num($("cHave")),num($("cBudget"))*(+$("cFreq").value)/12, Math.pow(1+Math.min(num($("cApy")),20)/100,1/12)-1)||10, 3);
+  const pickMap={botox:"botox",lip:"lip",cheek:"cheek",rf:"rfmn",bleph:"bleph",rhino:"rhino",face:"face"};
+  const tid=pickMap[pick];
+  if(tid){
+    T.forEach(t=>t.q=0); const row=T.find(t=>t.id===tid); if(row) row.q = pick==="rf"?3:1;
+    city="us"; document.querySelectorAll("#citySeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.city==="us"?"true":"false"));
+    $("months").value=Math.min(36,Math.max(3,months));
+    state.plan=currentPlanFromUI();
+  } else {
+    state.plan={city:"us", months:Math.min(36,Math.max(3,months||10)), items:[], label:pick==="custom"?"Custom goal":"Calculator goal", goal};
+  }
+  saveState(state); refreshPlanSnapshot(); toast("Goal carried into your plan."); location.hash="account";
+};
 renderPicks(); runCalc();
 
 // ---------- gifting ----------
 const GDES=[{bg:"#111111",fg:"#FFFFFF"},{bg:"#8E2B2E",fg:"#FFFFFF"},{bg:"#F4E6E4",fg:"#111111"},{bg:"linear-gradient(135deg,#E8D6D2,#B56A64)",fg:"#111111"}];
 let gDes=1;
 function renderGift(){
-  const amt=Math.min(Math.max(num($("gAmt")),0),500), to=$("gTo").value.trim()||"her";
+  const raw=num($("gAmt"));
+  const amt=Math.min(Math.max(raw||0,0),500), to=$("gTo").value.trim()||"her";
   const pay=document.querySelector("#gPay input:checked").value, fee=pay==="credit"? Math.round(amt*3)/100 : 0;
   $("gAmts").innerHTML=[50,100,150,250,500].map(a=>`<button aria-pressed="${a===amt}" data-a="${a}">$${a}</button>`).join("");
   $("gAmts").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("gAmt").value=b.dataset.a;renderGift();});
@@ -935,25 +1159,62 @@ function renderGift(){
   const i=Math.pow(1.04,1/12)-1;
   $("gGrow").innerHTML=[3,6,12].map(m=>`<div class="row"><span>After ${m} months</span><span>${"$"+(amt*Math.pow(1+i,m)).toFixed(2)}</span></div>`).join("");
   $("gP1").textContent=`“${to==="her"?"Someone":"A friend"} sent you ${money(amt)}”`;
-  $("gSent").textContent="";
 }
 ["gAmt","gTo","gMsg","gToward"].forEach(id=>$(id).addEventListener("input",renderGift));
 $("gPay").addEventListener("change",renderGift);
-$("gAmt").addEventListener("blur",()=>{const v=Math.min(Math.max(num($("gAmt")),25),500);$("gAmt").value=v;renderGift();});
-$("gSend").onclick=()=>{$("gSent").textContent="This is a design preview, so nothing was charged and no gift was sent.";};
+$("gAmt").addEventListener("blur",()=>{const v=Math.min(Math.max(num($("gAmt"))||25,25),500);$("gAmt").value=v;renderGift();});
+$("gSend").onclick=()=>{
+  const amt=Math.min(Math.max(num($("gAmt"))||25,25),500);
+  $("gAmt").value=amt;
+  const to=$("gTo").value.trim()||"her";
+  if(state.account && to.toLowerCase()===state.account.name.toLowerCase()){
+    state.account.balance=Math.round((state.account.balance+amt)*100)/100;
+    state.account.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Gift", amt},...(state.account.txs||[])];
+    saveState(state);
+    $("gSent").textContent=`Demo gift of ${money(amt)} added to ${state.account.name}'s fund. Nothing was charged.`;
+    toast(`Gift applied to ${state.account.name}'s demo fund.`);
+    renderDashboard();
+  } else {
+    $("gSent").textContent=`Demo only: gift of ${money(amt)} for ${to} is ready to claim. Open a fund named "${to}" (or match the name) to apply it. Nothing was charged.`;
+    state.pendingGift={amt, to, toward:$("gToward").value, msg:$("gMsg").value}; saveState(state);
+    toast("Gift staged locally — open a matching fund to claim it.");
+  }
+  renderGift();
+};
 renderGift();
+
+function claimPendingGift(){
+  if(!state.account || !state.pendingGift) return;
+  const g=state.pendingGift;
+  if(g.to && g.to.toLowerCase()!==state.account.name.toLowerCase()) return;
+  state.account.balance=Math.round((state.account.balance+g.amt)*100)/100;
+  state.account.txs=[{d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"}), label:"Gift", amt:g.amt},...(state.account.txs||[])];
+  toast(`Claimed ${money(g.amt)} gift.`);
+  state.pendingGift=null; saveState(state);
+}
 
 // routing
 const views=["home","calc","gift","plan","account","dashboard","providers"];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"home";
   document.querySelectorAll("[data-view]").forEach(d=>d.hidden=d.dataset.view!==v);
-  document.querySelectorAll("nav.tabs a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v) || a.removeAttribute("aria-current"));
-  document.querySelectorAll("nav.tabs a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); });
+  document.querySelectorAll("nav.tabs a").forEach(a=>{
+    if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  if(v==="account") refreshPlanSnapshot();
+  if(v==="dashboard"){ claimPendingGift(); renderDashboard(); }
+  if(v==="plan" && state.plan && state.plan.items) applyPlanToUI(state.plan);
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
-renderTreatments();calc();renderProv("all");route();
+if(state.account) $("acctName").value=state.account.name||"";
+if(state.plan) applyPlanToUI(state.plan);
+else { renderTreatments(); calc(); }
+refreshPlanSnapshot();
+renderProv("all");
+renderDashboard();
+route();
 </script>
 
 
