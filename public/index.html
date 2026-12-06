@@ -586,6 +586,70 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   display:grid;place-items:center;color:rgba(250,247,240,.85)
 }
 
+
+/* Waitlist */
+.waitlist{
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--line);
+  background:
+    radial-gradient(ellipse 70% 60% at 90% 10%, rgba(201,164,108,.18), transparent 55%),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgba(239,211,196,.35), transparent 50%),
+    var(--ivory);
+}
+.waitlist-grid{display:grid;gap:2.5rem;align-items:start}
+@media(min-width:900px){
+  .waitlist-grid{grid-template-columns:1.05fr .95fr;gap:4rem}
+}
+.waitlist-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:clamp(1.5rem,3vw,2rem);
+  position:relative
+}
+.waitlist-card .field{margin-bottom:1.25rem}
+.waitlist-card .field label{
+  display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:.45rem
+}
+.waitlist-card .field .req{color:var(--gold);margin-left:.2rem}
+.waitlist-card input[type="email"],
+.waitlist-card input[type="text"],
+.waitlist-card select{
+  width:100%;border:0;border-bottom:1px solid var(--line-strong);
+  background:transparent;padding:.75rem 0;color:var(--ink);border-radius:0;
+  font-size:1.05rem
+}
+.waitlist-card input:focus,
+.waitlist-card select:focus{outline:none;border-bottom-color:var(--navy)}
+.waitlist-card .consent{
+  display:flex;gap:.7rem;align-items:flex-start;margin:1.1rem 0 1.4rem;
+  font-size:.9rem;color:var(--ink-2);line-height:1.45
+}
+.waitlist-card .consent input{margin-top:.3rem;accent-color:var(--navy)}
+.waitlist-card .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.waitlist-status{margin-top:1rem;font-size:.95rem;min-height:1.4em}
+.waitlist-status[data-state="error"]{color:var(--rose)}
+.waitlist-status[data-state="ok"]{color:var(--good)}
+.waitlist-status[data-state="loading"]{color:var(--muted)}
+.waitlist-status[data-state="demo"]{color:var(--warn)}
+.waitlist-success{display:none;padding:1.5rem 0 .5rem}
+.waitlist-success.is-on{display:block}
+.waitlist-form.is-off{display:none}
+.waitlist-success h3{
+  font-family:var(--display);font-size:clamp(1.6rem,3vw,2rem);font-weight:500;margin:0 0 .75rem;color:var(--navy)
+}
+.waitlist-success p{color:var(--ink-2);margin:0 0 .85rem;max-width:32em}
+.demo-pill{
+  display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  color:var(--warn);border-bottom:1px solid #E5D3B5;padding:.1rem 0;margin-bottom:1rem
+}
+.nav-waitlist{
+  font-size:.82rem;letter-spacing:.04em;color:var(--ink-2);text-decoration:none;
+  border-bottom:1px solid transparent;padding:.2rem 0;margin-right:.35rem
+}
+.nav-waitlist:hover{color:var(--navy);border-bottom-color:var(--gold)}
+.footer-waitlist a{font-weight:500}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
@@ -611,7 +675,8 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
       <a href="#calc">Calculator</a>
       <a href="#robin">Robin’s story</a>
       <a href="#account">Try the plan</a>
-      <a class="btn navy nav-cta" href="#account" style="padding:.65rem 1.1rem;font-size:.78rem">Start my plan</a>
+      <a class="nav-waitlist" href="#waitlist">Waitlist</a>
+      <a class="btn navy nav-cta" href="#waitlist" style="padding:.65rem 1.1rem;font-size:.78rem">Join the waitlist</a>
     </nav>
     <div class="header-actions">
       <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navSheet">
@@ -639,7 +704,8 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
     <a href="#plan">Build a plan</a>
     <a href="#account">Open account</a>
     <a href="#dashboard">My Fund</a>
-    <a class="btn navy sheet-cta" href="#account">Start my plan</a>
+    <a href="#waitlist">Waitlist</a>
+    <a class="btn navy sheet-cta" href="#waitlist">Join the waitlist</a>
     <div class="sheet-social socials">
       <a href="#" aria-label="Instagram (placeholder)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
       <a href="#" aria-label="TikTok (placeholder)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3c.4 2.4 1.9 4.1 4.2 4.5v2.3c-1.5-.1-2.9-.6-4-1.5v6.4c0 3.3-2.6 5.8-5.9 5.8S3 17.9 3 14.6s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v2.5c-.3-.1-.6-.2-.9-.2-1.9 0-3.4 1.5-3.4 3.4s1.5 3.4 3.4 3.4 3.4-1.5 3.4-3.4V3h2.3z"/></svg></a>
@@ -662,7 +728,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
         </div>
         <div class="hero-actions">
         <div class="btn-row">
-          <a class="btn navy" href="#account">Start my plan</a>
+          <a class="btn navy" href="#waitlist">Join the waitlist</a>
           <a class="text-link" href="#calc">See my timeline</a>
         </div>
         <p class="disc-inline">Face Fund is not a bank and does not hold your money. This page is an internal concept preview.</p>
@@ -808,7 +874,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
                 <p class="muted num" id="rTotalLine">Toward —</p>
               </div>
             </div>
-            <button class="btn navy block" type="button" id="calcStart" style="margin-top:1.2rem">Start my plan</button>
+            <button class="btn navy block" type="button" id="calcStart" style="margin-top:1.2rem">Queue for early access</button>
             <details class="how-est">
               <summary>How we estimated this <span class="illust"><i class="illust-dot"></i>Illustrative</span></summary>
               <p>We use city and surgeon-tier ranges (all-in style estimates), bake in a conservative <b>0% yield</b> and about <b>2% per year</b> modest cost growth over your timeline, then divide what’s left by the months you chose. Not a rate offer, not a quote, and not financial advice.</p>
@@ -849,7 +915,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
         <p>She tells the truth about beauty, aging, and money — and wants it possible to save for care without giving up financial independence. The point isn’t the facelift. The point is having options.</p>
         <div class="btn-row">
           <a class="btn ghost" href="https://www.charlottesbook.com/" rel="noopener noreferrer" target="_blank">Read Charlotte’s Book</a>
-          <a class="btn navy" href="#account">Start my plan</a>
+          <a class="btn navy" href="#waitlist">Join the waitlist</a>
         </div>
       </div>
     </div>
@@ -974,6 +1040,62 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
       </div>
     </div>
   </section>
+
+  <section class="section waitlist reveal" id="waitlist">
+    <div class="wrap waitlist-grid">
+      <div>
+        <p class="eyebrow">Early access</p>
+        <h2>Join the waitlist.</h2>
+        <p class="lede">Face Fund isn’t live yet — this page is still an illustrative concept. Leave your email if you’d like early access when we open the queue. We’ll write rarely, and only about the launch.</p>
+        <p class="disc-inline">No savings accounts are open today. No promises of rates, partners, or timing beyond “we’ll tell you when early access begins.”</p>
+      </div>
+      <div class="waitlist-card" id="waitlistCard">
+        <p class="demo-pill" id="waitlistDemoPill" hidden>Demo mode · nothing is sent</p>
+        <form class="waitlist-form" id="waitlistForm" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="wlCompany">Company</label>
+            <input type="text" id="wlCompany" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="wlEmail">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="wlEmail" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" aria-required="true">
+          </div>
+          <div class="field">
+            <label for="wlName">First name <span style="font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)">(optional)</span></label>
+            <input id="wlName" name="first_name" type="text" autocomplete="given-name" placeholder="Robin">
+          </div>
+          <div class="field">
+            <label for="wlProc">Procedure you’re planning <span style="font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)">(optional)</span></label>
+            <select id="wlProc" name="procedure">
+              <option value="">Select one</option>
+              <option value="Facelift">Facelift</option>
+              <option value="Eyelid lift">Eyelid lift</option>
+              <option value="Rhinoplasty">Rhinoplasty</option>
+              <option value="Laser resurfacing">Laser resurfacing</option>
+              <option value="Injectables">Injectables</option>
+              <option value="Other / not sure">Other / not sure</option>
+            </select>
+          </div>
+          <input type="hidden" id="wlCalcProc" name="calc_procedure" value="">
+          <input type="hidden" id="wlCalcCity" name="calc_city" value="">
+          <input type="hidden" id="wlCalcWhen" name="calc_timing" value="">
+          <label class="consent">
+            <input type="checkbox" id="wlConsent" name="consent" required>
+            <span>Yes — email me only about Face Fund’s launch and early access. No spam. Unsubscribe any time.</span>
+          </label>
+          <button class="btn navy block" type="submit" id="wlSubmit">Save my place</button>
+          <p class="waitlist-status" id="wlStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="waitlist-success" id="waitlistSuccess" hidden>
+          <h3>You’re on the list.</h3>
+          <p id="wlSuccessCopy">I’ll write when early access opens — not before. Until then, keep your facelift fund idea somewhere you won’t accidentally spend it.</p>
+          <p class="muted" style="margin:0">— Robin</p>
+          <button type="button" class="btn ghost" id="wlAgain" style="margin-top:1.4rem">Add another email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </section>
 
 <section class="view" data-view="gift" hidden>
@@ -1161,15 +1283,17 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
         <li><a href="#robin">Robin’s story</a></li>
         <li><a href="#banking">Banking</a></li>
         <li><a href="#providers">Surgeons</a></li>
-        <li><a href="#account">Start my plan</a></li>
+        <li><a href="#waitlist">Join the waitlist</a></li>
+        <li><a href="#account">Try the plan</a></li>
       </ul>
     </div>
-    <div>
-      <h3>Email updates</h3>
-      <p>For the founding list — we’ll write rarely, and only when there’s news.</p>
-      <form class="signup" id="signupForm">
+    <div class="footer-waitlist">
+      <h3>Waitlist</h3>
+      <p>Queue for early access when Face Fund opens. Concept preview only — not a live product yet.</p>
+      <p style="margin-top:.85rem"><a href="#waitlist">Join the waitlist →</a></p>
+      <form class="signup" id="signupForm" style="margin-top:1rem">
         <label class="skip" for="signupEmail">Email</label>
-        <input id="signupEmail" type="email" required placeholder="you@email.com" autocomplete="email">
+        <input id="signupEmail" type="email" required placeholder="you@email.com" autocomplete="email" aria-describedby="signupNote">
         <button class="btn gold" type="submit">Save my place</button>
       </form>
       <p class="hint" id="signupNote" style="color:rgba(250,247,240,.6);margin-top:.5rem"></p>
@@ -1184,6 +1308,8 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 
 <script>
 const $ = id => document.getElementById(id);
+/** Paste a Formspree (or compatible) endpoint URL here to collect waitlist emails. Leave empty for demo mode. */
+const WAITLIST_ENDPOINT = "";
 const STORE_KEY = "facefund-demo-v2";
 const MULT = {us:1, ny:1.3, nyc:1.3, la:1.25, dallas:1.08, miami:1.12};
 const CITY_LABEL = {us:"US average", ny:"New York", nyc:"New York City", la:"Los Angeles", dallas:"Dallas", miami:"Miami"};
@@ -1721,7 +1847,10 @@ $("calcStart").onclick=()=>{
   state.plan.range=rg;
   state.plan.headstart=have;
   state.plan.guide={...guide};
-  saveState(state); refreshPlanSnapshot(); toast("Plan ready — one name and you’re in."); location.hash="account";
+  saveState(state); refreshPlanSnapshot();
+  syncWaitlistCalcFields();
+  toast("Plan noted — join the waitlist for early access.");
+  location.hash="waitlist";
 };
 renderGuideChoices();
 setGuideStep(1, {scroll:false});
@@ -1785,19 +1914,157 @@ function claimPendingGift(){
   state.pendingGift=null; saveState(state);
 }
 
-/* ---------- signup ---------- */
-$("signupForm").addEventListener("submit",e=>{
+/* ---------- waitlist ---------- */
+const PROC_LABEL={face:"Facelift",bleph:"Eyelid lift",rhino:"Rhinoplasty",laser:"Laser resurfacing"};
+function syncWaitlistCalcFields(){
+  try{
+    const g = (typeof guide!=="undefined" && guide) ? guide : (state.plan && state.plan.guide) || null;
+    if($("wlCalcProc")) $("wlCalcProc").value = g ? (PROC_LABEL[g.proc]||g.proc||"") : ((state.plan&&state.plan.label)||"");
+    if($("wlCalcCity")){
+      if(g && typeof CITIES!=="undefined"){
+        const c=CITIES.find(x=>x.k===g.city);
+        $("wlCalcCity").value = c ? c.nm : (g.city||"");
+      } else if(state.plan && state.plan.city){
+        $("wlCalcCity").value = CITY_LABEL[state.plan.city] || state.plan.city;
+      } else {
+        $("wlCalcCity").value = "";
+      }
+    }
+    if($("wlCalcWhen")){
+      if(g && typeof WHENS!=="undefined"){
+        const w=WHENS.find(x=>x.k===g.when);
+        $("wlCalcWhen").value = w ? w.nm : (g.when ? g.when+" months" : "");
+      } else if(state.plan && state.plan.months){
+        $("wlCalcWhen").value = state.plan.months + " months";
+      } else {
+        $("wlCalcWhen").value = "";
+      }
+    }
+    if($("wlProc") && !$("wlProc").value && $("wlCalcProc") && $("wlCalcProc").value){
+      const v=$("wlCalcProc").value;
+      if([...$("wlProc").options].some(o=>o.value===v)) $("wlProc").value=v;
+    }
+  }catch(err){ console.warn("waitlist calc sync", err); }
+}
+
+function setWaitlistUI(mode){
+  const form=$("waitlistForm"), success=$("waitlistSuccess"), pill=$("waitlistDemoPill");
+  if(mode==="success"){
+    form.classList.add("is-off"); form.hidden=true;
+    success.hidden=false; success.classList.add("is-on");
+  } else {
+    form.classList.remove("is-off"); form.hidden=false;
+    success.hidden=true; success.classList.remove("is-on");
+  }
+  if(pill) pill.hidden = !!WAITLIST_ENDPOINT;
+}
+
+function validEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||"").trim());
+}
+
+async function submitWaitlist({email, firstName, procedure, consent, company, source}){
+  const status = source==="footer" ? $("signupNote") : $("wlStatus");
+  const btn = source==="footer" ? null : $("wlSubmit");
+  const setStatus=(msg,stateName)=>{
+    if(!status) return;
+    status.textContent=msg;
+    if(status.dataset) status.dataset.state=stateName||"";
+  };
+  if(company){ setStatus("Thanks.", "ok"); return {ok:true, spam:true}; }
+  if(!validEmail(email)){ setStatus("Enter a real email so we can reach you.", "error"); return {ok:false}; }
+  if(source!=="footer" && !consent){ setStatus("Tick the box so we know you're alright with launch emails.", "error"); return {ok:false}; }
+
+  syncWaitlistCalcFields();
+  const payload={
+    email: email.trim(),
+    first_name: (firstName||"").trim(),
+    procedure: procedure||"",
+    calc_procedure: $("wlCalcProc")?$("wlCalcProc").value:"",
+    calc_city: $("wlCalcCity")?$("wlCalcCity").value:"",
+    calc_timing: $("wlCalcWhen")?$("wlCalcWhen").value:"",
+    consent: true,
+    source: source||"waitlist",
+    page: location.href
+  };
+
+  if(!WAITLIST_ENDPOINT){
+    console.info("[Face Fund waitlist] Demo mode — WAITLIST_ENDPOINT is empty. Payload not sent:", payload);
+    setStatus("Demo mode: you're on the preview list in this browser. Nothing was emailed or stored on a server.", "demo");
+    if(source!=="footer"){
+      const name=(firstName||"").trim();
+      $("wlSuccessCopy").textContent = name
+        ? name + ", you're on the list. I'll write when early access opens — not before. Until then, keep your facelift fund idea somewhere you won't accidentally spend it."
+        : "You're on the list. I'll write when early access opens — not before. Until then, keep your facelift fund idea somewhere you won't accidentally spend it.";
+      setWaitlistUI("success");
+    }
+    toast("Waitlist saved in demo mode.");
+    return {ok:true, demo:true};
+  }
+
+  setStatus("Saving your place…", "loading");
+  if(btn){ btn.disabled=true; btn.textContent="Saving…"; }
+  try{
+    const res=await fetch(WAITLIST_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    setStatus("", "ok");
+    if(source!=="footer"){
+      const name=(firstName||"").trim();
+      $("wlSuccessCopy").textContent = name
+        ? name + ", you're on the list. I'll write when early access opens — not before. Until then, keep your facelift fund idea somewhere you won't accidentally spend it."
+        : "You're on the list. I'll write when early access opens — not before. Until then, keep your facelift fund idea somewhere you won't accidentally spend it.";
+      setWaitlistUI("success");
+    } else {
+      setStatus("You're on the list. We'll write only about launch.", "ok");
+    }
+    toast("You're on the waitlist.");
+    return {ok:true};
+  }catch(err){
+    console.error(err);
+    setStatus("Something went wrong saving your place. Try again in a moment.", "error");
+    return {ok:false};
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent="Save my place"; }
+  }
+}
+
+if($("waitlistForm")){
+  if(!WAITLIST_ENDPOINT && $("waitlistDemoPill")) $("waitlistDemoPill").hidden=false;
+  $("waitlistForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    await submitWaitlist({
+      email:$("wlEmail").value,
+      firstName:$("wlName").value,
+      procedure:$("wlProc").value,
+      consent:$("wlConsent").checked,
+      company:$("wlCompany").value,
+      source:"waitlist"
+    });
+  });
+  $("wlAgain") && $("wlAgain").addEventListener("click",()=>{
+    $("waitlistForm").reset();
+    $("wlStatus").textContent="";
+    $("wlStatus").dataset.state="";
+    setWaitlistUI("form");
+    $("wlEmail").focus();
+  });
+}
+
+$("signupForm") && $("signupForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const email=$("signupEmail").value.trim();
-  if(!email || !email.includes("@")){ $("signupNote").textContent="Enter a valid email."; return; }
-  $("signupNote").textContent="Saved locally for this preview — no email was sent.";
-  $("signupEmail").value="";
-  toast("Email captured in this browser only.");
+  const r=await submitWaitlist({email, firstName:"", procedure:"", consent:true, company:"", source:"footer"});
+  if(r.ok) $("signupEmail").value="";
 });
+
 
 /* ---------- routing ---------- */
 const views=["home","calc","gift","plan","account","dashboard","providers"];
-const homeSections=new Set(["why","how","robin","banking","testimonials","faq"]);
+const homeSections=new Set(["why","how","robin","banking","testimonials","faq","waitlist"]);
 function route(){
   const hash=location.hash.slice(1) || "home";
   let v = views.includes(hash) ? hash : "home";
