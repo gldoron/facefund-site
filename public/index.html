@@ -91,6 +91,11 @@ button,input,select,textarea{font:inherit}
   padding:.6rem 1rem;z-index:100
 }
 .skip:focus{left:0}
+.visually-hidden{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important
+}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-family:var(--mono);font-size:.95em;letter-spacing:.02em}
 
 /* Banner */
@@ -244,11 +249,25 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   display:grid;gap:clamp(2.5rem,6vw,4.5rem);align-items:end;position:relative
 }
 @media(max-width:959px){
-  .hero-grid{display:flex;flex-direction:column}
+  .hero{padding:2.35rem 0 2.75rem}
+  .hero-grid{display:flex;flex-direction:column;gap:0}
   .hero-grid > div.reveal{display:contents}
   .hero-copy{order:1}
-  .hero-art{order:2;margin:1.25rem 0 0}
-  .hero-actions{order:3;width:100%;margin-top:1.35rem}
+  /* Capture before art so join is above the fold on phones */
+  .hero-actions{order:2;width:100%;margin-top:1rem}
+  .hero-art{order:3;margin:1.35rem 0 0}
+  .kicker{margin:0 0 .7rem;font-size:.95rem}
+  .hero-tagline{margin:0 0 .55rem;font-size:clamp(1.35rem,6.2vw,1.7rem)}
+  .hero h1{font-size:clamp(1.85rem,7.2vw,2.45rem);margin-bottom:0}
+  .hero .gold-rule{margin:.85rem 0 1rem}
+  .hero .lede{font-size:1.02rem;line-height:1.5}
+  .hero-actions .btn-row{margin-top:.85rem!important;gap:.75rem}
+  .hero-actions .disc-inline{margin-top:.7rem;font-size:.8rem}
+}
+@media(max-width:380px){
+  .hero{padding:2rem 0 2.4rem}
+  .kicker{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hero .lede{font-size:.98rem}
 }
 @media(min-width:960px){
   .hero-grid{grid-template-columns:1.05fr .95fr;gap:4.5rem;align-items:center}
@@ -695,26 +714,33 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   display:flex;flex-wrap:wrap;gap:.65rem;align-items:stretch
 }
 .hero-capture-row .hc-email{
-  flex:1 1 14rem;min-width:0;
+  /* basis must be width-only — on column stack, flex-basis becomes height */
+  flex:1 1 auto;min-width:min(100%,14rem);width:auto;
   border:0;border-bottom:1px solid var(--line-strong);background:transparent;
-  padding:.75rem .15rem;font-size:1.05rem;color:var(--ink)
+  padding:.75rem .15rem;font-size:1.05rem;color:var(--ink);line-height:1.35
 }
 .hero-capture-row .hc-email:focus{outline:none;border-bottom-color:var(--navy)}
 .hero-capture-row .btn{
   flex:0 0 auto;padding:.85rem 1.35rem;white-space:nowrap
 }
 @media(max-width:560px){
-  .hero-capture-row{flex-direction:column}
-  .hero-capture-row .btn{width:100%}
+  .hero-capture{padding:.85rem .95rem .8rem;margin-top:1.15rem}
+  .hero-capture-row{flex-direction:column;gap:.5rem;align-items:stretch}
+  .hero-capture-row .hc-email{flex:none;width:100%;min-width:0;padding:.55rem .05rem .5rem}
+  .hero-capture-row .btn{width:100%;padding:.8rem 1.1rem}
+  .hero-capture .hc-note{margin:.5rem 0 0;font-size:.84rem}
+  .hero-capture .hc-status{margin:0;min-height:0}
+  .hero-capture .hc-status:not(:empty){margin-top:.4rem}
 }
 .hero-capture .hc-note{
   margin:.7rem 0 0;font-size:.88rem;color:var(--muted);letter-spacing:.01em
 }
-.hero-capture .hc-status{margin:.55rem 0 0;font-size:.9rem;min-height:1.2em}
+.hero-capture .hc-status{margin:0;font-size:.9rem;min-height:0}
+.hero-capture .hc-status:not(:empty){margin-top:.55rem;min-height:1.2em}
 .hero-capture .hc-status[data-state="error"]{color:var(--rose)}
 .hero-capture .hc-status[data-state="ok"]{color:var(--good)}
 .hero-capture .hc-status[data-state="loading"]{color:var(--muted)}
-.hero-capture .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hero-capture .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .hero-actions .text-link{margin-top:.15rem}
 .btn.navy{transition:background .2s ease, transform .2s ease, box-shadow .2s ease}
 .btn.navy:hover{box-shadow:0 10px 24px rgba(30,49,64,.18)}
@@ -831,12 +857,12 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
               <label for="heroCompany">Company</label>
               <input type="text" id="heroCompany" name="company" tabindex="-1" autocomplete="off">
             </div>
+            <label class="visually-hidden" for="heroEmail">Email</label>
             <div class="hero-capture-row">
-              <label class="skip" for="heroEmail">Email</label>
-              <input class="hc-email" id="heroEmail" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" aria-required="true">
+              <input class="hc-email" id="heroEmail" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@email.com" aria-required="true" aria-describedby="heroHcNote">
               <button class="btn navy" type="submit" id="heroWlSubmit">Join the waitlist</button>
             </div>
-            <p class="hc-note">Early access when we open — launch notes only, no spam. Concept preview, not a live product yet.</p>
+            <p class="hc-note" id="heroHcNote">Early access when we open — launch notes only, no spam. Concept preview, not a live product yet.</p>
             <p class="hc-status" id="heroWlStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
