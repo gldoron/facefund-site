@@ -1309,7 +1309,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 <script>
 const $ = id => document.getElementById(id);
 /** Paste a Formspree (or compatible) endpoint URL here to collect waitlist emails. Leave empty for demo mode. */
-const WAITLIST_ENDPOINT = "";
+const WAITLIST_ENDPOINT = "https://formspree.io/f/xbgylbrr";
 const STORE_KEY = "facefund-demo-v2";
 const MULT = {us:1, ny:1.3, nyc:1.3, la:1.25, dallas:1.08, miami:1.12};
 const CITY_LABEL = {us:"US average", ny:"New York", nyc:"New York City", la:"Los Angeles", dallas:"Dallas", miami:"Miami"};
@@ -2010,7 +2010,16 @@ async function submitWaitlist({email, firstName, procedure, consent, company, so
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify(payload)
     });
-    if(!res.ok) throw new Error("HTTP "+res.status);
+    let data=null;
+    try{ data=await res.json(); }catch(_){ data=null; }
+    // Formspree: 200 + {ok:true} on success; 4xx + {error, errors[]} on validation/reject
+    if(!res.ok || (data && data.ok===false) || (data && data.error && !data.ok)){
+      const fieldMsg = data && Array.isArray(data.errors) && data.errors[0]
+        ? (data.errors[0].message || data.errors[0].code || "")
+        : "";
+      const msg = (data && data.error) || fieldMsg || ("HTTP "+res.status);
+      throw new Error(msg);
+    }
     setStatus("", "ok");
     if(source!=="footer"){
       const name=(firstName||"").trim();
@@ -2025,7 +2034,10 @@ async function submitWaitlist({email, firstName, procedure, consent, company, so
     return {ok:true};
   }catch(err){
     console.error(err);
-    setStatus("Something went wrong saving your place. Try again in a moment.", "error");
+    const detail = (err && err.message && !/^HTTP \d+/.test(err.message)) ? err.message : "";
+    setStatus(detail
+      ? ("We couldn't save that — "+detail)
+      : "Something went wrong saving your place. Try again in a moment.", "error");
     return {ok:false};
   }finally{
     if(btn){ btn.disabled=false; btn.textContent="Save my place"; }
