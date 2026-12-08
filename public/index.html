@@ -115,7 +115,8 @@ button,input,select,textarea{font:inherit}
 .illust-dot{width:.25rem;height:.25rem;border-radius:50%;background:var(--gold)}
 
 .wrap{width:min(100% - 2*var(--pad), var(--max));margin-inline:auto}
-.section{padding:var(--space-6) 0}
+.section{padding:var(--space-6) 0;scroll-margin-top:calc(var(--banner-h) + 4.75rem)}
+#waitlist{scroll-margin-top:calc(var(--banner-h) + 4.75rem)}
 .section.tight{padding:var(--space-5) 0}
 .section.band{
   background:transparent;
@@ -236,8 +237,10 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 }
 
 /* Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
+/* Conversion destination — never sit at opacity:0 while in view */
+.reveal.waitlist,.waitlist.reveal{opacity:1;transform:none}
 
 /* Hero — asymmetric editorial */
 .hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(3.5rem,9vw,6.5rem);position:relative;overflow:hidden}
@@ -1180,7 +1183,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
     </div>
   </section>
 
-  <section class="section waitlist reveal" id="waitlist">
+  <section class="section waitlist" id="waitlist">
     <svg class="waitlist-deco" viewBox="0 0 220 280" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1.1">
         <path d="M110 260 C108 180 40 140 70 70"/>
@@ -2324,9 +2327,15 @@ function route(){
   if(v==="dashboard"){ claimPendingGift(); renderDashboard(); }
   if(v==="plan" && state.plan && state.plan.items) applyPlanToUI(state.plan);
   if(v==="home"){
-    window.scrollTo(0,0);
-    const el = document.getElementById(hash);
-    if(el && hash!=="home") setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),40);
+    const el = (hash && hash!=="home") ? document.getElementById(hash) : null;
+    if(el){
+      // Reveal before scrolling so hash/CTA landings aren't blank cream
+      if(el.classList.contains("reveal")) el.classList.add("in");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(()=>el.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"}),40);
+    } else {
+      window.scrollTo(0,0);
+    }
   } else {
     window.scrollTo(0,0);
   }
@@ -2354,15 +2363,35 @@ route();
 
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const els=[...document.querySelectorAll('.reveal')];
-  if(reduce){ els.forEach(el=>el.classList.add('in')); return; }
-  if(!('IntersectionObserver' in window)){ els.forEach(el=>el.classList.add('in')); return; }
+  const revealEl=(el)=>{ if(el) el.classList.add('in'); };
+  // Deep links / in-page anchors: reveal target immediately (before smooth scroll arrives)
+  const revealHashTarget=()=>{
+    const id=(location.hash||'').slice(1);
+    if(!id) return;
+    const el=document.getElementById(id);
+    if(el && el.classList.contains('reveal')) revealEl(el);
+  };
+  revealHashTarget();
+  window.addEventListener('hashchange', revealHashTarget);
+  document.addEventListener('click', (ev)=>{
+    const a = ev.target && ev.target.closest && ev.target.closest('a[href^="#"]');
+    if(!a) return;
+    const id=(a.getAttribute('href')||'').slice(1);
+    if(!id) return;
+    const el=document.getElementById(id);
+    if(el && el.classList.contains('reveal')) revealEl(el);
+  }, true);
+
+  if(reduce){ els.forEach(revealEl); return; }
+  if(!('IntersectionObserver' in window)){ els.forEach(revealEl); return; }
+  // threshold 0 + generous margin: reveal as soon as any pixel enters, slightly early
   const io=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    entries.forEach(e=>{ if(e.isIntersecting){ revealEl(e.target); io.unobserve(e.target);} });
+  },{threshold:0, rootMargin:'12% 0px -4% 0px'});
   els.forEach(el=>io.observe(el));
   // hero copy visible immediately
   const hero=document.querySelector('.hero .reveal, .hero-grid > div');
-  if(hero) hero.classList.add('in');
+  revealEl(hero);
 })();
 
 </script>
