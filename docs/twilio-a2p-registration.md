@@ -19,7 +19,7 @@ Approval usually takes 1–3 weeks. Brand details (EIN, legal name, address) com
 
 **Sample messages:**
 1. Hi Sarah, it's Robin's team at Face Fund. I saw your facelift plan for New York, about $4,121 a month. Can I ask what's driving your timing? Reply STOP to opt out.
-2. Good question. Most surgeons ask for a deposit when you book, then the balance a few weeks before surgery. Want me to add that to your plan?
+2. Face Fund: Good question. Most surgeons ask for a deposit when you book, then the balance a few weeks before surgery. Want me to add that to your plan?
 3. Face Fund opens next month, and you're on the early list. Want a text the day it opens? Reply YES. Reply STOP to opt out.
 
 **How do end users consent (opt-in flow):**
