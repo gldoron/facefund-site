@@ -375,6 +375,18 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   box-shadow:none
 }
 .guide-shell.panel{margin-top:2rem}
+/* Robin-guided calculator */
+.calc-top{padding-top:clamp(2.5rem,5vw,4rem)}
+.robin-mode{display:grid;gap:1.6rem}
+@media(min-width:860px){.robin-mode{grid-template-columns:minmax(240px,.8fr) 1.6fr;gap:2.4rem;align-items:start}.robin-stage{position:sticky;top:6rem}}
+.robin-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--gold-soft)}
+.robin-frame img,.robin-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.robin-sound{position:absolute;right:.6rem;bottom:.6rem;border:0;background:rgba(26,42,54,.78);color:var(--on-dark);font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .75rem;cursor:pointer}
+.robin-name{margin:.8rem 0 .4rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.robin-bubble{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.35;margin:0;min-height:3.2em;color:var(--ink)}
+@media(max-width:859px){.robin-stage{display:grid;grid-template-columns:96px 1fr;gap:.2rem 1rem;align-items:center}.robin-frame{grid-row:span 2;aspect-ratio:1;border-radius:50%}.robin-name{margin:0;align-self:end}.robin-bubble{min-height:0;align-self:start;font-size:1.1rem}.robin-sound{right:50%;transform:translateX(50%);bottom:.3rem;padding:.35rem .5rem;font-size:.6rem}}
+.choice{transition:border-color .2s ease,background .2s ease,transform .15s ease}
+.choice:active{transform:scale(.98)}
 
 .guide-steps{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
 .guide-steps span{
@@ -934,61 +946,23 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
     </div>
   </div>
 
-  <section class="section reveal" id="why">
-    <div class="wrap">
-      <p class="eyebrow">Why it exists</p>
-      <h2>The facelift has entered the group chat. The savings plan hasn’t.</h2>
-      <p class="lede">Women kept asking Robin the same thing: how did you pay for it, and how long did you save? Facelifts are part of the midlife beauty conversation now — candidly — but the number is still serious money. The industry is excellent at helping you borrow or prepay. It’s much quieter about helping you save, keep the money yours, and pick the surgeon when you’re actually ready.</p>
-      <p class="lede" style="margin-top:1rem">Face Fund exists so women can plan the care they want — and save for it in their own name — without debt as the default.</p>
-      <div class="grid-3" style="margin-top:1.8rem">
-        <article class="panel">
-          <h3>Intention isn’t a plan</h3>
-          <p class="muted" style="margin:.5rem 0 0">When the money sits in everyday checking, the facelift fund becomes next month’s dinner, trip, or “I’ll start again.”</p>
-        </article>
-        <article class="panel">
-          <h3>Visible money gets spent</h3>
-          <p class="muted" style="margin:.5rem 0 0">When the balance is easy to tap for everyday life, the facelift fund quietly disappears.</p>
-        </article>
-        <article class="panel">
-          <h3>Prices move while you wait</h3>
-          <p class="muted" style="margin:.5rem 0 0">Especially for women planning years ahead — today’s estimate isn’t tomorrow’s bill. <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="how">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Save first. Pay cash.</h2>
-      <p class="lede">No loans. An account in your name. Cash when you book the surgeon you trust.</p>
-      <div class="grid-3" style="margin-top:1.8rem">
-        <article class="step-card">
-          <p class="step-num">01</p>
-          <h3>We map the number</h3>
-          <p>Start with the facelift — priced by city and surgeon tier. Add eyelids, laser, or injectables only if you want them in the same plan.</p>
-        </article>
-        <article class="step-card">
-          <p class="step-num">02</p>
-          <h3>Save in your own name</h3>
-          <p>Money sits in a high-yield savings account at our banking partner. Withdraw any time — we’ll only ask a quick “still saving?” before you do.</p>
-        </article>
-        <article class="step-card">
-          <p class="step-num">03</p>
-          <h3>Pay cash when you’re ready</h3>
-          <p>Book the surgeon you trust. Pay from your fund. Face Fund is not a loan.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section reveal" id="calc">
+  <section class="section calc-top" id="calc">
     <div class="wrap">
       <p class="eyebrow">Savings plan <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>What does your facelift take?</h2>
-      <p class="lede">Three quiet questions. We estimate the rest — then show what to set aside each month. Estimates, not quotes.</p>
+      <h2>What will yours take? Ask Robin.</h2>
+      <p class="lede">Three quick questions, one tap each. Robin walks you through it, then shows what to set aside each month. Estimates, not quotes.</p>
 
-      <div class="guide-shell panel" style="margin-top:1.6rem">
+      <div class="guide-shell panel robin-mode" style="margin-top:1.6rem">
+        <aside class="robin-stage" aria-label="Robin, your guide">
+          <div class="robin-frame">
+            <img src="images/robin-portrait.jpg" alt="Robin Levine Shobin" id="robinPoster">
+            <video id="robinVideo" playsinline preload="metadata" hidden></video>
+            <button type="button" class="robin-sound" id="robinSound" hidden aria-pressed="false">Sound on</button>
+          </div>
+          <p class="robin-name">Robin · Founder</p>
+          <p class="robin-bubble" id="robinLine" aria-live="polite"></p>
+        </aside>
+        <div class="guide-body">
         <div class="guide-steps" id="guideSteps" aria-label="Progress">
           <span data-s="1" class="on">1 · Procedure</span>
           <span data-s="2">2 · City</span>
@@ -998,7 +972,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 
         <div class="guide-pane" id="stepProc">
           <h3 class="guide-q">What are you planning?</h3>
-          <p class="hint">Facelift is selected to start. Tap another if you like.</p>
+          <p class="hint">Tap one to continue.</p>
           <div class="choice-grid" id="procChoices" role="listbox" aria-label="Procedure"></div>
           <div class="guide-nav">
             <button type="button" class="btn navy" id="toCity">Continue</button>
@@ -1064,6 +1038,55 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
             </div>
           </div>
         </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="why">
+    <div class="wrap">
+      <p class="eyebrow">Why it exists</p>
+      <h2>The facelift has entered the group chat. The savings plan hasn’t.</h2>
+      <p class="lede">Women kept asking Robin the same thing: how did you pay for it, and how long did you save? Facelifts are part of the midlife beauty conversation now — candidly — but the number is still serious money. The industry is excellent at helping you borrow or prepay. It’s much quieter about helping you save, keep the money yours, and pick the surgeon when you’re actually ready.</p>
+      <p class="lede" style="margin-top:1rem">Face Fund exists so women can plan the care they want — and save for it in their own name — without debt as the default.</p>
+      <div class="grid-3" style="margin-top:1.8rem">
+        <article class="panel">
+          <h3>Intention isn’t a plan</h3>
+          <p class="muted" style="margin:.5rem 0 0">When the money sits in everyday checking, the facelift fund becomes next month’s dinner, trip, or “I’ll start again.”</p>
+        </article>
+        <article class="panel">
+          <h3>Visible money gets spent</h3>
+          <p class="muted" style="margin:.5rem 0 0">When the balance is easy to tap for everyday life, the facelift fund quietly disappears.</p>
+        </article>
+        <article class="panel">
+          <h3>Prices move while you wait</h3>
+          <p class="muted" style="margin:.5rem 0 0">Especially for women planning years ahead — today’s estimate isn’t tomorrow’s bill. <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Save first. Pay cash.</h2>
+      <p class="lede">No loans. An account in your name. Cash when you book the surgeon you trust.</p>
+      <div class="grid-3" style="margin-top:1.8rem">
+        <article class="step-card">
+          <p class="step-num">01</p>
+          <h3>We map the number</h3>
+          <p>Start with the facelift — priced by city and surgeon tier. Add eyelids, laser, or injectables only if you want them in the same plan.</p>
+        </article>
+        <article class="step-card">
+          <p class="step-num">02</p>
+          <h3>Save in your own name</h3>
+          <p>Money sits in a high-yield savings account at our banking partner. Withdraw any time — we’ll only ask a quick “still saving?” before you do.</p>
+        </article>
+        <article class="step-card">
+          <p class="step-num">03</p>
+          <h3>Pay cash when you’re ready</h3>
+          <p>Book the surgeon you trust. Pay from your fund. Face Fund is not a loan.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -1939,6 +1962,30 @@ const TIER_COPY = {
 };
 
 let guide = {proc:"face", city:"nyc", when:24, tier:"top", step:1};
+// Robin's lines per step. Drop HeyGen clips at media/robin/step1.mp4 ... step4.mp4;
+// a missing clip falls back to her portrait + the caption, so the flow works either way.
+const ROBIN = {
+  1:{video:"media/robin/step1.mp4", line:()=>"Hi, I'm Robin. Women ask me all the time how I paid for my facelift. So let's work out your number together. What are you planning?"},
+  2:{video:"media/robin/step2.mp4", line:()=>"Good choice. Prices change a lot from city to city. Where do you think you'll book?"},
+  3:{video:"media/robin/step3.mp4", line:()=>"And when do you want to be ready? There's no wrong answer here."},
+  4:{video:"media/robin/step4.mp4", line:()=>"Here's your plan. Pick the surgeon that feels right, and I'll show you what to set aside each month."}
+};
+let robinSoundOn = false;
+function robinSay(n){
+  const r = ROBIN[n], v = $("robinVideo");
+  $("robinLine").textContent = "“" + r.line() + "”";
+  v.onloadeddata = () => { v.hidden = false; $("robinSound").hidden = false; v.play().catch(()=>{}); };
+  v.onerror = () => { v.hidden = true; $("robinSound").hidden = true; };
+  v.muted = !robinSoundOn;
+  v.src = r.video;
+}
+$("robinSound").onclick = () => {
+  robinSoundOn = !robinSoundOn;
+  const v = $("robinVideo"); v.muted = !robinSoundOn;
+  if(robinSoundOn){ v.currentTime = 0; v.play().catch(()=>{}); }
+  $("robinSound").textContent = robinSoundOn ? "Sound off" : "Sound on";
+  $("robinSound").setAttribute("aria-pressed", robinSoundOn);
+};
 function rangeMoney(lo,hi){ return `${money(lo)} to ${money(hi)}`; }
 function growRange(lo,hi,months){
   const years = Math.max(months,1)/12;
@@ -1964,7 +2011,8 @@ function setGuideStep(n, opts={}){
     s.classList.toggle("on", +s.dataset.s===n);
   });
   if(n===4) renderResult();
-  if(opts.scroll!==false) window.scrollTo({top: $("calc").offsetTop - 80, behavior:"smooth"});
+  robinSay(n);
+  if(opts.scroll!==false && $("calc").getBoundingClientRect().top < 0) window.scrollTo({top: $("calc").offsetTop - 80, behavior:"smooth"});
 }
 function paintChoices(boxId, items, selected, onPick, map){
   const box=$(boxId); box.innerHTML="";
@@ -1979,9 +2027,10 @@ function paintChoices(boxId, items, selected, onPick, map){
   });
 }
 function renderGuideChoices(){
-  paintChoices("procChoices", PROCS, guide.proc, k=>{ guide.proc=k; renderGuideChoices(); }, it=>({title:it.nm, sub:it.blurb}));
-  paintChoices("cityChoices", CITIES, guide.city, k=>{ guide.city=k; renderGuideChoices(); }, it=>({title:it.nm, sub:"Illustrative pricing for this market"}));
-  paintChoices("whenChoices", WHENS, guide.when, k=>{ guide.when=k; renderGuideChoices(); }, it=>({title:it.nm, sub:it.blurb}));
+  const next = n => setTimeout(()=>setGuideStep(n), 320); // short beat so the tap registers
+  paintChoices("procChoices", PROCS, guide.proc, k=>{ guide.proc=k; renderGuideChoices(); next(2); }, it=>({title:it.nm, sub:it.blurb}));
+  paintChoices("cityChoices", CITIES, guide.city, k=>{ guide.city=k; renderGuideChoices(); next(3); }, it=>({title:it.nm, sub:"Illustrative pricing for this market"}));
+  paintChoices("whenChoices", WHENS, guide.when, k=>{ guide.when=k; renderGuideChoices(); if($("headstartBox").hidden) next(4); }, it=>({title:it.nm, sub:it.blurb}));
 }
 function renderResult(){
   const city=CITIES.find(c=>c.k===guide.city);
