@@ -77,7 +77,18 @@ section{padding:2.6rem var(--pad)}
 .num{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .amount{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--navy);margin:.2rem 0 .35rem}
 .amount small{font-size:1.4rem;color:var(--muted)}
-form{margin:1.3rem 0 0}
+form{margin:1.1rem 0 0}
+.consent{display:flex;gap:.6rem;align-items:flex-start;margin:-.1rem 0 .8rem;font-size:.78rem;line-height:1.4;color:var(--muted);cursor:pointer}
+.consent input{width:20px;height:20px;margin:.05rem 0 0;flex:none;accent-color:var(--navy)}
+.consent b{color:var(--ink);font-weight:600}
+.consent a,footer a{color:inherit}
+.steps{display:flex;gap:.4rem;list-style:none;padding:0;margin:1.3rem 0 0;counter-reset:s}
+.steps li{flex:1;counter-increment:s;font-size:.78rem;font-weight:600;color:var(--muted);text-align:center;padding:.55rem .3rem;border-radius:12px;border:1px solid var(--line);background:#fff;line-height:1.2}
+.steps li::before{content:counter(s);display:block;width:22px;height:22px;margin:0 auto .3rem;border-radius:50%;background:var(--line);color:var(--ink2);font-size:.75rem;line-height:22px}
+.steps li small{display:block;font-weight:400;font-size:.7rem;margin-top:.15rem}
+.steps li.ok::before{content:"\2713";background:#2F7A4A;color:#fff}
+.steps li.now{border-color:var(--navy);color:var(--navy)}
+.steps li.now::before{background:var(--navy);color:#fff}
 .email{width:100%;font:16px var(--sans);padding:.95rem 1rem;border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 .6rem}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .status{font-size:.85rem;margin:.6rem 0 0;color:var(--ink2);min-height:1px}
@@ -115,6 +126,12 @@ form{margin:1.3rem 0 0}
 .candy-btn{display:block;margin-top:1rem;text-align:center;background:#fff;color:#FF4FA3;font:800 1.05rem var(--sans);padding:1rem;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #D63384;transition:transform .12s,box-shadow .12s}
 .candy-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D63384}
 @media(prefers-reduced-motion:reduce){.candy-sticker{animation:none}}
+.bridge{display:block;margin-top:1.8rem;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--navy);text-decoration:none}
+.bridge span{display:block;font-style:normal;color:var(--gold);font-size:1.2rem;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.btn.gold{background:var(--gold);color:#fff}
+.close{text-align:center;padding-bottom:1rem}
+@media(prefers-reduced-motion:reduce){.bridge span{animation:none}}
 /* 4 · how */
 .dark{background:var(--navy);color:#EDE3D6}
 .dark h2{color:#fff}
@@ -135,6 +152,7 @@ form{margin:1.3rem 0 0}
 .sheet div{display:flex;justify-content:space-between;gap:.8rem;padding:.45rem .75rem;border-bottom:1px solid #F0E8DE}
 .sheet div:nth-child(odd){background:#FCF9F5}
 .sheet div:last-child{border-bottom:0;color:var(--muted);font-style:italic}
+.sheet .cap{background:var(--navy) !important;color:#E9DFD2;font-family:var(--sans);font-size:.78rem;font-style:normal !important}
 .sheet .h{background:#EDF3EC !important;color:#2F5D3A;font-weight:600}
 .time{list-style:none;padding:0;margin:1.6rem 0 0;border-left:2px solid var(--gold)}
 .time li{position:relative;padding:0 0 1.3rem 1.1rem}
@@ -189,12 +207,12 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
 <p class="note">Concept preview &middot; Face Fund isn&rsquo;t open yet &middot; join the list to be first</p>
 <header>
   <a class="logo" href="/"><i>F.</i>Face Fund</a>
-  <a class="btn" href="#open">Open my Face Fund</a>
+  <a class="btn" href="#start">Get my number</a>
 </header>
 
 <main>
   <!-- 1 · Robin + calculator -->
-  <h1>Saving face. <em>Literally.</em></h1>
+  <h1 id="start">Saving face. <em>Literally.</em></h1>
   <div class="top">
     <div class="stage" id="stage">
       <video id="robinVideo" src="media/robin/step1.mp4" poster="images/robin-editorial.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -214,12 +232,22 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <p class="eyebrow" id="planLabel"></p>
       <p class="amount" id="monthly"></p>
       <p class="sub" id="readyLine"></p>
+      <ol class="steps" id="steps" aria-label="Your Face Fund in three steps">
+        <li class="ok">Your plan</li>
+        <li class="now">Your details</li>
+        <li>Link your bank<small>at launch</small></li>
+      </ol>
       <form id="signup" novalidate>
         <input class="hp" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input class="email" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email" required>
-        <button class="btn big" id="signupBtn" type="submit">Open my Face Fund</button>
+        <input class="email" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile, if you&rsquo;d rather text (optional)" aria-label="Mobile number, optional">
+        <label class="consent" id="smsWrap" hidden>
+          <input type="checkbox" id="smsOk">
+          <span><b>Text me about my plan.</b> I agree to get texts from Face Fund at this number, including automated ones. Not required to sign up. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/terms#sms" target="_blank">Texting terms</a> &middot; <a href="/privacy" target="_blank">Privacy</a></span>
+        </label>
+        <button class="btn big" id="signupBtn" type="submit">Save my plan</button>
         <p class="status" id="status" role="status"></p>
-        <p class="fine">Face Fund isn&rsquo;t open yet. Your plan saves with your email, and you&rsquo;ll be first in when it opens. No fees, no spam.</p>
+        <p class="fine">Face Fund isn&rsquo;t open yet. We&rsquo;ll save your plan and let you in first. Prefer to chat? Add your mobile and Robin&rsquo;s team will text you. At launch, you&rsquo;ll link your bank securely in a few taps. No spam.</p>
       </form>
       <div id="joined" hidden>
         <p class="done">You&rsquo;re on Robin&rsquo;s list. We&rsquo;ll write when your Face Fund can open.</p>
@@ -228,48 +256,51 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
           <span><small>One more thing</small><b>Follow me on Substack.</b><span class="muted-line">Beauty, aging and money, with total transparency.</span><i>Subscribe &rarr;</i></span>
         </a>
       </div>
+      <a class="bridge" href="#cost">What does that number cover? <span>&darr;</span></a>
     </div>
   </section>
 
   <!-- 3 · the whole bill -->
-  <section>
+  <section id="cost">
     <div class="in">
-      <h2>A facelift isn&rsquo;t one bill.</h2>
+      <h2 id="billHead">A facelift isn&rsquo;t one bill.</h2>
       <p class="kick">Your Face Fund plans for all of it.</p>
       <ul class="inv" id="bill"></ul>
       <p class="fine">Estimates, not quotes. Your surgeon&rsquo;s quote decides the real number.</p>
+      <a class="bridge" href="#story">Robin learned this the hard way <span>&darr;</span></a>
     </div>
   </section>
 
   <!-- Robin's story (dramatized) -->
   <section class="story" id="story">
     <div class="in">
-      <p class="eyebrow">How Robin did it</p>
+      <p class="eyebrow">How Robin did it the hard way</p>
       <h2>Seven years. One spreadsheet. <em>One facelift.</em></h2>
       <div class="storyhead">
         <img src="images/robin-story.jpg" alt="Robin Levine Shobin">
-        <p class="sub">Robin spent 15 years in finance at J.P. Morgan. At 40, she decided she&rsquo;d have a facelift one day. So she started saving, and logging every beauty dollar by hand.</p>
+        <p class="sub">Robin spent 15 years in finance at J.P. Morgan. At 40, she decided she&rsquo;d have a facelift one day. Even she did it the hard way: a regular savings account and a spreadsheet.</p>
       </div>
-      <div class="sheet" aria-label="Robin's spreadsheet">
-        <div><span>Botox, forehead &amp; 11s</span><span>$1,150</span></div>
-        <div><span>Filler, cheeks</span><span>$1,800</span></div>
-        <div><span>Facial, monthly &times; 12</span><span>$2,640</span></div>
-        <div><span>Consult #7, Dallas</span><span>$500</span></div>
-        <div class="h"><span>Moved to &ldquo;FACE&rdquo; savings</span><span>+$700</span></div>
+      <div class="sheet" aria-label="Robin's spreadsheet of beauty spending and facelift savings">
+        <div class="cap"><span>Robin&rsquo;s facelift savings, tracked by hand (illustrative)</span></div>
+        <div><span>Mar &middot; Set aside for face</span><span>+$700</span></div>
+        <div><span>Apr &middot; Set aside for face</span><span>+$700</span></div>
+        <div><span>May &middot; Roof deposit, same account</span><span>&minus;$8,000</span></div>
+        <div><span>Jun &middot; Botox, same account</span><span>&minus;$1,150</span></div>
+        <div class="h"><span>Face money left?</span><span>??</span></div>
         <div><span>Row 412 of 412&hellip;</span><span></span></div>
       </div>
       <ol class="time">
-        <li><b>Age 40</b><strong>She starts the spreadsheet.</strong><span>$700 a month into a savings account she tells no one about. Every injection, facial and serum gets a row.</span></li>
-        <li><b>Years 2&ndash;5</b><strong>She dips into it. Twice.</strong><span>A new roof, then a trip. Nothing stopped her, and nothing asked if she was sure.</span></li>
-        <li><b>Age 46</b><strong>Thirteen consults. About $5,000.</strong><span>New York, Florida, Texas and LA, plus Zoom with Seoul and Istanbul, at $250&ndash;1,000 each. She walks out of a 15-minute consult that cost a fortune.</span></li>
-        <li><b>Age 47</b><strong>A deep-plane face and neck lift.</strong><span>In Palm Beach, with a surgeon she chose for his eye, his experience and his bedside manner. Four nights of hotel and a private nurse: $6,400.</span></li>
-        <li><b>Day 10</b><strong>&ldquo;Post-facelift, I genuinely feel happier.&rdquo;</strong><span>400 stitches and 30 staples, gone. Paid in cash, with nothing on a card.</span></li>
+        <li><b>Age 40</b><strong>She starts saving the hard way.</strong><span>$700 a month into her everyday savings, alongside the bills and everything else. Every transfer gets a row in a spreadsheet.</span></li>
+        <li><b>Years 2&ndash;5</b><strong>Her face money gets spent. Twice.</strong><span>It sat in the same accounts as her checking and other savings, so it was hard to tell what was really for her face. A new roof, then a trip. In one pot, nothing marked it as hers, and nothing asked if she was sure.</span></li>
+        <li><b>Age 46</b><strong>Thirteen consults. About $5,000.</strong><span>New York, Florida, Texas and California, plus Zoom calls with Seoul and Istanbul, at $250&ndash;$1,000 each. One cost top dollar for 15 minutes.</span></li>
+        <li><b>Age 47</b><strong>A deep-plane face and neck lift.</strong><span>In Palm Beach, with a surgeon she chose for his natural-looking results, 25 years of experience and bedside manner. Four nights in a recovery hotel with a private nurse: $6,400.</span></li>
+        <li><b>Day 10</b><strong>&ldquo;Post-facelift, I genuinely feel happier.&rdquo;</strong><span>About 400 stitches and 30 staples, gone. Paid in full from savings. Nothing on a card.</span></li>
       </ol>
       <div class="twist" id="twist">
         <p class="twist-pre">The end? <em>Not quite.</em></p>
         <p class="twist-when">Eight months later&hellip;</p>
         <p class="twist-head">She went back under the knife.</p>
-        <p class="twist-body">Robin had cut a lip lift from her original plan. In the fall she booked it anyway: a second surgery, a second bill, a second recovery. She calls it her one facelift regret.</p>
+        <p class="twist-body">Robin had left a lip lift off her original plan. In October she booked it: a second surgery, a second bill, a second recovery. Her one regret? Not planning for it the first time.</p>
         <p class="twist-kick">The bill nobody plans for is the second one.</p>
       </div>
       <a class="press" data-umami-event="allure-click" href="https://www.allure.com/story/post-facelift-recovery-process" target="_blank" rel="noopener">
@@ -277,14 +308,48 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <span>&ldquo;I Spent a Week As My Friend&rsquo;s Facelift Nurse&rdquo;</span>
         <i>Read the story by Michele Promaulayko &rarr;</i>
       </a>
-      <div class="later">
+      <p class="fine">Dramatized from Robin&rsquo;s real facelift (Allure, June 2026) and lip lift (her Substack). Savings details are illustrative.</p>
+      <a class="bridge" href="#how">There&rsquo;s an easier way <span>&darr;</span></a>
+    </div>
+  </section>
+
+  <!-- 4 · how it works -->
+  <section class="dark" id="how">
+    <div class="in">
+      <h2>A separate account, just for your face.</h2>
+      <p class="kick" style="color:#D9CFC2">Not your checking. Not your rainy-day fund. A high-yield savings account with one job.</p>
+      <div class="tiles">
+        <div class="tile"><b>In your name</b><span>At a partner bank. We never hold your money.</span></div>
+        <div class="tile"><b>High yield</b><span>Your face money earns while it waits. No account fees.</span></div>
+        <div class="tile"><b>No debt</b><span>Ever. You pay from your own savings.</span></div>
+        <div class="tile"><b>Your timeline</b><span>Book when the number&rsquo;s there.</span></div>
+      </div>
+      <div class="check">
+        <p class="eyebrow">Your built-in pause</p>
+        <p class="q">&ldquo;Still saving for your facelift?&rdquo;</p>
+        <p class="sub" style="font-size:.9rem;margin-bottom:.9rem">We ask this once before any withdrawal. Your money is always yours to take.</p>
+        <div class="row" aria-hidden="true"><span class="keep">Keep saving</span><span class="out">Withdraw</span></div>
+      </div>
+      <div class="later" style="margin-top:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)">
         <p class="eyebrow">Coming later to Face Fund</p>
         <h3>No more spreadsheet.</h3>
-        <p style="margin:0;line-height:1.5">Link your cards and Face Fund finds your beauty spending, tallies it, and shows you what it could do for your facelift instead.</p>
-        <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. That&rsquo;s five weeks closer to your facelift. Move $300 to your fund?</div>
+        <p style="margin:0;line-height:1.5">Link your cards and Face Fund spots your beauty spending, so you can see what it adds up to.</p>
+        <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. Move $300 to your Face Fund?</div>
       </div>
-      <p class="fine">A dramatized example based on Robin&rsquo;s real facelift and lip lift, as reported in Allure (June 2026) and on her Substack. Her savings details are illustrative.</p>
-      <a class="btn big" href="#open" data-umami-event="story-start-mine" style="margin-top:1.4rem">Start mine</a>
+      <a class="btn big gold" href="#open" data-umami-event="how-save-plan" style="margin-top:1.4rem">Save my plan</a>
+    </div>
+  </section>
+
+  <!-- 5 · Robin, FAQ, close -->
+  <section>
+    <div class="in">
+      <h2>Questions</h2>
+      <div style="margin-top:1rem">
+        <details><summary>Is Face Fund a bank?</summary><p>No. Your money goes into a savings account in your name at our partner bank, where it earns interest. Face Fund never holds it.</p></details>
+        <details><summary>Can I take my money out?</summary><p>Any time. We ask once if you&rsquo;re still saving for it, and transfers usually take 1&ndash;3 business days.</p></details>
+        <details><summary>What does it cost?</summary><p>No account fees. Your rate comes from our partner bank, to be announced.</p></details>
+        <details><summary>Why not just use my savings account?</summary><p>Because face money in a shared account gets spent. Robin&rsquo;s did, twice. A separate high-yield account keeps it visible, earns more, and asks before it leaves. For example, $700 a month for seven years earns about $8,900 in interest at 4%, versus about $800 at 0.4%. (Illustrative; rates vary.)</p></details>
+      </div>
     </div>
   </section>
 
@@ -294,54 +359,30 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <span class="candy-sticker">New post &#10022;</span>
       <div class="candy-top">
         <img src="images/robin-story.jpg" alt="">
-        <p style="margin:0"><b>Robin on Substack</b><span>Beauty, aging and money. No filter.</span></p>
+        <p style="margin:0"><b>Not ready? Start with Robin.</b><span>Beauty, aging and money, on her Substack. No filter.</span></p>
       </div>
       <a class="candy-post" data-umami-event="substack-latest" href="https://www.byrobinlevine.com/p/mindy-kalings-paid-confession-thinness" target="_blank" rel="noopener">
         <img src="https://substack-post-media.s3.amazonaws.com/public/images/47cdff15-045e-491d-b048-3129ec93904c_1000x500.jpeg" alt="" loading="lazy">
         <div>
           <small>Latest &middot; Dec 8</small>
           <strong>Mindy Kaling&rsquo;s Paid Confession: Thinness Is Good Business</strong>
-          <p>The commercialization of celebrity honesty, and why Robin isn&rsquo;t inclined to applaud.</p>
+          <p>The commercialization of celebrity honesty, and why Robin isn&rsquo;t clapping.</p>
         </div>
       </a>
       <a class="candy-btn" data-umami-event="substack-follow" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">Click to claim your free Substack subscription &rarr;</a>
     </div>
   </section>
 
-  <!-- 4 · how it works -->
-  <section class="dark">
+  <!-- close -->
+  <section class="close">
     <div class="in">
-      <h2>A private account, just for your face.</h2>
-      <div class="tiles">
-        <div class="tile"><b>In your name</b><span>At a partner bank. We never hold your money.</span></div>
-        <div class="tile"><b>No fees</b><span>You keep the full rate.</span></div>
-        <div class="tile"><b>No debt</b><span>Ever. You pay cash when you&rsquo;re ready.</span></div>
-        <div class="tile"><b>Your timeline</b><span>You book when you&rsquo;re ready.</span></div>
-      </div>
-      <div class="check">
-        <p class="eyebrow">The one rule</p>
-        <p class="q">&ldquo;Still saving for your facelift?&rdquo;</p>
-        <p class="sub" style="font-size:.9rem;margin-bottom:.9rem">We ask once before any withdrawal. A pause, never a lock.</p>
-        <div class="row" aria-hidden="true"><span class="keep">Keep saving</span><span class="out">Withdraw</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · Robin, FAQ, close -->
-  <section>
-    <div class="in">
-      <h2>Questions</h2>
-      <div style="margin-top:1rem">
-        <details><summary>Is Face Fund a bank?</summary><p>No. Your money will sit in a savings account in your name at our partner bank. Face Fund never holds it.</p></details>
-        <details><summary>Can I take my money out?</summary><p>Any time. We just ask once if you&rsquo;re still saving for it.</p></details>
-        <details><summary>What does it cost?</summary><p>Nothing. No fees, and you keep the full rate.</p></details>
-      </div>
-      <a class="btn big" href="#open" style="margin-top:2rem">Open my Face Fund</a>
+      <h2>Your face. Your money. <em>Your timeline.</em></h2>
+      <a class="btn big" href="#open" data-umami-event="close-save-plan" style="margin-top:1.4rem">Save my plan</a>
     </div>
   </section>
 </main>
 
-<footer>Concept preview. Face Fund is not a bank or a lender, and nothing here is medical or financial advice. No live accounts yet. Banking partner and rate to be announced. Prices are estimates, not quotes. &copy; 2026 Face Fund.</footer>
+<footer>Concept preview. Face Fund is not a bank or a lender, and nothing here is medical or financial advice. No live accounts yet. Banking partner and rate to be announced. Prices are estimates, not quotes. Robin&rsquo;s story is dramatized. &copy; 2026 Face Fund. &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -349,7 +390,7 @@ const $=id=>document.getElementById(id);
 const track=(name,data)=>{ try{ window.umami&&umami.track(name,data); }catch(_){} };
 // Kit (kit.com) public form: no key needed. Tag IDs were created in the Face Fund Kit account.
 const KIT_FORM="https://app.kit.com/forms/10314806/subscriptions";
-const KIT_TAGS={source:27197416,
+const KIT_TAGS={source:27197416, sms:27198659,
   proc:{face:27197403,neck:27197404,eyes:27197405,nose:27197406},
   city:{nyc:27197411,la:27197412,miami:27197413,dallas:27197414,other:27197415}};
 const amountTag=t=>t<25000?27197407:t<50000?27197408:t<100000?27197409:27197410;
@@ -375,7 +416,7 @@ function bill(){
   const grow=Math.pow(1+COST_GROWTH, plan.when/12);
   const surgeon=Math.round(c[2]*p[2]*t[2]*grow/500)*500;
   const [consults,nurse,after,rev]=EXTRAS[plan.proc];
-  const lines=[["Consults",consults],["Surgeon &amp; operating room",surgeon],["Private nurse &amp; recovery hotel",nurse],["Aftercare",after]];
+  const lines=[["Consults",consults],["Surgeon, OR &amp; anesthesia",surgeon],["Private nurse &amp; recovery hotel",nurse],["Aftercare",after]];
   const total=lines.reduce((s,l)=>s+l[1],0);
   return {lines,total,revision:rev?Math.round(surgeon*rev/500)*500:0};
 }
@@ -383,10 +424,12 @@ function render(){
   const b=bill();
   $("planLabel").textContent=`Your ${name(PROCS,plan.proc).toLowerCase()} plan · ${name(CITIES,plan.city)}${picked.size?"":" (example)"}`;
   $("monthly").innerHTML=`${money(b.total/plan.when)}<small> / month</small>`;
-  $("readyLine").textContent=`Ready in ${plan.when} months, with nothing on a card.`;
+  const pn=name(PROCS,plan.proc).toLowerCase();
+  $("billHead").textContent=`${/^[aeiou]/.test(pn)?"An":"A"} ${pn} isn’t one bill.`;
+  $("readyLine").textContent=`Ready in ${plan.when} months, before interest. Nothing on a card.`;
   $("bill").innerHTML=b.lines.map(([l,v])=>`<li><span>${l}</span><span>${money(v)}</span></li>`).join("")
-    +`<li class="total"><span>Your whole plan</span><span>${money(b.total)}</span></li>`
-    +(b.revision?`<li><span>Later: a revision, about 10 years out</span><span>${money(b.revision)}</span></li>`:"");
+    +`<li class="total"><span>Your plan total</span><span>${money(b.total)}</span></li>`
+    +(b.revision?`<li><span>Not included: a possible revision, about 10 years out</span><span>${money(b.revision)}</span></li>`:"");
 }
 
 // Robin's four clips; each answer swaps her clip and line in place.
@@ -444,8 +487,18 @@ function turn(n){
 }
 $("chatBack").addEventListener("click",e=>{e.stopPropagation();engaged=true;turn(step-1);});
 
+// US mobile to +1XXXXXXXXXX; other countries need a leading +. Returns "" if it doesn't look like a phone number.
+function toPhone(v){
+  const d=v.replace(/[^\d+]/g,"");
+  if(/^\+\d{10,15}$/.test(d)) return d;
+  const n=d.replace(/\D/g,"");
+  if(n.length===10) return "+1"+n;
+  if(n.length===11&&n[0]==="1") return "+"+n;
+  return "";
+}
+$("phone").addEventListener("input",()=>{ $("smsWrap").hidden=!$("phone").value.trim(); });
 // Sign-up: the plan she built goes with her email.
-function showJoined(){ $("signup").hidden=true; $("joined").hidden=false; }
+function showJoined(){ $("signup").hidden=true; $("joined").hidden=false; const st=$("steps").children; st[1].className="ok"; st[2].className="now"; }
 if(localStorage.getItem(JOINED_KEY)) showJoined();
 $("signup").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -453,12 +506,16 @@ $("signup").addEventListener("submit",async e=>{
   const say=(msg,state)=>{status.textContent=msg;status.dataset.state=state||"";};
   if($("company").value){ showJoined(); return; } // bot
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("Enter a real email so we can reach you.","error"); return; }
+  const phone=toPhone($("phone").value);
+  if($("phone").value.trim() && !phone){ say("Check your mobile number, or leave it blank.","error"); return; }
+  if(phone && !$("smsOk").checked){ say("Tick the box so we can text you, or leave your number blank.","error"); return; }
   btn.disabled=true; btn.textContent="Saving…"; say("");
   const b=bill();
   try{
     // Tag only what she actually answered, so the example plan never counts as demand.
     const fd=new FormData(), tags=[KIT_TAGS.source];
     fd.append("email_address",email);
+    if(phone){ fd.append("fields[phone]",phone); fd.append("fields[sms_consent]",`yes ${new Date().toISOString()} ${location.href}`); tags.push(KIT_TAGS.sms); }
     if(picked.has(1)) tags.push(KIT_TAGS.proc[plan.proc]);
     if(picked.has(2)){ tags.push(KIT_TAGS.city[plan.city]); fd.append("fields[city]",name(CITIES,plan.city)); }
     if(picked.has(3)) fd.append("fields[timing]",plan.when+" months");
@@ -473,7 +530,7 @@ $("signup").addEventListener("submit",async e=>{
     const data=await res.json().catch(()=>null);
     if(data&&data.status==="quarantined"&&data.url){ // Kit's spam guard: she finishes one quick check on Kit's page
       status.innerHTML=`One quick check to finish: <a href="${data.url}" target="_blank" rel="noopener">confirm you&rsquo;re human</a>.`;
-      btn.disabled=false; btn.textContent="Open my Face Fund"; return;
+      btn.disabled=false; btn.textContent="Save my plan"; return;
     }
     if(!res.ok||!data||data.status!=="success") throw new Error((data&&data.errors&&data.errors.join(", "))||"");
     localStorage.setItem(JOINED_KEY,"1");
@@ -482,7 +539,7 @@ $("signup").addEventListener("submit",async e=>{
     $("robinSay").textContent="You're on my list. I'll write the moment your Face Fund can open.";
   }catch(err){
     say(err.message?`We couldn't save that: ${err.message}`:"Something went wrong. Try again in a moment.","error");
-    btn.disabled=false; btn.textContent="Open my Face Fund";
+    btn.disabled=false; btn.textContent="Save my plan";
   }
 });
 
