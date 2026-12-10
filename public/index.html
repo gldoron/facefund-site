@@ -348,6 +348,10 @@ $("signup").addEventListener("submit",async e=>{
     tags.forEach(t=>fd.append("tags[]",t));
     const res=await fetch(KIT_FORM,{method:"POST",body:fd,headers:{"Accept":"application/json"}});
     const data=await res.json().catch(()=>null);
+    if(data&&data.status==="quarantined"&&data.url){ // Kit's spam guard: she finishes one quick check on Kit's page
+      status.innerHTML=`One quick check to finish: <a href="${data.url}" target="_blank" rel="noopener">confirm you&rsquo;re human</a>.`;
+      btn.disabled=false; btn.textContent="Open my Face Fund"; return;
+    }
     if(!res.ok||!data||data.status!=="success") throw new Error((data&&data.errors&&data.errors.join(", "))||"");
     localStorage.setItem(JOINED_KEY,"1");
     showJoined();
