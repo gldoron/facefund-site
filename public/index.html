@@ -84,6 +84,11 @@ form{margin:1.3rem 0 0}
 .status[data-state="error"]{color:#A3372B}
 .done{font-family:var(--serif);font-size:1.5rem;color:var(--navy);margin:1.3rem 0 0}
 
+.substack{display:flex;gap:.9rem;align-items:center;margin-top:1.1rem;padding:1rem;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.substack img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.substack small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.substack b{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;color:var(--navy);margin:.15rem 0}
+.substack i{font-style:normal;color:#FF6719;font-weight:600;font-size:.9rem}
 /* 3 · the whole bill */
 .inv{list-style:none;padding:0;margin:1.4rem 0 0;border-top:1px solid var(--line)}
 .inv li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:1.02rem}
@@ -185,7 +190,13 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <p class="status" id="status" role="status"></p>
         <p class="fine">Face Fund isn&rsquo;t open yet. Your plan saves with your email, and you&rsquo;ll be first in when it opens. No fees, no spam.</p>
       </form>
-      <p class="done" id="joined" hidden>You&rsquo;re on Robin&rsquo;s list. We&rsquo;ll write when your Face Fund can open.</p>
+      <div id="joined" hidden>
+        <p class="done">You&rsquo;re on Robin&rsquo;s list. We&rsquo;ll write when your Face Fund can open.</p>
+        <a class="substack" data-umami-event="substack-click" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">
+          <img src="images/robin-story.jpg" alt="">
+          <span><small>One more thing</small><b>Follow me on Substack. Your first year is on me.</b><i>Get your free year &rarr;</i></span>
+        </a>
+      </div>
     </div>
   </section>
 

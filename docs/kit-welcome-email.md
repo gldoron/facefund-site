@@ -8,7 +8,8 @@ The first email every signup gets. It uses her answers from the calculator (Kit 
 2. Paste the subject, preview and body below into the first email. Set it to send **immediately**.
 3. Kit → **Automate → Visual automations → New automation**.
    Trigger: **Joins a form → "Newsletter site"**. Action: **Subscribe to sequence → Welcome**. Turn it on.
-4. Send yourself a test from the sequence editor (Kit lets you preview as a subscriber).
+4. Replace `{{ SUBSTACK_FREE_YEAR_LINK }}` with Robin's free-year Substack offer link (see below).
+5. Send yourself a test from the sequence editor (Kit lets you preview as a subscriber).
 
 The `{% … %}` and `{{ … }}` parts are Kit's personalization. Paste them exactly. A woman who skipped Robin's questions gets the general version.
 
@@ -38,6 +39,8 @@ Face Fund isn't open yet. You'll be one of the first to know when it is.
 
 Until then, one question for you. **Hit reply and tell me: what's the one thing you'd be embarrassed to ask your surgeon?** I read every reply, and I'll answer the best ones (anonymously) in my letters.
 
+And one gift: **[your first year of my Substack is on me]({{ SUBSTACK_FREE_YEAR_LINK }})**. It's where I write about beauty, aging and money, with total transparency.
+
 Robin
 
 P.S. Face Fund is my company, so I'll always tell you when I mention it. Nothing here is medical or financial advice.
@@ -49,3 +52,7 @@ P.S. Face Fund is my company, so I'll always tell you when I mention it. Nothing
 - **Day 3: "The 5 questions I'd ask in every consult."** Pure value, no pitch.
 - **Day 7: "The real invoice."** Her $6,400 hotel and nurse bill, and what a facelift costs all-in.
 - **Day 14: "Why I'd never put it on a card."** The no-debt rule, and the check-in.
+
+## Robin's free-year Substack link
+
+Robin creates it in Substack: **Dashboard → Settings → Offers → New offer → 100% off, for 1 year** (or a 1-year free trial). Substack gives a link like `https://www.byrobinlevine.com/subscribe?coupon=…`. Put that link in this email and send it to Gil for the website, which uses the plain subscribe page until then.
