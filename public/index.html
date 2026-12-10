@@ -122,6 +122,12 @@ form{margin:1.1rem 0 0}
 .candy-btn{display:block;margin-top:1rem;text-align:center;background:#fff;color:#FF4FA3;font:800 1.05rem var(--sans);padding:1rem;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #D63384;transition:transform .12s,box-shadow .12s}
 .candy-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D63384}
 @media(prefers-reduced-motion:reduce){.candy-sticker{animation:none}}
+.bridge{display:block;margin-top:1.8rem;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--navy);text-decoration:none}
+.bridge span{display:block;font-style:normal;color:var(--gold);font-size:1.2rem;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.btn.gold{background:var(--gold);color:#fff}
+.close{text-align:center;padding-bottom:1rem}
+@media(prefers-reduced-motion:reduce){.bridge span{animation:none}}
 /* 4 · how */
 .dark{background:var(--navy);color:#EDE3D6}
 .dark h2{color:#fff}
@@ -197,12 +203,12 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
 <p class="note">Concept preview &middot; Face Fund isn&rsquo;t open yet &middot; join the list to be first</p>
 <header>
   <a class="logo" href="/"><i>F.</i>Face Fund</a>
-  <a class="btn" href="#open">Save my spot</a>
+  <a class="btn" href="#start">Get my number</a>
 </header>
 
 <main>
   <!-- 1 · Robin + calculator -->
-  <h1>Saving face. <em>Literally.</em></h1>
+  <h1 id="start">Saving face. <em>Literally.</em></h1>
   <div class="top">
     <div class="stage" id="stage">
       <video id="robinVideo" src="media/robin/step1.mp4" poster="images/robin-editorial.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -241,16 +247,18 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
           <span><small>One more thing</small><b>Follow me on Substack.</b><span class="muted-line">Beauty, aging and money, with total transparency.</span><i>Subscribe &rarr;</i></span>
         </a>
       </div>
+      <a class="bridge" href="#cost">What does that number cover? <span>&darr;</span></a>
     </div>
   </section>
 
   <!-- 3 · the whole bill -->
-  <section>
+  <section id="cost">
     <div class="in">
       <h2 id="billHead">A facelift isn&rsquo;t one bill.</h2>
       <p class="kick">Your Face Fund plans for all of it.</p>
       <ul class="inv" id="bill"></ul>
       <p class="fine">Estimates, not quotes. Your surgeon&rsquo;s quote decides the real number.</p>
+      <a class="bridge" href="#story">Robin learned this the hard way <span>&darr;</span></a>
     </div>
   </section>
 
@@ -291,39 +299,13 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <span>&ldquo;I Spent a Week As My Friend&rsquo;s Facelift Nurse&rdquo;</span>
         <i>Read the story by Michele Promaulayko &rarr;</i>
       </a>
-      <div class="later">
-        <p class="eyebrow">Coming later to Face Fund</p>
-        <h3>No more spreadsheet.</h3>
-        <p style="margin:0;line-height:1.5">Link your cards and Face Fund spots your beauty spending, so you can see what it adds up to.</p>
-        <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. Move $300 to your Face Fund?</div>
-      </div>
       <p class="fine">Dramatized from Robin&rsquo;s real facelift (Allure, June 2026) and lip lift (her Substack). Savings details are illustrative.</p>
-      <a class="btn big" href="#open" data-umami-event="story-start-mine" style="margin-top:1.4rem">Start my Face Fund</a>
-    </div>
-  </section>
-
-  <!-- Robin's Substack (latest headline is a placeholder; update by hand) -->
-  <section class="candy" aria-label="Robin's Substack">
-    <div class="candy-card">
-      <span class="candy-sticker">New post &#10022;</span>
-      <div class="candy-top">
-        <img src="images/robin-story.jpg" alt="">
-        <p style="margin:0"><b>Robin on Substack</b><span>Beauty, aging and money. No filter.</span></p>
-      </div>
-      <a class="candy-post" data-umami-event="substack-latest" href="https://www.byrobinlevine.com/p/mindy-kalings-paid-confession-thinness" target="_blank" rel="noopener">
-        <img src="https://substack-post-media.s3.amazonaws.com/public/images/47cdff15-045e-491d-b048-3129ec93904c_1000x500.jpeg" alt="" loading="lazy">
-        <div>
-          <small>Latest &middot; Dec 8</small>
-          <strong>Mindy Kaling&rsquo;s Paid Confession: Thinness Is Good Business</strong>
-          <p>The commercialization of celebrity honesty, and why Robin isn&rsquo;t clapping.</p>
-        </div>
-      </a>
-      <a class="candy-btn" data-umami-event="substack-follow" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">Click to claim your free Substack subscription &rarr;</a>
+      <a class="bridge" href="#how">There&rsquo;s an easier way <span>&darr;</span></a>
     </div>
   </section>
 
   <!-- 4 · how it works -->
-  <section class="dark">
+  <section class="dark" id="how">
     <div class="in">
       <h2>A separate account, just for your face.</h2>
       <p class="kick" style="color:#D9CFC2">Not your checking. Not your rainy-day fund. A high-yield savings account with one job.</p>
@@ -334,11 +316,18 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <div class="tile"><b>Your timeline</b><span>Book when the number&rsquo;s there.</span></div>
       </div>
       <div class="check">
-        <p class="eyebrow">The one rule</p>
+        <p class="eyebrow">Your built-in pause</p>
         <p class="q">&ldquo;Still saving for your facelift?&rdquo;</p>
-        <p class="sub" style="font-size:.9rem;margin-bottom:.9rem">We ask once before any withdrawal. A pause, never a lock.</p>
+        <p class="sub" style="font-size:.9rem;margin-bottom:.9rem">We ask this once before any withdrawal. Your money is always yours to take.</p>
         <div class="row" aria-hidden="true"><span class="keep">Keep saving</span><span class="out">Withdraw</span></div>
       </div>
+      <div class="later" style="margin-top:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)">
+        <p class="eyebrow">Coming later to Face Fund</p>
+        <h3>No more spreadsheet.</h3>
+        <p style="margin:0;line-height:1.5">Link your cards and Face Fund spots your beauty spending, so you can see what it adds up to.</p>
+        <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. Move $300 to your Face Fund?</div>
+      </div>
+      <a class="btn big gold" href="#open" data-umami-event="how-save-plan" style="margin-top:1.4rem">Save my plan</a>
     </div>
   </section>
 
@@ -352,7 +341,34 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <details><summary>What does it cost?</summary><p>No account fees. Your rate comes from our partner bank, to be announced.</p></details>
         <details><summary>Why not just use my savings account?</summary><p>Because face money in a shared account gets spent. Robin&rsquo;s did, twice. A separate high-yield account keeps it visible, earns more, and asks before it leaves. For example, $700 a month for seven years earns about $8,900 in interest at 4%, versus about $800 at 0.4%. (Illustrative; rates vary.)</p></details>
       </div>
-      <a class="btn big" href="#open" style="margin-top:2rem">Save my spot</a>
+    </div>
+  </section>
+
+  <!-- Robin's Substack (latest headline is a placeholder; update by hand) -->
+  <section class="candy" aria-label="Robin's Substack">
+    <div class="candy-card">
+      <span class="candy-sticker">New post &#10022;</span>
+      <div class="candy-top">
+        <img src="images/robin-story.jpg" alt="">
+        <p style="margin:0"><b>Not ready? Start with Robin.</b><span>Beauty, aging and money, on her Substack. No filter.</span></p>
+      </div>
+      <a class="candy-post" data-umami-event="substack-latest" href="https://www.byrobinlevine.com/p/mindy-kalings-paid-confession-thinness" target="_blank" rel="noopener">
+        <img src="https://substack-post-media.s3.amazonaws.com/public/images/47cdff15-045e-491d-b048-3129ec93904c_1000x500.jpeg" alt="" loading="lazy">
+        <div>
+          <small>Latest &middot; Dec 8</small>
+          <strong>Mindy Kaling&rsquo;s Paid Confession: Thinness Is Good Business</strong>
+          <p>The commercialization of celebrity honesty, and why Robin isn&rsquo;t clapping.</p>
+        </div>
+      </a>
+      <a class="candy-btn" data-umami-event="substack-follow" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">Click to claim your free Substack subscription &rarr;</a>
+    </div>
+  </section>
+
+  <!-- close -->
+  <section class="close">
+    <div class="in">
+      <h2>Your face. Your money. <em>Your timeline.</em></h2>
+      <a class="btn big" href="#open" data-umami-event="close-save-plan" style="margin-top:1.4rem">Save my plan</a>
     </div>
   </section>
 </main>
