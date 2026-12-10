@@ -223,7 +223,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <li><b>Age 47</b><strong>A deep-plane face and neck lift.</strong><span>In Palm Beach, with a surgeon she chose for his eye, his experience and his bedside manner. Four nights of hotel and a private nurse: $6,400.</span></li>
         <li><b>Day 10</b><strong>&ldquo;Post-facelift, I genuinely feel happier.&rdquo;</strong><span>400 stitches and 30 staples, gone. Paid in cash, with nothing on a card.</span></li>
       </ol>
-      <a class="press" href="https://www.allure.com/story/post-facelift-recovery-process" target="_blank" rel="noopener">
+      <a class="press" data-umami-event="allure-click" href="https://www.allure.com/story/post-facelift-recovery-process" target="_blank" rel="noopener">
         <small>Robin&rsquo;s recovery, in Allure</small>
         <span>&ldquo;I Spent a Week As My Friend&rsquo;s Facelift Nurse&rdquo;</span>
         <i>Read the story by Michele Promaulayko &rarr;</i>
@@ -235,7 +235,7 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. That&rsquo;s five weeks closer to your facelift. Move $300 to your fund?</div>
       </div>
       <p class="fine">A dramatized example based on Robin&rsquo;s real facelift, as reported in Allure (June 2026). Her savings details are illustrative.</p>
-      <a class="btn big" href="#open" style="margin-top:1.4rem">Start mine</a>
+      <a class="btn big" href="#open" data-umami-event="story-start-mine" style="margin-top:1.4rem">Start mine</a>
     </div>
   </section>
 
@@ -276,6 +276,8 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
 
 <script>
 const $=id=>document.getElementById(id);
+// Funnel events for Umami analytics; does nothing until the Umami script is on the page.
+const track=(name,data)=>{ try{ window.umami&&umami.track(name,data); }catch(_){} };
 // Kit (kit.com) public form: no key needed. Tag IDs were created in the Face Fund Kit account.
 const KIT_FORM="https://app.kit.com/forms/10314806/subscriptions";
 const KIT_TAGS={source:27197416,
@@ -347,6 +349,7 @@ function play(n){
 $("stage").addEventListener("click",()=>{
   const v=$("robinVideo");
   touched=true; v.loop=false; soundOn=v.muted; v.muted=!soundOn;
+  if(soundOn) track("robin-sound-on",{step});
   if(soundOn){v.currentTime=0;v.play().catch(()=>{});}
   paintSound();
 });
@@ -363,6 +366,7 @@ function turn(n){
     b.setAttribute("aria-pressed",picked.has(n)&&plan[r.key]===k);
     b.onclick=()=>{
       engaged=true; picked.add(n); plan[r.key]=k; render();
+      track("answer-"+r.key,{value:label});
       if(n<4) turn(n+1);
       else{ turn(4); $("open").scrollIntoView({behavior:still()?"auto":"smooth"}); }
     };
@@ -404,6 +408,7 @@ $("signup").addEventListener("submit",async e=>{
     }
     if(!res.ok||!data||data.status!=="success") throw new Error((data&&data.errors&&data.errors.join(", "))||"");
     localStorage.setItem(JOINED_KEY,"1");
+    track("signup",{procedure:picked.has(1)?name(PROCS,plan.proc):"none",answered:picked.size});
     showJoined();
     $("robinSay").textContent="You're on my list. I'll write the moment your Face Fund can open.";
   }catch(err){
