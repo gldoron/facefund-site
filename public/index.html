@@ -97,6 +97,24 @@ form{margin:1.3rem 0 0}
 .inv li.total{border-bottom:0;font-weight:600}
 .inv li.total span{font-family:var(--serif);font-size:1.5rem}
 
+/* Robin's Substack, candy */
+.candy{padding:2.4rem var(--pad);background:#FFF1F6}
+.candy-card{position:relative;max-width:560px;margin:0 auto;border-radius:28px;padding:1.4rem 1.2rem 1.3rem;color:#fff;
+  background:linear-gradient(135deg,#FF4FA3 0%,#FF7A59 55%,#FFC24B 100%);box-shadow:0 8px 0 #D63384,0 18px 40px rgba(255,79,163,.35)}
+.candy-sticker{position:absolute;top:-14px;right:16px;transform:rotate(6deg);background:#FFE14D;color:#7A2E00;font:800 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.45rem .7rem;border-radius:999px;box-shadow:0 3px 0 #E0A800;animation:wiggle 2.6s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-4deg) scale(1.06)}}
+.candy-top{display:flex;align-items:center;gap:.6rem}
+.candy-top img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.candy-top b{font:800 .95rem var(--sans)}.candy-top span{display:block;font-size:.8rem;opacity:.9}
+.candy-post{display:block;margin-top:1rem;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.candy-post img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.candy-post div{padding:.9rem 1rem 1rem}
+.candy-post small{font:800 .68rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FF4FA3}
+.candy-post strong{display:block;font-family:var(--serif);font-size:1.45rem;line-height:1.1;color:var(--navy);margin:.25rem 0 .35rem}
+.candy-post p{margin:0;font-size:.9rem;color:var(--ink2);line-height:1.4}
+.candy-btn{display:block;margin-top:1rem;text-align:center;background:#fff;color:#FF4FA3;font:800 1.05rem var(--sans);padding:1rem;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #D63384;transition:transform .12s,box-shadow .12s}
+.candy-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D63384}
+@media(prefers-reduced-motion:reduce){.candy-sticker{animation:none}}
 /* 4 · how */
 .dark{background:var(--navy);color:#EDE3D6}
 .dark h2{color:#fff}
@@ -267,6 +285,26 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       </div>
       <p class="fine">A dramatized example based on Robin&rsquo;s real facelift and lip lift, as reported in Allure (June 2026) and on her Substack. Her savings details are illustrative.</p>
       <a class="btn big" href="#open" data-umami-event="story-start-mine" style="margin-top:1.4rem">Start mine</a>
+    </div>
+  </section>
+
+  <!-- Robin's Substack (latest headline is a placeholder; update by hand) -->
+  <section class="candy" aria-label="Robin's Substack">
+    <div class="candy-card">
+      <span class="candy-sticker">New post &#10022;</span>
+      <div class="candy-top">
+        <img src="images/robin-story.jpg" alt="">
+        <p style="margin:0"><b>Robin on Substack</b><span>Beauty, aging and money. No filter.</span></p>
+      </div>
+      <a class="candy-post" data-umami-event="substack-latest" href="https://www.byrobinlevine.com/p/mindy-kalings-paid-confession-thinness" target="_blank" rel="noopener">
+        <img src="https://substack-post-media.s3.amazonaws.com/public/images/47cdff15-045e-491d-b048-3129ec93904c_1000x500.jpeg" alt="" loading="lazy">
+        <div>
+          <small>Latest &middot; Dec 8</small>
+          <strong>Mindy Kaling&rsquo;s Paid Confession: Thinness Is Good Business</strong>
+          <p>The commercialization of celebrity honesty, and why Robin isn&rsquo;t inclined to applaud.</p>
+        </div>
+      </a>
+      <a class="candy-btn" data-umami-event="substack-follow" href="https://www.byrobinlevine.com/subscribe" target="_blank" rel="noopener">Follow Robin on Substack &rarr;</a>
     </div>
   </section>
 
