@@ -103,13 +103,27 @@ form{margin:1.3rem 0 0}
 .row{display:flex;gap:.5rem}.row span{flex:1;text-align:center;border-radius:999px;padding:.6rem;font-weight:600;font-size:.9rem}
 .keep{background:var(--gold);color:#fff}.out{border:1px solid var(--line);color:var(--ink2)}
 
+/* Robin's story */
+.story{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.storyhead{display:flex;gap:1rem;align-items:center;margin-top:1.2rem}
+.storyhead img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
+.sheet{margin:1.4rem 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;font:.82rem/1.3 ui-monospace,Menlo,monospace;color:var(--ink2)}
+.sheet div{display:flex;justify-content:space-between;gap:.8rem;padding:.45rem .75rem;border-bottom:1px solid #F0E8DE}
+.sheet div:nth-child(odd){background:#FCF9F5}
+.sheet div:last-child{border-bottom:0;color:var(--muted);font-style:italic}
+.sheet .h{background:#EDF3EC !important;color:#2F5D3A;font-weight:600}
+.time{list-style:none;padding:0;margin:1.6rem 0 0;border-left:2px solid var(--gold)}
+.time li{position:relative;padding:0 0 1.3rem 1.1rem}
+.time li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.time b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.time strong{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--navy);line-height:1.15;margin:.15rem 0 .25rem}
+.time span{color:var(--ink2);line-height:1.45}
+.later{margin-top:.6rem;border-radius:18px;background:var(--navy);color:#EDE3D6;padding:1.2rem}
+.later h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:#fff;margin:.2rem 0 .5rem}
+.later .eyebrow{color:#C9BFB2}
+.ping{margin-top:1rem;background:#fff;color:var(--ink);border-radius:14px;padding:.8rem .9rem;font-size:.9rem;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ping b{display:block;font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:.2rem}
 /* 5 · Robin, FAQ */
-.robin{display:flex;gap:1rem;align-items:center}
-.robin img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
-.quote{font-family:var(--serif);font-size:1.5rem;line-height:1.2;color:var(--navy);margin:0}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.4rem;text-align:center}
-.facts b{display:block;font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--navy);line-height:1}
-.facts span{font-size:.78rem;color:var(--muted);line-height:1.3;display:block;margin-top:.3rem}
 details{border-bottom:1px solid var(--line);padding:1rem 0}
 summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
@@ -181,6 +195,41 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
     </div>
   </section>
 
+  <!-- Robin's story (dramatized) -->
+  <section class="story" id="story">
+    <div class="in">
+      <p class="eyebrow">How Robin did it</p>
+      <h2>Seven years. One spreadsheet. <em>One facelift.</em></h2>
+      <div class="storyhead">
+        <img src="images/robin-story.jpg" alt="Robin Levine Shobin">
+        <p class="sub">Robin spent 15 years in finance at J.P. Morgan. At 40, she decided she&rsquo;d have a facelift one day. So she started saving, and logging every beauty dollar by hand.</p>
+      </div>
+      <div class="sheet" aria-label="Robin's spreadsheet">
+        <div><span>Botox, forehead &amp; 11s</span><span>$1,150</span></div>
+        <div><span>Filler, cheeks</span><span>$1,800</span></div>
+        <div><span>Facial, monthly &times; 12</span><span>$2,640</span></div>
+        <div><span>Consult #7, Dallas</span><span>$500</span></div>
+        <div class="h"><span>Moved to &ldquo;FACE&rdquo; savings</span><span>+$700</span></div>
+        <div><span>Row 412 of 412&hellip;</span><span></span></div>
+      </div>
+      <ol class="time">
+        <li><b>Age 40</b><strong>She starts the spreadsheet.</strong><span>$700 a month into a savings account she tells no one about. Every injection, facial and serum gets a row.</span></li>
+        <li><b>Years 2&ndash;5</b><strong>She dips into it. Twice.</strong><span>A new roof, then a trip. Nothing stopped her, and nothing asked if she was sure.</span></li>
+        <li><b>Age 46</b><strong>Thirteen consults.</strong><span>New York, Florida, Texas and LA, plus Zoom with Seoul and Istanbul, at $250&ndash;1,000 each. She walks out of a 15-minute consult that cost a fortune.</span></li>
+        <li><b>Age 47</b><strong>A deep-plane face and neck lift.</strong><span>In Palm Beach, with a surgeon she chose for his eye, his experience and his bedside manner. Four nights of hotel and a private nurse: $6,400.</span></li>
+        <li><b>Day 10</b><strong>&ldquo;Post-facelift, I genuinely feel happier.&rdquo;</strong><span>400 stitches and 30 staples, gone. Paid in cash, with nothing on a card.</span></li>
+      </ol>
+      <div class="later">
+        <p class="eyebrow">Coming later to Face Fund</p>
+        <h3>No more spreadsheet.</h3>
+        <p style="margin:0;line-height:1.5">Link your cards and Face Fund finds your beauty spending, tallies it, and shows you what it could do for your facelift instead.</p>
+        <div class="ping" aria-hidden="true"><b>Face Fund &middot; now</b>$1,140 at the med spa this month. That&rsquo;s five weeks closer to your facelift. Move $300 to your fund?</div>
+      </div>
+      <p class="fine">A dramatized example based on Robin&rsquo;s real facelift, as reported in Allure (June 2026). Her savings details are illustrative.</p>
+      <a class="btn big" href="#open" style="margin-top:1.4rem">Start mine</a>
+    </div>
+  </section>
+
   <!-- 4 · how it works -->
   <section class="dark">
     <div class="in">
@@ -203,16 +252,8 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
   <!-- 5 · Robin, FAQ, close -->
   <section>
     <div class="in">
-      <div class="robin">
-        <img src="images/robin-story.jpg" alt="Robin Levine Shobin">
-        <p class="quote">&ldquo;Thirteen consults. Four cities. Here&rsquo;s what I wish someone had asked me.&rdquo;</p>
-      </div>
-      <div class="facts">
-        <div><b>13</b><span>consults before choosing her surgeon</span></div>
-        <div><b>15</b><span>years in finance at J.P. Morgan</span></div>
-        <div><b>47</b><span>her age at her facelift</span></div>
-      </div>
-      <div style="margin-top:2rem">
+      <h2>Questions</h2>
+      <div style="margin-top:1rem">
         <details><summary>Is Face Fund a bank?</summary><p>No. Your money will sit in a savings account in your name at our partner bank. Face Fund never holds it.</p></details>
         <details><summary>Can I take my money out?</summary><p>Any time. We just ask once if you&rsquo;re still saving for it.</p></details>
         <details><summary>What does it cost?</summary><p>Nothing. No fees, and you keep the full rate.</p></details>
