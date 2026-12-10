@@ -377,21 +377,50 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 .guide-shell.panel{margin-top:2rem}
 /* Robin-guided calculator */
 .calc-top{padding-top:clamp(2.5rem,5vw,4rem)}
-.robin-mode{display:grid;gap:1.6rem}
-@media(min-width:860px){.robin-mode{grid-template-columns:minmax(240px,.8fr) 1.6fr;gap:2.4rem;align-items:start}.robin-stage{position:sticky;top:6rem}}
-.robin-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--gold-soft)}
-.robin-frame img,.robin-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.robin-frame:has(#robinVideo:not([hidden])){cursor:pointer}
-.robin-sound.invite{animation:robinInvite 2.4s ease-out infinite}
-@keyframes robinInvite{0%{box-shadow:0 0 0 0 rgba(184,150,90,.7)}70%,100%{box-shadow:0 0 0 12px rgba(184,150,90,0)}}
-@media(prefers-reduced-motion:reduce){.robin-sound.invite{animation:none}}
-.robin-portrait{position:relative}
-.robin-sound{position:absolute;right:.6rem;bottom:.6rem;border:0;background:rgba(26,42,54,.78);color:var(--on-dark);font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .75rem;cursor:pointer}
-.robin-name{margin:.8rem 0 .4rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.robin-bubble{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.35;margin:0;min-height:3.2em;color:var(--ink)}
-@media(max-width:859px){.robin-stage{display:grid;grid-template-columns:96px 1fr;gap:.2rem 1rem;align-items:center}.robin-portrait{grid-row:span 2;margin-bottom:.7rem}.robin-frame{aspect-ratio:1;border-radius:50%}.robin-frame img,.robin-frame video{transform:scale(1.5);transform-origin:50% 12%}.robin-name{margin:0;align-self:end}.robin-bubble{min-height:0;align-self:start;font-size:1.1rem}.robin-sound{right:50%;transform:translateX(50%);bottom:-.75rem;padding:.4rem .6rem;font-size:.58rem;white-space:nowrap;border-radius:999px}}
-.choice{transition:border-color .2s ease,background .2s ease,transform .15s ease}
-.choice:active{transform:scale(.98)}
+/* Robin chat (iMessage-style) */
+.chat-wrap{display:grid;gap:1.2rem;align-items:start}
+@media(min-width:960px){.chat-wrap{grid-template-columns:1fr minmax(440px,520px);gap:4rem}.chat-intro{position:sticky;top:9rem}}
+.chat{--imsg:#0A7CFF;--grey:#E9E9EB;background:#fff;border:1px solid var(--line);border-radius:30px;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  box-shadow:0 40px 80px -40px rgba(30,49,64,.35)}
+.chat-stage{position:relative;width:100%;aspect-ratio:4/5;max-height:58vh;max-height:58svh;background:#EDE6DC;cursor:pointer}
+.chat-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.chat-tag{position:absolute;left:.75rem;top:.75rem;margin:0;padding:.4rem .75rem;border-radius:999px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:rgba(255,255,255,.85);font-size:.75rem}
+.chat-tag b{color:#fff;font-weight:600;margin-right:.25rem}
+.vid-sound{position:absolute;left:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.45rem;border:0;border-radius:999px;
+  background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-family:inherit;font-size:.85rem;font-weight:600;line-height:1;padding:.6rem .9rem .6rem .75rem;cursor:pointer}
+.vid-sound svg{width:18px;height:18px;flex:none}
+.vid-sound.invite{animation:soundInvite 2.2s ease-out infinite}
+@keyframes soundInvite{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.chat-say{display:flex;align-items:flex-end;gap:.45rem;min-height:calc(4 * 1.32em + 1rem + 1.2rem);padding:.9rem .9rem .3rem 1rem;font-size:1.0625rem}
+.msg-av{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+.bubble{position:relative;max-width:85%;margin:0;padding:.5rem .85rem;border-radius:20px;background:var(--grey);color:#000;font-size:1.0625rem;line-height:1.32;transition:opacity .16s ease}
+.bubble.swap{opacity:0}
+.bubble::before{content:"";position:absolute;bottom:0;left:-7px;width:20px;height:22px;background:var(--grey);border-bottom-right-radius:16px 14px}
+.bubble::after{content:"";position:absolute;bottom:0;left:-10px;width:10px;height:22px;background:#fff;border-bottom-right-radius:10px}
+.chat-replies{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end;gap:.5rem;min-height:calc(88px + .5rem + 1.6rem);padding:.6rem .9rem 1rem}
+.reply{min-height:44px;border:1.5px solid var(--imsg);border-radius:999px;background:#fff;color:var(--imsg);font-family:inherit;font-size:1rem;font-weight:500;padding:.5rem 1rem;cursor:pointer;transition:background .15s ease,color .15s ease}
+.chat.is-plan .chat-replies{min-height:0}
+.reply:hover{background:#F0F6FF}
+.reply[aria-pressed="true"],.reply:active{background:var(--imsg);color:#fff}
+.chat-back{position:absolute;right:.75rem;top:.75rem;border:0;border-radius:999px;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-family:inherit;font-size:.8rem;font-weight:600;padding:.45rem .8rem;cursor:pointer}
+.plan-card{margin:0 .9rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.1rem 1.1rem 1rem;font-family:var(--sans);color:var(--ink)}
+.plan-eyebrow{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .7rem}
+.plan-k{margin:0;color:var(--muted);font-size:.92rem}
+.plan-big{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--navy);margin:.15rem 0 .3rem;font-variant-numeric:tabular-nums}
+.plan-sub{font-size:.9rem;color:var(--ink-2);margin:.25rem 0 0}
+.tier-seg{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin:1rem 0 .4rem;padding:.25rem;background:#F1EBE3;border-radius:14px}
+.tier-seg button{border:0;border-radius:11px;background:transparent;padding:.55rem .4rem;cursor:pointer;font-family:var(--sans);color:var(--ink);text-align:center}
+.tier-seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px rgba(30,49,64,.15)}
+.tier-seg b{display:block;font-size:.9rem;font-weight:600}
+.tier-seg span{font-size:.74rem;color:var(--muted)}
+.plan-card .how-est{margin-top:.8rem}
+@media(max-width:640px){
+  .chat{margin-inline:calc(-1 * var(--pad));border-radius:0;border-left:0;border-right:0;box-shadow:none}
+  .chat-intro .lede{display:none}
+}
+@media(max-width:640px) and (max-height:720px){.chat-stage{max-height:46vh;max-height:46svh}}
+@media(prefers-reduced-motion:reduce){.vid-sound.invite{animation:none}.bubble{transition:none}}
 
 .guide-steps{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
 .guide-steps span{
@@ -595,7 +624,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 }
 .bank:hover{border-color:var(--gold)}
 .toast{
-  position:fixed;left:50%;bottom:1.3rem;transform:translateX(-50%) translateY(120%);
+  position:fixed;left:50%;bottom:1.3rem;transform:translateX(-50%) translateY(calc(100% + 2rem));
   background:var(--navy);color:var(--on-dark);padding:.8rem 1.2rem;border-radius:0;
   z-index:100;transition:transform .3s ease;font-size:.9rem;max-width:min(92vw,28rem);text-align:center;letter-spacing:.03em
 }
@@ -952,53 +981,34 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   </div>
 
   <section class="section calc-top" id="calc">
-    <div class="wrap">
-      <p class="eyebrow">Savings plan <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-      <h2>What will yours take? Ask Robin.</h2>
-      <p class="lede">Three quick questions, one tap each. Robin walks you through it, then shows what to set aside each month. Estimates, not quotes.</p>
+    <div class="wrap chat-wrap">
+      <div class="chat-intro">
+        <p class="eyebrow">Savings plan <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+        <h2>What will yours take? Text Robin.</h2>
+        <p class="lede">Three quick questions, one tap each. Robin works out what to set aside each month. Estimates, not quotes.</p>
+      </div>
 
-      <div class="guide-shell panel robin-mode" style="margin-top:1.6rem">
-        <aside class="robin-stage" aria-label="Robin, your guide">
-          <div class="robin-portrait">
-          <div class="robin-frame">
-            <img src="images/robin-editorial.jpg" alt="Robin Levine Shobin" id="robinPoster">
-            <video id="robinVideo" playsinline preload="metadata" hidden></video>
-          </div>
-            <button type="button" class="robin-sound invite" id="robinSound" hidden aria-pressed="false" aria-label="Play Robin's message with sound">&#9654; Hear Robin</button>
-          </div>
-          <p class="robin-name">Robin · Founder</p>
-          <p class="robin-bubble" id="robinLine" aria-live="polite"></p>
-        </aside>
-        <div class="guide-body">
-        <div class="guide-steps" id="guideSteps" aria-label="Progress">
-          <span data-s="1" class="on">1 · Procedure</span>
-          <span data-s="2">2 · City</span>
-          <span data-s="3">3 · When</span>
-          <span data-s="4">Your plan</span>
+      <div class="chat" id="chat" aria-label="Chat with Robin">
+        <div class="chat-stage">
+          <video id="robinVideo" playsinline preload="auto" muted poster="images/robin-editorial.jpg" aria-label="Robin speaking"></video>
+          <p class="chat-tag"><b>Robin</b> Founder, Face Fund</p>
+          <button type="button" class="vid-sound invite" id="robinSound" aria-pressed="false"></button>
+          <button type="button" class="chat-back" id="chatBack" hidden>&lsaquo; Back</button>
         </div>
-
-        <div class="guide-pane" id="stepProc">
-          <h3 class="guide-q">What are you planning?</h3>
-          <p class="hint">Tap one to continue.</p>
-          <div class="choice-grid" id="procChoices" role="listbox" aria-label="Procedure"></div>
-          <div class="guide-nav">
-            <button type="button" class="btn navy" id="toCity">Continue</button>
-          </div>
+        <div class="chat-say">
+          <img class="msg-av" src="images/robin-editorial.jpg" alt="">
+          <p class="bubble" id="robinSay" aria-live="polite"></p>
         </div>
-
-        <div class="guide-pane" id="stepCity" hidden>
-          <h3 class="guide-q">Where will you most likely book?</h3>
-          <div class="choice-grid" id="cityChoices" role="listbox" aria-label="City"></div>
-          <div class="guide-nav">
-            <button type="button" class="btn ghost" id="backProc">Back</button>
-            <button type="button" class="btn navy" id="toWhen">Continue</button>
-          </div>
-        </div>
-
-        <div class="guide-pane" id="stepWhen" hidden>
-          <h3 class="guide-q">When do you want to be ready?</h3>
-          <div class="choice-grid" id="whenChoices" role="listbox" aria-label="Timeline"></div>
-          <p style="margin:1.2rem 0 .4rem"><button type="button" class="linkish" id="toggleHeadstart">+ Add a head start (optional)</button></p>
+        <div class="chat-replies" id="chatReplies" role="group" aria-label="Your answer"></div>
+        <div class="plan-card" id="planCard" hidden>
+          <p class="plan-eyebrow">Your <span id="rProcLbl">facelift</span> plan &middot; <span id="rCityLbl">New York</span> <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
+          <p class="plan-k">Set aside about</p>
+          <p class="plan-big" id="rMonthly">&mdash;</p>
+          <p class="plan-sub" id="rDateLine"></p>
+          <div class="tier-seg" id="tierGrid" role="group" aria-label="Surgeon"></div>
+          <p class="plan-sub" id="rTierNote"></p>
+          <p class="plan-sub" id="rTotalLine"></p>
+          <p style="margin:.6rem 0 0"><button type="button" class="linkish" id="toggleHeadstart">+ Already saved something?</button></p>
           <div id="headstartBox" hidden>
             <div class="field">
               <label for="cHave">Already saved</label>
@@ -1009,42 +1019,11 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
               <input id="cGifts" class="num" inputmode="decimal" value="0" autocomplete="off">
             </div>
           </div>
-          <div class="guide-nav">
-            <button type="button" class="btn ghost" id="backCity">Back</button>
-            <button type="button" class="btn navy" id="toResult">See my plan</button>
-          </div>
-        </div>
-
-        <div class="guide-pane" id="stepResult" hidden>
-          <p class="eyebrow">For you in <span id="rCityLbl">New York</span> <span class="illust"><i class="illust-dot"></i>Illustrative</span></p>
-          <h3 class="guide-q" id="rProcLbl">Your facelift plan</h3>
-          <p class="hint">Estimates, not quotes. Pick the path that feels right — we’ll do the monthly math.</p>
-          <div class="tier-grid" id="tierGrid"></div>
-          <div class="plan-summary" id="planSummary" aria-live="polite">
-            <div class="plan-ring-wrap">
-              <svg class="ring" viewBox="0 0 170 170" role="img" aria-label="Plan progress">
-                <circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="12"/>
-                <circle id="rRing" cx="85" cy="85" r="72" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" transform="rotate(-90 85 85)"/>
-                <text x="85" y="82" text-anchor="middle" font-size="28" id="rRingPct">0%</text>
-                <text x="85" y="108" text-anchor="middle" font-size="11" style="font-family:var(--sans);fill:var(--muted);letter-spacing:.1em">READY</text>
-              </svg>
-              <div>
-                <p class="eyebrow" style="margin:0">Set aside about</p>
-                <p class="bigbal num" id="rMonthly">—</p>
-                <p class="muted" id="rDateLine">Ready by —</p>
-                <p class="muted num" id="rTotalLine">Toward —</p>
-              </div>
-            </div>
-            <button class="btn navy block" type="button" id="calcStart" style="margin-top:1.2rem">Queue for early access</button>
-            <details class="how-est">
-              <summary>How we estimated this <span class="illust"><i class="illust-dot"></i>Illustrative</span></summary>
-              <p>We use city and surgeon-tier ranges (all-in style estimates), bake in a conservative <b>0% yield</b> and about <b>2% per year</b> modest cost growth over your timeline, then divide what’s left by the months you chose. Not a rate offer, not a quote, and not financial advice.</p>
-            </details>
-            <div class="guide-nav" style="margin-top:.8rem">
-              <button type="button" class="btn ghost" id="backWhen">Change answers</button>
-            </div>
-          </div>
-        </div>
+          <button class="btn navy block" type="button" id="calcStart" style="margin-top:1rem">Save my plan &middot; get early access</button>
+          <details class="how-est">
+            <summary>How we estimated this <span class="illust"><i class="illust-dot"></i>Illustrative</span></summary>
+            <p>We use city and surgeon-tier ranges (all-in style estimates), bake in a conservative <b>0% yield</b> and about <b>2% per year</b> modest cost growth over your timeline, then divide what&rsquo;s left by the months you chose. Not a rate offer, not a quote, and not financial advice.</p>
+          </details>
         </div>
       </div>
     </div>
@@ -1977,26 +1956,68 @@ const ROBIN = {
   3:{video:"media/robin/step3.mp4", line:()=>"And when do you want to be ready? There's no wrong answer here."},
   4:{video:"media/robin/step4.mp4", line:()=>"Here's your plan. Pick the surgeon that feels right, and I'll show you what to set aside each month."}
 };
-let robinSoundOn = false;
-document.querySelector(".robin-frame").addEventListener("click", () => { if(!$("robinSound").hidden) $("robinSound").click(); });
-function robinSay(n){
-  const r = ROBIN[n], v = $("robinVideo");
-  $("robinLine").textContent = "“" + r.line() + "”";
-  v.onloadeddata = () => { v.hidden = false; $("robinSound").hidden = false; v.play().catch(()=>{}); };
-  v.onerror = () => { v.hidden = true; $("robinSound").hidden = true; };
-  v.muted = !robinSoundOn;
-  v.src = r.video;
-}
-$("robinSound").onclick = (e) => {
-  if(e) e.stopPropagation();
-  $("robinSound").classList.remove("invite");
-  robinSoundOn = !robinSoundOn;
-  const v = $("robinVideo"); v.muted = !robinSoundOn;
-  if(robinSoundOn){ v.currentTime = 0; v.play().catch(()=>{}); }
-  $("robinSound").innerHTML = robinSoundOn ? "Mute" : "&#9654; Hear Robin";
-  $("robinSound").setAttribute("aria-label", robinSoundOn ? "Mute Robin" : "Play Robin's message with sound");
-  $("robinSound").setAttribute("aria-pressed", robinSoundOn);
+let robinSoundOn = false, soundTouched = false, chatEngaged = false;
+const CHAT_Q = {
+  1:{items:()=>PROCS.map(p=>[p.k,p.nm]), set:k=>{guide.proc=k;}, label:()=>PROCS.find(p=>p.k===guide.proc).nm},
+  2:{items:()=>CITIES.map(c=>[c.k,c.nm]), set:k=>{guide.city=k;}, label:()=>CITIES.find(c=>c.k===guide.city).nm},
+  3:{items:()=>WHENS.map(w=>[w.k,whenChip(w)]), set:k=>{guide.when=k;}, label:()=>whenChip(WHENS.find(w=>w.k===guide.when))}
 };
+const ICON_SOUND_OFF='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_SOUND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function whenChip(w){ return w.k==="unsure" ? "Not sure yet" : `${w.k} months`; }
+const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function chatEl(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+function paintSound(){
+  const on=!$("robinVideo").muted;
+  $("robinSound").innerHTML=(on?ICON_SOUND_ON:ICON_SOUND_OFF)+`<span>${on?"Sound on":"Tap to hear Robin"}</span>`;
+  $("robinSound").setAttribute("aria-pressed", on);
+  $("robinSound").classList.toggle("invite", !on && !soundTouched);
+}
+// One video and one bubble, fixed in place: each answer swaps Robin's clip and line. Nothing moves.
+function robinPlay(n){
+  const v=$("robinVideo");
+  v.muted=!robinSoundOn;
+  v.src=ROBIN[n].video;
+  v.addEventListener("loadeddata",()=>{
+    v.play().catch(()=>{ v.muted=true; paintSound(); v.play().catch(()=>{}); });
+  },{once:true});
+  paintSound();
+}
+document.querySelector(".chat-stage").addEventListener("click",()=>{
+  const v=$("robinVideo");
+  soundTouched=true;
+  robinSoundOn=v.muted; // flip sound for this and later messages
+  v.muted=!robinSoundOn;
+  if(robinSoundOn){ v.currentTime=0; v.play().catch(()=>{}); }
+  paintSound();
+});
+function chatButton(label, onClick, cls, pressed){
+  const b=chatEl(`<button type="button" class="reply${cls?" "+cls:""}"></button>`);
+  b.textContent=label; b.onclick=onClick;
+  if(pressed!==undefined) b.setAttribute("aria-pressed", pressed);
+  $("chatReplies").appendChild(b);
+}
+function robinTurn(n){
+  guide.step=n;
+  robinPlay(n);
+  const say=$("robinSay"), fade=chatEngaged && !reduceMotion();
+  say.classList.toggle("swap", fade);
+  setTimeout(()=>{ say.textContent=ROBIN[n].line(); say.classList.remove("swap"); }, fade?160:0);
+  $("chatReplies").innerHTML="";
+  $("chatBack").hidden = n===1;
+  $("chatBack").onclick = (e)=>{ e.stopPropagation(); chatEngaged=true; robinTurn(n-1); };
+  if(n<4){
+    const cur=CHAT_Q[n].label();
+    CHAT_Q[n].items().forEach(([k,label])=>chatButton(label, ()=>{
+      chatEngaged=true; CHAT_Q[n].set(k); robinTurn(n+1);
+    }, "", chatEngaged && label===cur));
+  } else {
+    chatButton("Start over", ()=>{ chatEngaged=true; robinTurn(1); });
+    renderResult();
+  }
+  $("planCard").hidden = n!==4;
+  $("chat").classList.toggle("is-plan", n===4);
+}
 function rangeMoney(lo,hi){ return `${money(lo)} to ${money(hi)}`; }
 function growRange(lo,hi,months){
   const years = Math.max(months,1)/12;
@@ -2015,50 +2036,18 @@ function currentRanges(){
     top: growRange(block.top[0], block.top[1], m)
   };
 }
-function setGuideStep(n, opts={}){
-  guide.step=n;
-  ["stepProc","stepCity","stepWhen","stepResult"].forEach((id,i)=>{ $(id).hidden = (i+1)!==n; });
-  document.querySelectorAll("#guideSteps span").forEach(s=>{
-    s.classList.toggle("on", +s.dataset.s===n);
-  });
-  if(n===4) renderResult();
-  robinSay(n);
-  if(opts.scroll!==false && $("calc").getBoundingClientRect().top < 0) window.scrollTo({top: $("calc").offsetTop - 80, behavior:"smooth"});
-}
-function paintChoices(boxId, items, selected, onPick, map){
-  const box=$(boxId); box.innerHTML="";
-  items.forEach(it=>{
-    const b=document.createElement("button");
-    b.type="button"; b.className="choice"; b.setAttribute("role","option");
-    b.setAttribute("aria-pressed", it.k===selected?"true":"false");
-    const m=map(it);
-    b.innerHTML=`<b>${m.title}</b><span>${m.sub}</span>`;
-    b.onclick=()=>onPick(it.k);
-    box.appendChild(b);
-  });
-}
-function renderGuideChoices(){
-  const next = n => setTimeout(()=>setGuideStep(n), 320); // short beat so the tap registers
-  paintChoices("procChoices", PROCS, guide.proc, k=>{ guide.proc=k; renderGuideChoices(); next(2); }, it=>({title:it.nm, sub:it.blurb}));
-  paintChoices("cityChoices", CITIES, guide.city, k=>{ guide.city=k; renderGuideChoices(); next(3); }, it=>({title:it.nm, sub:"Illustrative pricing for this market"}));
-  paintChoices("whenChoices", WHENS, guide.when, k=>{ guide.when=k; renderGuideChoices(); if($("headstartBox").hidden) next(4); }, it=>({title:it.nm, sub:it.blurb}));
-}
 function renderResult(){
   const city=CITIES.find(c=>c.k===guide.city);
   const proc=PROCS.find(p=>p.k===guide.proc);
   const ranges=currentRanges();
   $("rCityLbl").textContent=city.nm;
-  $("rProcLbl").textContent=`Your ${proc.nm.toLowerCase()} plan`;
-  const tiers=[["top",ranges.top],["mid",ranges.mid]];
-  $("tierGrid").innerHTML = tiers.map(([key,rg])=>{
-    const copy=TIER_COPY[key];
-    return `<button type="button" class="tier" data-tier="${key}" aria-pressed="${guide.tier===key?"true":"false"}">
-      <p class="tier-label">${copy.label} ${city.prep}</p>
-      <p class="tier-range num">about ${rangeMoney(rg[0],rg[1])}</p>
-      <p class="tier-note">${copy.note}</p>
-    </button>`;
-  }).join("");
-  $("tierGrid").querySelectorAll(".tier").forEach(b=>b.onclick=()=>{ guide.tier=b.dataset.tier; renderResult(); });
+  $("rProcLbl").textContent=proc.nm.toLowerCase();
+  const short={top:"Top-tier", mid:"Mid-tier"};
+  $("tierGrid").innerHTML = [["top",ranges.top],["mid",ranges.mid]].map(([key,rg])=>
+    `<button type="button" data-tier="${key}" aria-pressed="${guide.tier===key?"true":"false"}"><b>${short[key]} surgeon</b><span>about ${money(midpoint(rg[0],rg[1]))}</span></button>`
+  ).join("");
+  $("tierGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{ guide.tier=b.dataset.tier; renderResult(); });
+  $("rTierNote").textContent = TIER_COPY[guide.tier].note;
   updatePlanNumbers();
 }
 function updatePlanNumbers(){
@@ -2070,15 +2059,11 @@ function updatePlanNumbers(){
   const goal=midpoint(rg[0], rg[1]);
   const need=Math.max(goal-have,0);
   const monthly = months? Math.ceil(need/months) : 0;
-  const pct=Math.max(0,Math.min(100, Math.round(have/Math.max(goal,1)*100)));
-  const circ=2*Math.PI*72;
   $("rMonthly").textContent = need===0 ? "$0 / month" : `${money(monthly)} / month`;
   $("rDateLine").textContent = need===0
     ? "You already cover this illustrative midpoint."
     : `Ready around ${monthName(months)} · ${dur(months)}${guide.when==="unsure"?" (our calm default)":""}`;
   $("rTotalLine").textContent = `Toward about ${rangeMoney(rg[0],rg[1])} · estimates, not quotes`;
-  $("rRingPct").textContent = pct+"%";
-  $("rRing").setAttribute("stroke-dashoffset", (circ*(1-pct/100)).toFixed(1));
 }
 function chartSVG(goal,have,perMonth,i,n, light){
   const W=300,H=100,pad=6; let b=have; const pts=[[0,b]];
@@ -2090,16 +2075,10 @@ function chartSVG(goal,have,perMonth,i,n, light){
     <path d="${line}" fill="none" stroke="${stroke}" stroke-width="2.2"/></svg>`;
 }
 
-$("toCity").onclick=()=>setGuideStep(2);
-$("backProc").onclick=()=>setGuideStep(1);
-$("toWhen").onclick=()=>setGuideStep(3);
-$("backCity").onclick=()=>setGuideStep(2);
-$("toResult").onclick=()=>setGuideStep(4);
-$("backWhen").onclick=()=>setGuideStep(3);
 $("toggleHeadstart").onclick=()=>{
   const box=$("headstartBox");
   box.hidden=!box.hidden;
-  $("toggleHeadstart").textContent = box.hidden ? "+ Add a head start (optional)" : "Hide head start";
+  $("toggleHeadstart").textContent = box.hidden ? "+ Already saved something?" : "Hide";
 };
 ["cHave","cGifts"].forEach(id=>$(id).addEventListener("input",()=>{ if(guide.step===4) updatePlanNumbers(); }));
 ["cHave","cGifts"].forEach(id=>$(id).addEventListener("blur",()=>{const v=num($(id)); $(id).value=v? v.toLocaleString("en-US"):"0";}));
@@ -2129,8 +2108,7 @@ $("calcStart").onclick=()=>{
   toast("Plan noted — join the waitlist for early access.");
   location.hash="waitlist";
 };
-renderGuideChoices();
-setGuideStep(1, {scroll:false});
+robinTurn(1);
 
 /* ---------- gifting ---------- */
 const GDES=[
@@ -2487,7 +2465,12 @@ $("signupForm") && $("signupForm").addEventListener("submit", async e=>{
       const f=document.querySelector(".site-footer"); if(!f) return false;
       return f.getBoundingClientRect().top < window.innerHeight - 20;
     })();
-    if(past && !nearWl && !nearFooter) show(); else hide();
+    const inChat = (()=>{
+      const c=$("calc"); if(!c) return false;
+      const r=c.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 80;
+    })();
+    if(past && !nearWl && !nearFooter && !inChat) show(); else hide();
     if(!armed && past && !reduce) armed=true;
   };
   window.addEventListener("scroll", onScroll, {passive:true});
