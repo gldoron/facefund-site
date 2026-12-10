@@ -1957,6 +1957,7 @@ const ROBIN = {
   4:{video:"media/robin/step4.mp4", line:()=>"Here's your plan. Pick the surgeon that feels right, and I'll show you what to set aside each month."}
 };
 let robinSoundOn = false, soundTouched = false, chatEngaged = false;
+const chatAnswered = new Set(); // steps she has actually answered (defaults are not shown as picks)
 const CHAT_Q = {
   1:{items:()=>PROCS.map(p=>[p.k,p.nm]), set:k=>{guide.proc=k;}, label:()=>PROCS.find(p=>p.k===guide.proc).nm},
   2:{items:()=>CITIES.map(c=>[c.k,c.nm]), set:k=>{guide.city=k;}, label:()=>CITIES.find(c=>c.k===guide.city).nm},
@@ -2009,10 +2010,10 @@ function robinTurn(n){
   if(n<4){
     const cur=CHAT_Q[n].label();
     CHAT_Q[n].items().forEach(([k,label])=>chatButton(label, ()=>{
-      chatEngaged=true; CHAT_Q[n].set(k); robinTurn(n+1);
-    }, "", chatEngaged && label===cur));
+      chatEngaged=true; chatAnswered.add(n); CHAT_Q[n].set(k); robinTurn(n+1);
+    }, "", chatAnswered.has(n) && label===cur));
   } else {
-    chatButton("Start over", ()=>{ chatEngaged=true; robinTurn(1); });
+    chatButton("Start over", ()=>{ chatEngaged=true; chatAnswered.clear(); robinTurn(1); });
     renderResult();
   }
   $("planCard").hidden = n!==4;
