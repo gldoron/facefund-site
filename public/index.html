@@ -226,7 +226,12 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
 
 <script>
 const $=id=>document.getElementById(id);
-const ENDPOINT="https://formspree.io/f/xbgylbrr";
+// Kit (kit.com) public form: no key needed. Tag IDs were created in the Face Fund Kit account.
+const KIT_FORM="https://app.kit.com/forms/10314806/subscriptions";
+const KIT_TAGS={source:27197416,
+  proc:{face:27197403,neck:27197404,eyes:27197405,nose:27197406},
+  city:{nyc:27197411,la:27197412,miami:27197413,dallas:27197414,other:27197415}};
+const amountTag=t=>t<25000?27197407:t<50000?27197408:t<100000?27197409:27197410;
 const JOINED_KEY="facefund-joined";
 const COST_GROWTH=0.02; // a year
 
@@ -328,12 +333,22 @@ $("signup").addEventListener("submit",async e=>{
   btn.disabled=true; btn.textContent="Saving…"; say("");
   const b=bill();
   try{
-    const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({email,source:"calc",calc_procedure:name(PROCS,plan.proc),calc_city:name(CITIES,plan.city),
-        calc_timing:plan.when+" months",calc_surgeon:name(TIERS,plan.tier),calc_total:b.total,calc_monthly:Math.round(b.total/plan.when),
-        answered:picked.size>0,consent:true,page:location.href})});
+    // Tag only what she actually answered, so the example plan never counts as demand.
+    const fd=new FormData(), tags=[KIT_TAGS.source];
+    fd.append("email_address",email);
+    if(picked.has(1)) tags.push(KIT_TAGS.proc[plan.proc]);
+    if(picked.has(2)){ tags.push(KIT_TAGS.city[plan.city]); fd.append("fields[city]",name(CITIES,plan.city)); }
+    if(picked.has(3)) fd.append("fields[timing]",plan.when+" months");
+    if(picked.has(4)) fd.append("fields[surgeon]",name(TIERS,plan.tier));
+    if(picked.has(1)&&picked.has(2)){
+      tags.push(amountTag(b.total));
+      fd.append("fields[plan_total]",b.total);
+      fd.append("fields[plan_monthly]",Math.round(b.total/plan.when));
+    }
+    tags.forEach(t=>fd.append("tags[]",t));
+    const res=await fetch(KIT_FORM,{method:"POST",body:fd,headers:{"Accept":"application/json"}});
     const data=await res.json().catch(()=>null);
-    if(!res.ok||(data&&data.ok===false)) throw new Error((data&&data.error)||"");
+    if(!res.ok||!data||data.status!=="success") throw new Error((data&&data.errors&&data.errors.join(", "))||"");
     localStorage.setItem(JOINED_KEY,"1");
     showJoined();
     $("robinSay").textContent="You're on my list. I'll write the moment your Face Fund can open.";
