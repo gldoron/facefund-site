@@ -435,16 +435,15 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
   .chat{margin-inline:calc(-1 * var(--pad));border-radius:0;border-left:0;border-right:0;box-shadow:none}
   .chat-intro{display:none}
   .m-hook{display:block;padding:.9rem var(--pad) .8rem;margin-inline:calc(-1 * var(--pad))}
-  .m-hook-tag{margin:0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .m-hook-h{margin:.3rem 0 0;font-family:var(--display);font-size:1.45rem;line-height:1.15;color:var(--navy);font-weight:400}
-  .m-hook-cta{margin:.45rem 0 0;font-size:.9rem;color:var(--ink-2)}
+  .m-hook-h{margin:0;font-family:var(--display);font-size:2.15rem;line-height:1.05;color:var(--navy);font-weight:500;letter-spacing:-.01em}
+  .m-hook-h em{font-style:italic}
   .hero .hero-tagline,.hero h1{display:none}
   /* phones: Robin first, straight under the header */
   .view[data-view="home"]:not([hidden]){display:flex;flex-direction:column}
   .view[data-view="home"] > #calc{order:-1;padding:0}
   .chat-wrap{gap:0}
 }
-@media(max-width:640px){.chat-stage{max-height:none;aspect-ratio:8/9}.chat-stage video{object-fit:cover;object-position:50% 80%}.m-hook-cta{display:none}.m-hook{padding:.7rem var(--pad) .65rem}.m-hook-h{font-size:1.2rem}} /* phones: Robin full width, like a FaceTime call */
+@media(max-width:640px){.chat-stage{max-height:none;aspect-ratio:8/9}.chat-stage video{object-fit:cover;object-position:50% 80%}.m-hook{padding:.75rem var(--pad) .7rem}} /* phones: Robin full width, like a FaceTime call */
 @media(prefers-reduced-motion:reduce){.vid-sound.invite svg{animation:none}.bubble{transition:none}}
 
 .guide-steps{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
@@ -1014,9 +1013,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
       </div>
 
       <div class="m-hook">
-        <p class="m-hook-tag">Saving face. Literally.</p>
-        <h1 class="m-hook-h">A private savings plan for the facelift &mdash; and whatever you&rsquo;re quietly planning next.</h1>
-        <p class="m-hook-cta">Three taps with Robin to see your monthly number.</p>
+        <h1 class="m-hook-h">Saving face. <em>Literally.</em></h1>
       </div>
       <div class="chat" id="chat" aria-label="Chat with Robin">
         <div class="chat-stage">
