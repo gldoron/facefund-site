@@ -381,10 +381,15 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 @media(min-width:860px){.robin-mode{grid-template-columns:minmax(240px,.8fr) 1.6fr;gap:2.4rem;align-items:start}.robin-stage{position:sticky;top:6rem}}
 .robin-frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--gold-soft)}
 .robin-frame img,.robin-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.robin-frame:has(#robinVideo:not([hidden])){cursor:pointer}
+.robin-sound.invite{animation:robinInvite 2.4s ease-out infinite}
+@keyframes robinInvite{0%{box-shadow:0 0 0 0 rgba(184,150,90,.7)}70%,100%{box-shadow:0 0 0 12px rgba(184,150,90,0)}}
+@media(prefers-reduced-motion:reduce){.robin-sound.invite{animation:none}}
+.robin-portrait{position:relative}
 .robin-sound{position:absolute;right:.6rem;bottom:.6rem;border:0;background:rgba(26,42,54,.78);color:var(--on-dark);font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .75rem;cursor:pointer}
 .robin-name{margin:.8rem 0 .4rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .robin-bubble{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.35;margin:0;min-height:3.2em;color:var(--ink)}
-@media(max-width:859px){.robin-stage{display:grid;grid-template-columns:96px 1fr;gap:.2rem 1rem;align-items:center}.robin-frame{grid-row:span 2;aspect-ratio:1;border-radius:50%}.robin-name{margin:0;align-self:end}.robin-bubble{min-height:0;align-self:start;font-size:1.1rem}.robin-sound{right:50%;transform:translateX(50%);bottom:.3rem;padding:.35rem .5rem;font-size:.6rem}}
+@media(max-width:859px){.robin-stage{display:grid;grid-template-columns:96px 1fr;gap:.2rem 1rem;align-items:center}.robin-portrait{grid-row:span 2;margin-bottom:.7rem}.robin-frame{aspect-ratio:1;border-radius:50%}.robin-frame img,.robin-frame video{transform:scale(1.5);transform-origin:50% 12%}.robin-name{margin:0;align-self:end}.robin-bubble{min-height:0;align-self:start;font-size:1.1rem}.robin-sound{right:50%;transform:translateX(50%);bottom:-.75rem;padding:.4rem .6rem;font-size:.58rem;white-space:nowrap;border-radius:999px}}
 .choice{transition:border-color .2s ease,background .2s ease,transform .15s ease}
 .choice:active{transform:scale(.98)}
 
@@ -954,10 +959,12 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 
       <div class="guide-shell panel robin-mode" style="margin-top:1.6rem">
         <aside class="robin-stage" aria-label="Robin, your guide">
+          <div class="robin-portrait">
           <div class="robin-frame">
-            <img src="images/robin-portrait.jpg" alt="Robin Levine Shobin" id="robinPoster">
+            <img src="images/robin-editorial.jpg" alt="Robin Levine Shobin" id="robinPoster">
             <video id="robinVideo" playsinline preload="metadata" hidden></video>
-            <button type="button" class="robin-sound" id="robinSound" hidden aria-pressed="false">Sound on</button>
+          </div>
+            <button type="button" class="robin-sound invite" id="robinSound" hidden aria-pressed="false" aria-label="Play Robin's message with sound">&#9654; Hear Robin</button>
           </div>
           <p class="robin-name">Robin · Founder</p>
           <p class="robin-bubble" id="robinLine" aria-live="polite"></p>
@@ -1099,7 +1106,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
     </div>
     <div class="wrap founder-grid" style="margin-top:1.8rem">
       <div class="portrait-slot">
-        <img src="/images/robin-portrait.jpg" width="640" height="800" alt="Robin Levine Shobin with her dog">
+        <img src="/images/robin-story.jpg" width="640" height="800" alt="Robin Levine Shobin">
         <p class="credit">Photo: Robin Levine Shobin</p>
       </div>
       <div>
@@ -1971,6 +1978,7 @@ const ROBIN = {
   4:{video:"media/robin/step4.mp4", line:()=>"Here's your plan. Pick the surgeon that feels right, and I'll show you what to set aside each month."}
 };
 let robinSoundOn = false;
+document.querySelector(".robin-frame").addEventListener("click", () => { if(!$("robinSound").hidden) $("robinSound").click(); });
 function robinSay(n){
   const r = ROBIN[n], v = $("robinVideo");
   $("robinLine").textContent = "“" + r.line() + "”";
@@ -1979,11 +1987,14 @@ function robinSay(n){
   v.muted = !robinSoundOn;
   v.src = r.video;
 }
-$("robinSound").onclick = () => {
+$("robinSound").onclick = (e) => {
+  if(e) e.stopPropagation();
+  $("robinSound").classList.remove("invite");
   robinSoundOn = !robinSoundOn;
   const v = $("robinVideo"); v.muted = !robinSoundOn;
   if(robinSoundOn){ v.currentTime = 0; v.play().catch(()=>{}); }
-  $("robinSound").textContent = robinSoundOn ? "Sound off" : "Sound on";
+  $("robinSound").innerHTML = robinSoundOn ? "Mute" : "&#9654; Hear Robin";
+  $("robinSound").setAttribute("aria-label", robinSoundOn ? "Mute Robin" : "Play Robin's message with sound");
   $("robinSound").setAttribute("aria-pressed", robinSoundOn);
 };
 function rangeMoney(lo,hi){ return `${money(lo)} to ${money(hi)}`; }
