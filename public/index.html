@@ -124,6 +124,18 @@ form{margin:1.3rem 0 0}
 .time b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .time strong{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--navy);line-height:1.15;margin:.15rem 0 .25rem}
 .time span{color:var(--ink2);line-height:1.45}
+.twist{margin:0 0 1.6rem;padding:1.6rem 1.3rem;border-radius:20px;background:var(--navy);color:#EDE3D6;text-align:center;position:relative;overflow:hidden}
+.twist::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(184,146,78,.35),transparent 60%);pointer-events:none}
+.twist p{position:relative;margin:0}
+.twist-pre{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#C9BFB2}
+.twist-pre em{color:var(--gold);font-style:normal}
+.twist-when{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#E9DFD2;margin-top:1rem !important}
+.twist-head{font-family:var(--serif);font-size:2.4rem;line-height:1;color:#fff;margin:.4rem 0 .9rem !important}
+.twist-body{line-height:1.5;color:#D9CFC2}
+.twist-kick{margin-top:1rem !important;padding-top:1rem;border-top:1px solid rgba(255,255,255,.18);font-family:var(--serif);font-size:1.3rem;color:var(--gold)}
+.twist.hide .twist-when,.twist.hide .twist-head,.twist.hide .twist-body,.twist.hide .twist-kick{opacity:0;transform:translateY(14px)}
+.twist .twist-when,.twist .twist-head,.twist .twist-body,.twist .twist-kick{transition:opacity .6s ease,transform .6s ease}
+.twist .twist-head{transition-delay:.7s}.twist .twist-body{transition-delay:1.2s}.twist .twist-kick{transition-delay:1.6s}
 .press{display:block;margin:0 0 1.6rem 1.1rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink)}
 .press small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .press span{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.2;color:var(--navy);margin-top:.25rem}
@@ -234,8 +246,14 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
         <li><b>Age 46</b><strong>Thirteen consults. About $5,000.</strong><span>New York, Florida, Texas and LA, plus Zoom with Seoul and Istanbul, at $250&ndash;1,000 each. She walks out of a 15-minute consult that cost a fortune.</span></li>
         <li><b>Age 47</b><strong>A deep-plane face and neck lift.</strong><span>In Palm Beach, with a surgeon she chose for his eye, his experience and his bedside manner. Four nights of hotel and a private nurse: $6,400.</span></li>
         <li><b>Day 10</b><strong>&ldquo;Post-facelift, I genuinely feel happier.&rdquo;</strong><span>400 stitches and 30 staples, gone. Paid in cash, with nothing on a card.</span></li>
-        <li><b>8 months later</b><strong>Back for the one she cut.</strong><span>She&rsquo;d left a lip lift off her original plan. In the fall she went back for it: a second surgery, a second bill, a second recovery. She calls it her one facelift regret.</span></li>
       </ol>
+      <div class="twist" id="twist">
+        <p class="twist-pre">The end? <em>Not quite.</em></p>
+        <p class="twist-when">Eight months later&hellip;</p>
+        <p class="twist-head">She went back under the knife.</p>
+        <p class="twist-body">Robin had cut a lip lift from her original plan. In the fall she booked it anyway: a second surgery, a second bill, a second recovery. She calls it her one facelift regret.</p>
+        <p class="twist-kick">The bill nobody plans for is the second one.</p>
+      </div>
       <a class="press" data-umami-event="allure-click" href="https://www.allure.com/story/post-facelift-recovery-process" target="_blank" rel="noopener">
         <small>Robin&rsquo;s recovery, in Allure</small>
         <span>&ldquo;I Spent a Week As My Friend&rsquo;s Facelift Nurse&rdquo;</span>
@@ -431,6 +449,12 @@ $("signup").addEventListener("submit",async e=>{
 });
 
 render(); turn(1);
+
+// Robin's plot twist plays in when she scrolls to it.
+if(!still() && "IntersectionObserver" in window){
+  const tw=$("twist"); tw.classList.add("hide");
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ tw.classList.remove("hide"); track("twist-seen"); o.disconnect(); } }),{threshold:.5}).observe(tw);
+}
 </script>
 </body>
 </html>
