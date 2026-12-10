@@ -390,7 +390,8 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 .vid-sound{position:absolute;left:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.45rem;border:0;border-radius:999px;
   background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-family:inherit;font-size:.85rem;font-weight:600;line-height:1;padding:.6rem .9rem .6rem .75rem;cursor:pointer}
 .vid-sound svg{width:18px;height:18px;flex:none}
-.vid-sound.invite{animation:soundInvite 2.2s ease-out infinite}
+.vid-sound.invite{left:50%;top:74%;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;gap:.55rem;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;font-size:1rem;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.vid-sound.invite svg{width:30px;height:30px;padding:22px 20px 22px 24px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.75);animation:soundInvite 2.2s ease-out infinite}
 @keyframes soundInvite{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
 .chat-say{display:flex;align-items:flex-end;gap:.45rem;min-height:calc(4 * 1.32em + 1rem + 1.2rem);padding:.9rem .9rem .3rem 1rem;font-size:1.0625rem}
 .msg-av{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
@@ -415,12 +416,32 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
 .tier-seg b{display:block;font-size:.9rem;font-weight:600}
 .tier-seg span{font-size:.74rem;color:var(--muted)}
 .plan-card .how-est{margin-top:.8rem}
+.plan-save{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.plan-save .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.plan-save-k{margin:0 0 .6rem;font-weight:600;color:var(--navy)}
+.plan-email{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.55rem}
+.plan-save-note{margin:.5rem 0 0;font-size:.78rem;color:var(--muted)}
+.plan-save .hc-status:empty{display:none}
+.plan-save .hc-status[data-state="error"]{color:var(--rose)}
+.plan-saved{margin:1rem 0 0;padding:.8rem .9rem;border-radius:12px;background:#EEF6EE;color:var(--good);font-weight:600}
+#planCard{scroll-margin-top:calc(var(--banner-h) + 5rem)}
+.m-hook{display:none}
 @media(max-width:640px){
   .chat{margin-inline:calc(-1 * var(--pad));border-radius:0;border-left:0;border-right:0;box-shadow:none}
-  .chat-intro .lede{display:none}
+  .chat-intro{display:none}
+  .m-hook{display:block;padding:.9rem var(--pad) .8rem;margin-inline:calc(-1 * var(--pad))}
+  .m-hook-tag{margin:0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .m-hook-h{margin:.3rem 0 0;font-family:var(--display);font-size:1.45rem;line-height:1.15;color:var(--navy);font-weight:400}
+  .m-hook-cta{margin:.45rem 0 0;font-size:.9rem;color:var(--ink-2)}
+  .hero .hero-tagline,.hero h1{display:none}
+  /* phones: Robin first, straight under the header */
+  .view[data-view="home"]:not([hidden]){display:flex;flex-direction:column}
+  .view[data-view="home"] > #calc{order:-1;padding:0}
+  .chat-wrap{gap:0}
 }
-@media(max-width:640px) and (max-height:720px){.chat-stage{max-height:46vh;max-height:46svh}}
-@media(prefers-reduced-motion:reduce){.vid-sound.invite{animation:none}.bubble{transition:none}}
+@media(max-width:640px){.chat-stage{max-height:max(230px,calc(100vh - 520px));max-height:max(230px,calc(100svh - 520px))}}
+@media(max-width:640px) and (max-height:720px){.m-hook-cta{display:none}.m-hook-h{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.vid-sound.invite svg{animation:none}.bubble{transition:none}}
 
 .guide-steps{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
 .guide-steps span{
@@ -988,6 +1009,11 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
         <p class="lede">Three quick questions, one tap each. Robin works out what to set aside each month. Estimates, not quotes.</p>
       </div>
 
+      <div class="m-hook">
+        <p class="m-hook-tag">Saving face. Literally.</p>
+        <h1 class="m-hook-h">A private savings plan for the facelift &mdash; and whatever you&rsquo;re quietly planning next.</h1>
+        <p class="m-hook-cta">Three taps with Robin to see your monthly number.</p>
+      </div>
       <div class="chat" id="chat" aria-label="Chat with Robin">
         <div class="chat-stage">
           <video id="robinVideo" playsinline preload="auto" muted poster="images/robin-editorial.jpg" aria-label="Robin speaking"></video>
@@ -1019,7 +1045,16 @@ h3{font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500}
               <input id="cGifts" class="num" inputmode="decimal" value="0" autocomplete="off">
             </div>
           </div>
-          <button class="btn navy block" type="button" id="calcStart" style="margin-top:1rem">Save my plan &middot; get early access</button>
+          <form class="plan-save" id="calcWaitlistForm" novalidate>
+            <p class="plan-save-k">Save this plan and get early access when we open.</p>
+            <div class="hp" aria-hidden="true"><label for="calcCompany">Company</label><input type="text" id="calcCompany" tabindex="-1" autocomplete="off"></div>
+            <label class="visually-hidden" for="calcEmail">Email</label>
+            <input class="plan-email" id="calcEmail" type="email" required autocomplete="email" inputmode="email" placeholder="you@email.com">
+            <button class="btn navy block" type="submit" id="calcStart">Save my plan</button>
+            <p class="plan-save-note">Launch notes only, no spam. Concept preview, not a live product yet.</p>
+            <p class="hc-status" id="calcWlStatus" role="status" aria-live="polite"></p>
+          </form>
+          <p class="plan-saved" id="calcSaved" hidden>&#10003; Saved. You&rsquo;re on the early-access list.</p>
           <details class="how-est">
             <summary>How we estimated this <span class="illust"><i class="illust-dot"></i>Illustrative</span></summary>
             <p>We use city and surgeon-tier ranges (all-in style estimates), bake in a conservative <b>0% yield</b> and about <b>2% per year</b> modest cost growth over your timeline, then divide what&rsquo;s left by the months you chose. Not a rate offer, not a quote, and not financial advice.</p>
@@ -1970,14 +2005,17 @@ const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function chatEl(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
 function paintSound(){
   const on=!$("robinVideo").muted;
-  $("robinSound").innerHTML=(on?ICON_SOUND_ON:ICON_SOUND_OFF)+`<span>${on?"Sound on":"Tap to hear Robin"}</span>`;
+  const invite=!on && !soundTouched;
+  $("robinSound").innerHTML=(on?ICON_SOUND_ON:ICON_SOUND_OFF)+`<span>${on?"Sound on":invite?"Hear Robin":"Tap to hear Robin"}</span>`;
+  $("robinSound").setAttribute("aria-label", on?"Mute Robin":"Play Robin with sound");
   $("robinSound").setAttribute("aria-pressed", on);
-  $("robinSound").classList.toggle("invite", !on && !soundTouched);
+  $("robinSound").classList.toggle("invite", invite);
 }
 // One video and one bubble, fixed in place: each answer swaps Robin's clip and line. Nothing moves.
 function robinPlay(n){
   const v=$("robinVideo");
   v.muted=!robinSoundOn;
+  v.loop=!soundTouched; // silent preview loops until she taps play
   v.src=ROBIN[n].video;
   v.addEventListener("loadeddata",()=>{
     v.play().catch(()=>{ v.muted=true; paintSound(); v.play().catch(()=>{}); });
@@ -1986,7 +2024,7 @@ function robinPlay(n){
 }
 document.querySelector(".chat-stage").addEventListener("click",()=>{
   const v=$("robinVideo");
-  soundTouched=true;
+  soundTouched=true; v.loop=false;
   robinSoundOn=v.muted; // flip sound for this and later messages
   v.muted=!robinSoundOn;
   if(robinSoundOn){ v.currentTime=0; v.play().catch(()=>{}); }
@@ -2017,6 +2055,7 @@ function robinTurn(n){
     renderResult();
   }
   $("planCard").hidden = n!==4;
+  if(n===4 && chatEngaged) setTimeout(()=>$("planCard").scrollIntoView({behavior:reduceMotion()?"auto":"smooth", block:"start"}), 1400); // after her line starts
   $("chat").classList.toggle("is-plan", n===4);
 }
 function rangeMoney(lo,hi){ return `${money(lo)} to ${money(hi)}`; }
@@ -2106,8 +2145,6 @@ $("calcStart").onclick=()=>{
   state.plan.guide={...guide};
   saveState(state); refreshPlanSnapshot();
   syncWaitlistCalcFields();
-  toast("Plan noted — join the waitlist for early access.");
-  location.hash="waitlist";
 };
 robinTurn(1);
 
@@ -2282,6 +2319,9 @@ function markAllWaitlistJoined(name){
     if($("signupNote")) $("signupNote").textContent="";
   }
 
+  // Plan card in the chat
+  if($("calcWaitlistForm")){ $("calcWaitlistForm").hidden=true; $("calcSaved").hidden=false; }
+
   // Sticky bar — gone once joined
   hideStickyJoined();
 
@@ -2303,6 +2343,7 @@ function resetWaitlistJoined(){
     if($("heroWlSubmit")) $("heroWlSubmit").textContent="Join the waitlist";
   }
   setWaitlistSectionUI("form");
+  if($("calcWaitlistForm")){ $("calcWaitlistForm").hidden=false; $("calcSaved").hidden=true; $("calcStart").disabled=false; $("calcStart").textContent="Save my plan"; }
   const foot=$("footerWaitlist"), footOk=$("signupSuccess"), footForm=$("signupForm");
   if(foot) foot.classList.remove("is-joined");
   if(footOk) footOk.hidden=true;
@@ -2322,10 +2363,10 @@ function resetWaitlistJoined(){
 
 async function submitWaitlist({email, firstName, procedure, consent, company, source}){
   const isHero = source==="hero";
-  const isFooter = source==="footer";
-  const status = isFooter ? $("signupNote") : (isHero ? $("heroWlStatus") : $("wlStatus"));
-  const btn = isFooter ? $("signupSubmit") : (isHero ? $("heroWlSubmit") : $("wlSubmit"));
-  const btnIdle = isFooter ? "Save my place" : (isHero ? "Join the waitlist" : "Save my place");
+  const isFooter = source==="footer", isCalc = source==="calc";
+  const status = isCalc ? $("calcWlStatus") : isFooter ? $("signupNote") : (isHero ? $("heroWlStatus") : $("wlStatus"));
+  const btn = isCalc ? $("calcStart") : isFooter ? $("signupSubmit") : (isHero ? $("heroWlSubmit") : $("wlSubmit"));
+  const btnIdle = isCalc ? "Save my plan" : isFooter ? "Save my place" : (isHero ? "Join the waitlist" : "Save my place");
   const setStatus=(msg,stateName)=>{
     if(!status) return;
     status.textContent=msg;
@@ -2428,6 +2469,13 @@ $("heroWaitlistForm") && $("heroWaitlistForm").addEventListener("submit", async 
     source:"hero"
   });
   if($("heroCompany")) $("heroCompany").value="";
+});
+
+$("calcWaitlistForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(waitlistJoined) return;
+  const r=await submitWaitlist({email:$("calcEmail").value, firstName:"", procedure:"", consent:true, company:$("calcCompany").value, source:"calc"});
+  if(r.ok) $("robinSay").textContent="You're on my list. I'll write the moment we open, with your plan ready to go.";
 });
 
 $("signupForm") && $("signupForm").addEventListener("submit", async e=>{
