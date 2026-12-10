@@ -78,6 +78,9 @@ section{padding:2.6rem var(--pad)}
 .amount{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--navy);margin:.2rem 0 .35rem}
 .amount small{font-size:1.4rem;color:var(--muted)}
 form{margin:1.1rem 0 0}
+.consent{display:flex;gap:.6rem;align-items:flex-start;margin:-.1rem 0 .8rem;font-size:.78rem;line-height:1.4;color:var(--muted);cursor:pointer}
+.consent input{width:20px;height:20px;margin:.05rem 0 0;flex:none;accent-color:var(--navy)}
+.consent b{color:var(--ink);font-weight:600}
 .steps{display:flex;gap:.4rem;list-style:none;padding:0;margin:1.3rem 0 0;counter-reset:s}
 .steps li{flex:1;counter-increment:s;font-size:.78rem;font-weight:600;color:var(--muted);text-align:center;padding:.55rem .3rem;border-radius:12px;border:1px solid var(--line);background:#fff;line-height:1.2}
 .steps li::before{content:counter(s);display:block;width:22px;height:22px;margin:0 auto .3rem;border-radius:50%;background:var(--line);color:var(--ink2);font-size:.75rem;line-height:22px}
@@ -230,15 +233,20 @@ footer{padding:1.5rem var(--pad) 3rem;font-size:.75rem;color:var(--muted);line-h
       <p class="sub" id="readyLine"></p>
       <ol class="steps" id="steps" aria-label="Your Face Fund in three steps">
         <li class="ok">Your plan</li>
-        <li class="now">Your email</li>
+        <li class="now">Your details</li>
         <li>Link your bank<small>at launch</small></li>
       </ol>
       <form id="signup" novalidate>
         <input class="hp" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input class="email" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email" required>
+        <input class="email" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile, if you&rsquo;d rather text (optional)" aria-label="Mobile number, optional">
+        <label class="consent" id="smsWrap" hidden>
+          <input type="checkbox" id="smsOk">
+          <span><b>Text me about my plan.</b> I agree to get texts from Face Fund at this number, including automated ones. Not required to sign up. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span>
+        </label>
         <button class="btn big" id="signupBtn" type="submit">Save my plan</button>
         <p class="status" id="status" role="status"></p>
-        <p class="fine">Face Fund isn&rsquo;t open yet. We&rsquo;ll save your plan with your email and let you in first. At launch, you&rsquo;ll link your bank securely in a few taps. No spam.</p>
+        <p class="fine">Face Fund isn&rsquo;t open yet. We&rsquo;ll save your plan and let you in first. Prefer to chat? Add your mobile and Robin&rsquo;s team will text you. At launch, you&rsquo;ll link your bank securely in a few taps. No spam.</p>
       </form>
       <div id="joined" hidden>
         <p class="done">You&rsquo;re on Robin&rsquo;s list. We&rsquo;ll write when your Face Fund can open.</p>
@@ -381,7 +389,7 @@ const $=id=>document.getElementById(id);
 const track=(name,data)=>{ try{ window.umami&&umami.track(name,data); }catch(_){} };
 // Kit (kit.com) public form: no key needed. Tag IDs were created in the Face Fund Kit account.
 const KIT_FORM="https://app.kit.com/forms/10314806/subscriptions";
-const KIT_TAGS={source:27197416,
+const KIT_TAGS={source:27197416, sms:27198659,
   proc:{face:27197403,neck:27197404,eyes:27197405,nose:27197406},
   city:{nyc:27197411,la:27197412,miami:27197413,dallas:27197414,other:27197415}};
 const amountTag=t=>t<25000?27197407:t<50000?27197408:t<100000?27197409:27197410;
@@ -478,6 +486,16 @@ function turn(n){
 }
 $("chatBack").addEventListener("click",e=>{e.stopPropagation();engaged=true;turn(step-1);});
 
+// US mobile to +1XXXXXXXXXX; other countries need a leading +. Returns "" if it doesn't look like a phone number.
+function toPhone(v){
+  const d=v.replace(/[^\d+]/g,"");
+  if(/^\+\d{10,15}$/.test(d)) return d;
+  const n=d.replace(/\D/g,"");
+  if(n.length===10) return "+1"+n;
+  if(n.length===11&&n[0]==="1") return "+"+n;
+  return "";
+}
+$("phone").addEventListener("input",()=>{ $("smsWrap").hidden=!$("phone").value.trim(); });
 // Sign-up: the plan she built goes with her email.
 function showJoined(){ $("signup").hidden=true; $("joined").hidden=false; const st=$("steps").children; st[1].className="ok"; st[2].className="now"; }
 if(localStorage.getItem(JOINED_KEY)) showJoined();
@@ -487,12 +505,16 @@ $("signup").addEventListener("submit",async e=>{
   const say=(msg,state)=>{status.textContent=msg;status.dataset.state=state||"";};
   if($("company").value){ showJoined(); return; } // bot
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("Enter a real email so we can reach you.","error"); return; }
+  const phone=toPhone($("phone").value);
+  if($("phone").value.trim() && !phone){ say("Check your mobile number, or leave it blank.","error"); return; }
+  if(phone && !$("smsOk").checked){ say("Tick the box so we can text you, or leave your number blank.","error"); return; }
   btn.disabled=true; btn.textContent="Saving…"; say("");
   const b=bill();
   try{
     // Tag only what she actually answered, so the example plan never counts as demand.
     const fd=new FormData(), tags=[KIT_TAGS.source];
     fd.append("email_address",email);
+    if(phone){ fd.append("fields[phone]",phone); fd.append("fields[sms_consent]",`yes ${new Date().toISOString()} ${location.href}`); tags.push(KIT_TAGS.sms); }
     if(picked.has(1)) tags.push(KIT_TAGS.proc[plan.proc]);
     if(picked.has(2)){ tags.push(KIT_TAGS.city[plan.city]); fd.append("fields[city]",name(CITIES,plan.city)); }
     if(picked.has(3)) fd.append("fields[timing]",plan.when+" months");
